@@ -1,0 +1,120 @@
+.art-in-ar-buttons{
+  margin-bottom:20px;
+  display:flex;
+  flex-wrap:wrap;
+}
+.art-in-ar-container{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:100%;
+  position: relative;
+}
+.art-in-ar-message{
+  font-size:0.9em;
+  opacity:0.8;
+  margin:0;
+}
+
+/* QR card — clean, theme-neutral */
+.art-in-ar-qr{
+  border:1px solid rgba(0,0,0,0.08);
+  border-radius:8px;
+  padding:12px;
+  background:#fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.art-in-ar-qr-title{
+  font-weight:600;
+  font-size:0.95em;
+}
+.art-in-ar-qr-image{
+  line-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.art-in-ar-qr-image canvas,
+.art-in-ar-qr-image img{
+  display:block;
+  width:80px;
+  height:80px;
+  max-width:28vw;
+  max-height:28vw;
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
+}
+.art-in-ar-qr-note{
+  font-size:0.8em;
+  opacity:0.8;
+  text-align:center;
+}
+
+/* Nog compacter: tekst naast de QR op bredere schermen */
+@media (min-width: 600px) {
+  .art-in-ar-qr{
+    display:grid;
+    grid-template-columns: 80px 1fr;
+    grid-template-areas:
+      "img title"
+      "img note";
+    align-items:center;
+    column-gap:16px;
+    row-gap:6px;
+    padding:12px;
+  }
+  .art-in-ar-qr-image{ grid-area: img; }
+  .art-in-ar-qr-image canvas,
+  .art-in-ar-qr-image img{
+    width:80px;
+    height:80px;
+    max-width:none;
+  }
+  .art-in-ar-qr-title{ grid-area: title; font-size:1em; margin:0; text-align:left; }
+  .art-in-ar-qr-note{ grid-area: note; text-align:left; -webkit-line-clamp:none; }
+}
+
+/* Model Viewer Custom Button Styles */
+.artinar-ar-button {
+  background-color: #000;
+  border-radius: 4px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: block;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* Hide button when AR is not supported or not yet ready */
+model-viewer:not([ar-status='hidden']) .artinar-ar-button {
+  display: block;
+}
+model-viewer[ar-status='hidden'] .artinar-ar-button {
+  display: none;
+}
+
+.artinar-ar-button:active {
+  background-color: #333;
+}
+
+.artinar-ar-button:focus {
+  outline: none;
+}
+
+.artinar-ar-button:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}

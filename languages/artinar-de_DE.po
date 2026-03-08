@@ -1,0 +1,97 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ArtInAR 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
+"POT-Creation-Date: 2025-12-14 00:00+0000\n"
+"PO-Revision-Date: 2025-12-14 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: German (Germany)\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: artinar\n"
+
+#: includes/class-art-in-ar.php:109
+msgid "Art In AR settings"
+msgstr "Art In AR Einstellungen"
+
+#: includes/class-art-in-ar.php:110
+msgid "Configure the meta keys and UI texts."
+msgstr "Konfigurieren Sie die Metaschlüssel und UI-Texte."
+
+#: includes/class-art-in-ar.php:113
+msgid "GLB meta key"
+msgstr "GLB-Metaschlüssel"
+
+#: includes/class-art-in-ar.php:114
+msgid "USDZ meta key"
+msgstr "USDZ-Metaschlüssel"
+
+#: includes/class-art-in-ar.php:115
+msgid "Button text"
+msgstr "Schaltflächentext"
+
+#: includes/class-art-in-ar.php:116
+msgid "Fallback text"
+msgstr "Fallback-Text"
+
+#: includes/class-art-in-ar.php:118
+msgid "Automatically display via hook"
+msgstr "Automatisch über Hook anzeigen"
+
+#: includes/class-art-in-ar.php:119
+msgid "Hook position"
+msgstr "Hook-Position"
+
+#: includes/class-art-in-ar.php:121
+msgid "Show QR on desktop/unsupported"
+msgstr "QR auf Desktop/nicht unterstützt anzeigen"
+
+#: includes/class-art-in-ar.php:122
+msgid "QR title"
+msgstr "QR-Titel"
+
+#: includes/class-art-in-ar.php:123
+msgid "QR note"
+msgstr "QR-Hinweis"
+
+#: includes/class-art-in-ar.php:127
+msgid "Art In AR"
+msgstr "Art In AR"
+
+#: includes/class-art-in-ar.php:135
+msgid "Use the %s shortcode to place the buttons manually."
+msgstr "Verwenden Sie den Shortcode %s, um die Schaltflächen manuell zu platzieren."
+
+#: includes/class-art-in-ar.php:157
+msgid "Enable"
+msgstr "Aktivieren"
+
+#: includes/class-art-in-ar.php:164
+msgid "Before the Add to cart button"
+msgstr "Vor der 'In den Warenkorb'-Schaltfläche"
+
+#: includes/class-art-in-ar.php:165
+msgid "After the Add to cart button"
+msgstr "Nach der 'In den Warenkorb'-Schaltfläche"
+
+#: includes/class-art-in-ar.php:166
+msgid "Product summary (below title)"
+msgstr "Produktzusammenfassung (unter dem Titel)"
+
+#: art-in-ar.php:70 assets/js/artinar.js:7 includes/class-art-in-ar.php:47
+msgid "View on your wall"
+msgstr "An Ihrer Wand ansehen"
+
+#: art-in-ar.php:71 assets/js/artinar.js:83 includes/class-art-in-ar.php:48
+msgid "For the best experience, view this product in 3D on your phone."
+msgstr "Für die beste Erfahrung sehen Sie dieses Produkt in 3D auf Ihrem Smartphone an."
+
+#: art-in-ar.php:77 assets/js/artinar.js:85 includes/class-art-in-ar.php:50
+msgid "Scan with your phone"
+msgstr "Mit Ihrem Smartphone scannen"
+
+#: art-in-ar.php:78 includes/class-art-in-ar.php:51
+msgid "Open this product on your phone to view it in AR."
+msgstr "Öffnen Sie dieses Produkt auf Ihrem Smartphone, um es in AR anzusehen."
