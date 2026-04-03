@@ -97,7 +97,10 @@ class Plugin {
 
 		global $product;
 		if ( ! $product instanceof \WC_Product ) {
-			return;
+			$product = wc_get_product( get_the_ID() );
+			if ( ! $product instanceof \WC_Product ) {
+				return;
+			}
 		}
 
 		// Only load assets when the product has at least one AR model URL.
@@ -125,11 +128,9 @@ class Plugin {
 			}
 		}
 
-		if ( ! $has_models ) {
-			return;
-		}
+		// Always enqueue on product pages; the JS handles visibility based on data attributes.
 
-		wp_enqueue_style( 'artinar', ARTINAR_URL . 'assets/css/artinar.css', array(), ARTINAR_VERSION );
+		wp_enqueue_style( 'artinar-css', ARTINAR_URL . 'assets/css/artinar.css', array(), ARTINAR_VERSION );
 
 		$enable_qr = ( 1 === (int) get_option( 'artinar_enable_qr', 0 ) );
 		$js_deps   = array();
@@ -147,7 +148,7 @@ class Plugin {
 		}
 
 		wp_register_script(
-			'artinar',
+			'artinar-js',
 			ARTINAR_URL . 'assets/js/artinar.js',
 			$js_deps,
 			ARTINAR_VERSION,
@@ -166,9 +167,9 @@ class Plugin {
 			$localize_data['variations'] = $variations_data;
 		}
 
-		wp_localize_script( 'artinar', 'artinar', $localize_data );
+		wp_localize_script( 'artinar-js', 'artinar', $localize_data );
 
-		wp_enqueue_script( 'artinar' );
+		wp_enqueue_script( 'artinar-js' );
 	}
 
 	/**
@@ -204,7 +205,10 @@ class Plugin {
 
 		global $product;
 		if ( ! $product instanceof \WC_Product ) {
-			return '';
+			$product = wc_get_product( get_the_ID() );
+			if ( ! $product instanceof \WC_Product ) {
+				return '';
+			}
 		}
 
 		$glb_key  = (string) get_option( 'artinar_glb_meta_key', 'art_in_ar_glb_url' );
@@ -485,14 +489,14 @@ class Plugin {
 	}
 
 	/**
-	 * Get a model URL from post meta, with ACF support.
+	 * Get a model URL from post meta.
 	 *
 	 * @param string $meta_key Meta key.
 	 * @param int    $post_id  Post ID.
 	 * @return string
 	 */
 	private function get_model_url( string $meta_key, int $post_id ): string {
-		$value = function_exists( 'get_field' ) ? get_field( $meta_key, $post_id ) : get_post_meta( $post_id, $meta_key, true );
+		$value = get_post_meta( $post_id, $meta_key, true );
 		return is_string( $value ) ? $value : '';
 	}
 

@@ -4,7 +4,7 @@ Tags: woocommerce, 3d, augmented reality, product, shortcode
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.1
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,10 @@ Yes, it utilizes Google Scene Viewer for AR on Android. No tracking is performed
 == Screenshots ==
 1. Example of the AR/3D button on the product page.
 2. Settings page with meta key and text options.
+
+== Changelog ==
+= 1.2 =
+* Fixes for WooCommerce
 
 == Changelog ==
 = 1.1 =
