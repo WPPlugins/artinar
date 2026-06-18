@@ -89,9 +89,9 @@ msgid "For the best experience, view this product in 3D on your phone."
 msgstr "Bekijk dit product in 3D op je telefoon voor de beste ervaring."
 
 #: art-in-ar.php:77 assets/js/artinar.js:85 includes/class-art-in-ar.php:50
-msgid "Scan with your phone"
-msgstr "Scan met je telefoon"
+msgid "See this artwork on your own wall"
+msgstr "Zie dit kunstwerk op je eigen muur"
 
 #: art-in-ar.php:78 includes/class-art-in-ar.php:51
-msgid "Open this product on your phone to view it in AR."
-msgstr "Open dit product op je telefoon om het in AR te bekijken."
+msgid "Scan the code with your phone to view it in your room."
+msgstr "Scan de code met je telefoon en bekijk het in jouw kamer."

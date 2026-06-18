@@ -4,7 +4,7 @@ Tags: woocommerce, 3d, augmented reality, product, shortcode
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.2
+Stable tag: 1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,10 +60,12 @@ Yes, it utilizes Google Scene Viewer for AR on Android. No tracking is performed
 2. Settings page with meta key and text options.
 
 == Changelog ==
+= 1.3 =
+* QR fallback redesign to boost AR engagement: larger, more scannable QR code, a product image teaser with an AR badge, a benefit-led default title, and an attention-drawing pulse.
+
 = 1.2 =
 * Fixes for WooCommerce
 
-== Changelog ==
 = 1.1 =
 * Add support for WooCommerce variable products: AR/3D models can now be set per variation.
 * Refactor model URL retrieval into a reusable helper method.

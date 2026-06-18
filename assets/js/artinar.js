@@ -27,24 +27,70 @@
 		return a;
 	}
 
-	function buildQRCard(url, title, note) {
+	/**
+	 * Small inline AR/cube icon for the teaser badge (crisp, theme-neutral).
+	 */
+	function arIcon() {
+		var ns = 'http://www.w3.org/2000/svg';
+		var svg = document.createElementNS(ns, 'svg');
+		svg.setAttribute('viewBox', '0 0 24 24');
+		svg.setAttribute('width', '13');
+		svg.setAttribute('height', '13');
+		svg.setAttribute('aria-hidden', 'true');
+		var path = document.createElementNS(ns, 'path');
+		path.setAttribute('fill', 'currentColor');
+		path.setAttribute('d', 'M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.16.12-.36.18-.57.18s-.41-.06-.57-.18l-7.9-4.44A.991.991 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.16-.12.36-.18.57-.18s.41.06.57.18l7.9 4.44c.32.17.53.5.53.88v9M12 4.15L6.04 7.5 12 10.85 17.96 7.5 12 4.15M5 15.91l6 3.38v-6.71L5 9.21v6.7m14 0v-6.7l-6 3.37v6.71l6-3.38Z');
+		svg.appendChild(path);
+		return svg;
+	}
+
+	function buildQRCard(url, title, note, poster) {
 		var wrap = document.createElement('div');
 		wrap.className = 'art-in-ar-qr';
 
+		// Teaser: the product image with an AR badge, so desktop visitors see
+		// what the scan unlocks (the artwork previewed in their own space).
+		if (poster && isSafeUrl(poster)) {
+			var teaser = document.createElement('div');
+			teaser.className = 'art-in-ar-qr-teaser';
+
+			var img = document.createElement('img');
+			img.src = poster;
+			img.alt = '';
+			img.loading = 'lazy';
+			teaser.appendChild(img);
+
+			var badge = document.createElement('span');
+			badge.className = 'art-in-ar-qr-badge';
+			badge.appendChild(arIcon());
+			var badgeLabel = document.createElement('span');
+			badgeLabel.textContent = 'AR';
+			badge.appendChild(badgeLabel);
+			teaser.appendChild(badge);
+
+			wrap.appendChild(teaser);
+		}
+
+		var body = document.createElement('div');
+		body.className = 'art-in-ar-qr-body';
+
 		var h = document.createElement('div');
 		h.className = 'art-in-ar-qr-title';
-		h.textContent = title || 'Scan with your phone';
-		wrap.appendChild(h);
+		h.textContent = title || 'See this artwork on your own wall';
+		body.appendChild(h);
+
+		var scan = document.createElement('div');
+		scan.className = 'art-in-ar-qr-scan';
 
 		var qrContainer = document.createElement('div');
 		qrContainer.className = 'art-in-ar-qr-image';
-		wrap.appendChild(qrContainer);
+		scan.appendChild(qrContainer);
 
 		if (typeof QRCodeStyling !== 'undefined') {
 			var qrCode = new QRCodeStyling({
-				width: 200,
-				height: 200,
-				margin: 0,
+				width: 220,
+				height: 220,
+				margin: 4,
 				data: url,
 				dotsOptions: { color: '#000000', type: 'rounded' },
 				cornersSquareOptions: { color: '#000000', type: 'extra-rounded' },
@@ -59,8 +105,11 @@
 			var p = document.createElement('div');
 			p.className = 'art-in-ar-qr-note';
 			p.textContent = note;
-			wrap.appendChild(p);
+			scan.appendChild(p);
 		}
+
+		body.appendChild(scan);
+		wrap.appendChild(body);
 		return wrap;
 	}
 
@@ -102,6 +151,7 @@
 		var glbUrl = container.getAttribute('data-glb') || '';
 		var usdzUrl = container.getAttribute('data-usdz') || '';
 		var productUrl = container.getAttribute('data-link') || window.location.href;
+		var posterUrl = container.getAttribute('data-poster') || '';
 
 		var message = container.querySelector('.art-in-ar-message');
 		if (!message) {
@@ -114,7 +164,7 @@
 		var buttonText = config.buttonText || 'View on your wall';
 		var fallbackText = config.fallbackText || 'For the best experience, view this product in 3D on your phone.';
 		var enableQR = !!config.enableQR;
-		var qrTitle = config.qrTitle || 'Scan with your phone';
+		var qrTitle = config.qrTitle || 'See this artwork on your own wall';
 		var qrNote = config.qrNote || '';
 
 		// Clean up previous elements in case of re-initialization.
@@ -147,7 +197,7 @@
 			if (enableQR) {
 				var baseLink = productUrl.split('#')[0];
 				var deepLink = (glbUrl || usdzUrl) ? baseLink + '#artinar-ar' : baseLink;
-				container.appendChild(buildQRCard(deepLink, qrTitle, qrNote || fallbackText));
+				container.appendChild(buildQRCard(deepLink, qrTitle, qrNote || fallbackText, posterUrl));
 				message.textContent = '';
 			} else {
 				message.textContent = fallbackText;

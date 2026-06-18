@@ -159,8 +159,8 @@ class Plugin {
 			'buttonText'   => (string) get_option( 'artinar_button_text', __( 'View on your wall', 'artinar' ) ),
 			'fallbackText' => (string) get_option( 'artinar_fallback_text', __( 'For the best experience, view this product in 3D on your phone.', 'artinar' ) ),
 			'enableQR'     => $enable_qr,
-			'qrTitle'      => (string) get_option( 'artinar_qr_title', __( 'Scan with your phone', 'artinar' ) ),
-			'qrNote'       => (string) get_option( 'artinar_qr_note', __( 'Open this product on your phone to view it in AR.', 'artinar' ) ),
+			'qrTitle'      => (string) get_option( 'artinar_qr_title', __( 'See this artwork on your own wall', 'artinar' ) ),
+			'qrNote'       => (string) get_option( 'artinar_qr_note', __( 'Scan the code with your phone to view it in your room.', 'artinar' ) ),
 		);
 
 		if ( ! empty( $variations_data ) ) {
@@ -395,7 +395,7 @@ class Plugin {
 			'artinar_main',
 			array(
 				'option'      => 'artinar_qr_title',
-				'placeholder' => __( 'Scan with your phone', 'artinar' ),
+				'placeholder' => __( 'See this artwork on your own wall', 'artinar' ),
 			)
 		);
 		add_settings_field(
@@ -406,7 +406,7 @@ class Plugin {
 			'artinar_main',
 			array(
 				'option'      => 'artinar_qr_note',
-				'placeholder' => __( 'Use your phone to view this product in 3D in your own space.', 'artinar' ),
+				'placeholder' => __( 'Scan the code with your phone to view it in your room.', 'artinar' ),
 			)
 		);
 	}
