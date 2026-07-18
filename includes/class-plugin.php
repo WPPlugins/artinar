@@ -103,26 +103,16 @@ class Plugin {
 			}
 		}
 
-		// Only load assets when the product has at least one AR model URL.
-		$glb_key  = (string) get_option( 'artinar_glb_meta_key', 'art_in_ar_glb_url' );
-		$usdz_key = (string) get_option( 'artinar_usdz_meta_key', 'art_in_ar_usdz_url' );
-		$pid      = $product->get_id();
-		$glb_url  = (string) get_post_meta( $pid, $glb_key, true );
-		$usdz_url = (string) get_post_meta( $pid, $usdz_key, true );
+		$preview_key = (string) get_option( 'artinar_preview_meta_key', 'art_in_ar_preview_url' );
 
-		$has_models = ( '' !== $glb_url || '' !== $usdz_url );
-
-		// For variable products, collect per-variation model URLs.
+		// For variable products, collect per-variation preview URLs.
 		$variations_data = array();
 		if ( $product->is_type( 'variable' ) ) {
 			foreach ( $product->get_children() as $vid ) {
-				$v_glb  = $this->get_model_url( $glb_key, $vid );
-				$v_usdz = $this->get_model_url( $usdz_key, $vid );
-				if ( '' !== $v_glb || '' !== $v_usdz ) {
-					$has_models              = true;
+				$v_preview = $this->get_model_url( $preview_key, $vid );
+				if ( '' !== $v_preview ) {
 					$variations_data[ $vid ] = array(
-						'glb'  => $v_glb,
-						'usdz' => $v_usdz,
+						'preview' => $v_preview,
 					);
 				}
 			}
@@ -132,7 +122,7 @@ class Plugin {
 
 		wp_enqueue_style( 'artinar-css', ARTINAR_URL . 'assets/css/artinar.css', array(), ARTINAR_VERSION );
 
-		$enable_qr = ( 1 === (int) get_option( 'artinar_enable_qr', 0 ) );
+		$enable_qr = ( 1 === (int) get_option( 'artinar_enable_qr', 1 ) );
 		$js_deps   = array();
 
 		// Only load the QR library when the feature is enabled.
@@ -211,39 +201,32 @@ class Plugin {
 			}
 		}
 
-		$glb_key  = (string) get_option( 'artinar_glb_meta_key', 'art_in_ar_glb_url' );
-		$usdz_key = (string) get_option( 'artinar_usdz_meta_key', 'art_in_ar_usdz_url' );
+		$preview_key = (string) get_option( 'artinar_preview_meta_key', 'art_in_ar_preview_url' );
 
 		$product_id = $product->get_id();
 
-		$glb_url  = $this->get_model_url( $glb_key, $product_id );
-		$usdz_url = $this->get_model_url( $usdz_key, $product_id );
+		$preview_url = $this->get_model_url( $preview_key, $product_id );
 
-		if ( '' === $glb_url && '' === $usdz_url ) {
-			// For variable products, still render the container if any variation has models.
+		if ( '' === $preview_url ) {
+			// For variable products, still render the container if any variation has a preview URL.
 			if ( ! $product->is_type( 'variable' ) ) {
 				return '';
 			}
-			$has_variation_models = false;
+			$has_variation_preview = false;
 			foreach ( $product->get_children() as $vid ) {
-				if ( '' !== $this->get_model_url( $glb_key, $vid ) || '' !== $this->get_model_url( $usdz_key, $vid ) ) {
-					$has_variation_models = true;
+				if ( '' !== $this->get_model_url( $preview_key, $vid ) ) {
+					$has_variation_preview = true;
 					break;
 				}
 			}
-			if ( ! $has_variation_models ) {
+			if ( ! $has_variation_preview ) {
 				return '';
 			}
 		}
 
-		// Data attributes consumed by the front-end JS.
-		$permalink  = get_permalink( $product_id );
-		$poster_url = get_the_post_thumbnail_url( $product_id, 'medium' );
+		// Data attribute consumed by the front-end JS: the AR interstitial URL.
 		$container  = '<div class="art-in-ar-buttons"><div class="art-in-ar-container"'
-			. ' data-glb="' . esc_url( $glb_url ) . '"'
-			. ' data-usdz="' . esc_url( $usdz_url ) . '"'
-			. ' data-poster="' . esc_url( (string) $poster_url ) . '"'
-			. ' data-link="' . esc_url( (string) $permalink ) . '">';
+			. ' data-preview="' . esc_url( $preview_url ) . '">';
 		$container .= '<p class="art-in-ar-message"></p>';
 		$container .= '</div></div>';
 		return $container;
@@ -257,15 +240,7 @@ class Plugin {
 	public function register_settings(): void {
 		register_setting(
 			'artinar',
-			'artinar_glb_meta_key',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_key',
-			)
-		);
-		register_setting(
-			'artinar',
-			'artinar_usdz_meta_key',
+			'artinar_preview_meta_key',
 			array(
 				'type'              => 'string',
 				'sanitize_callback' => 'sanitize_key',
@@ -339,25 +314,14 @@ class Plugin {
 		);
 
 		add_settings_field(
-			'artinar_glb_meta_key',
-			__( 'GLB meta key', 'artinar' ),
+			'artinar_preview_meta_key',
+			__( 'Preview URL meta key', 'artinar' ),
 			array( $this, 'field_text' ),
 			'artinar',
 			'artinar_main',
 			array(
-				'option'      => 'artinar_glb_meta_key',
-				'placeholder' => 'art_in_ar_glb_url',
-			)
-		);
-		add_settings_field(
-			'artinar_usdz_meta_key',
-			__( 'USDZ meta key', 'artinar' ),
-			array( $this, 'field_text' ),
-			'artinar',
-			'artinar_main',
-			array(
-				'option'      => 'artinar_usdz_meta_key',
-				'placeholder' => 'art_in_ar_usdz_url',
+				'option'      => 'artinar_preview_meta_key',
+				'placeholder' => 'art_in_ar_preview_url',
 			)
 		);
 		add_settings_field(
@@ -431,6 +395,7 @@ class Plugin {
 		}
 		echo '<div class="wrap">';
 		echo '<h1>' . esc_html__( 'Art In AR settings', 'artinar' ) . '</h1>';
+		echo '<p><a class="button" href="' . esc_url( admin_url( 'options-general.php?page=artinar-setup' ) ) . '">' . esc_html__( 'Run setup wizard', 'artinar' ) . '</a></p>';
 		echo '<form method="post" action="options.php">';
 		settings_fields( 'artinar' );
 		do_settings_sections( 'artinar' );

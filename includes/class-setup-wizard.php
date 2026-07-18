@@ -1,0 +1,989 @@
+<?php
+/**
+ * Setup wizard shown on activation.
+ *
+ * Guides the merchant through connecting the store to the ArtInAR (Wall)
+ * back-end and configuring how the AR button is displayed.
+ *
+ * @package ArtInAR
+ */
+
+namespace ArtInAR;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Activation setup wizard.
+ */
+class Setup_Wizard {
+
+	/**
+	 * Admin page slug.
+	 */
+	private const PAGE = 'artinar-setup';
+
+	/**
+	 * Parent page the wizard is (invisibly) attached to.
+	 */
+	private const PARENT = 'options-general.php';
+
+	/**
+	 * Transient holding the cached plan status from Wall.
+	 */
+	private const STATUS_TRANSIENT = 'artinar_status';
+
+	/**
+	 * How long the plan status stays cached.
+	 */
+	private const STATUS_TTL = 12 * HOUR_IN_SECONDS;
+
+	/**
+	 * User meta storing the plan the limit notice was dismissed for.
+	 */
+	private const NOTICE_DISMISSED_META = 'artinar_limit_notice_dismissed';
+
+	/**
+	 * Singleton instance.
+	 *
+	 * @var self
+	 */
+	private static $instance;
+
+	/**
+	 * Get the instance.
+	 *
+	 * @return self
+	 */
+	public static function instance(): self {
+		if ( ! self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	/**
+	 * Constructor.
+	 */
+	private function __construct() {
+		add_action( 'admin_menu', array( $this, 'register_page' ) );
+		add_action( 'admin_init', array( $this, 'maybe_redirect' ) );
+		add_action( 'admin_init', array( $this, 'handle_actions' ) );
+		add_action( 'admin_init', array( $this, 'maybe_refresh_status' ) );
+		add_action( 'admin_notices', array( $this, 'activation_notice' ) );
+		add_action( 'admin_notices', array( $this, 'plan_limit_notice' ) );
+		add_action( 'admin_post_artinar_dashboard_login', array( $this, 'handle_dashboard_login' ) );
+		add_action( 'admin_post_artinar_dismiss_limit_notice', array( $this, 'handle_dismiss_limit_notice' ) );
+	}
+
+	/**
+	 * Register the (hidden) wizard page.
+	 *
+	 * @return void
+	 */
+	public function register_page(): void {
+		add_submenu_page(
+			self::PARENT,
+			__( 'ArtInAR setup', 'artinar' ),
+			__( 'ArtInAR setup', 'artinar' ),
+			'manage_options',
+			self::PAGE,
+			array( $this, 'render' )
+		);
+		// Keep the page reachable by URL but hide it from the Settings menu.
+		remove_submenu_page( self::PARENT, self::PAGE );
+	}
+
+	/**
+	 * URL of a wizard step.
+	 *
+	 * @param string $step Step key.
+	 * @return string
+	 */
+	private function step_url( string $step = '' ): string {
+		$args = array( 'page' => self::PAGE );
+		if ( '' !== $step ) {
+			$args['step'] = $step;
+		}
+		return add_query_arg( $args, admin_url( self::PARENT ) );
+	}
+
+	/**
+	 * Redirect to the wizard once, right after activation.
+	 *
+	 * @return void
+	 */
+	public function maybe_redirect(): void {
+		if ( ! get_transient( 'artinar_activation_redirect' ) ) {
+			return;
+		}
+		delete_transient( 'artinar_activation_redirect' );
+
+		if ( wp_doing_ajax() || is_network_admin() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		// Don't hijack bulk plugin activations.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( isset( $_GET['activate-multi'] ) ) {
+			return;
+		}
+
+		wp_safe_redirect( $this->step_url() );
+		exit;
+	}
+
+	/**
+	 * Show a notice linking to the wizard if the store is not connected yet.
+	 *
+	 * @return void
+	 */
+	public function activation_notice(): void {
+		if ( ! current_user_can( 'manage_options' ) || $this->is_connected() ) {
+			return;
+		}
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && false !== strpos( (string) $screen->id, self::PAGE ) ) {
+			return; // Not on the wizard itself.
+		}
+		echo '<div class="notice notice-info"><p>';
+		printf(
+			/* translators: %s: link to start the setup wizard. */
+			esc_html__( 'ArtInAR is almost ready. %s to connect your store and start showing artwork in AR.', 'artinar' ),
+			'<a href="' . esc_url( $this->step_url() ) . '"><strong>' . esc_html__( 'Run the setup wizard', 'artinar' ) . '</strong></a>'
+		);
+		echo '</p></div>';
+	}
+
+	/**
+	 * Handle wizard form submissions.
+	 *
+	 * @return void
+	 */
+	public function handle_actions(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( empty( $_POST['artinar_wizard_action'] ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		check_admin_referer( 'artinar_wizard' );
+
+		$action = sanitize_key( wp_unslash( $_POST['artinar_wizard_action'] ) );
+
+		if ( 'connect' === $action ) {
+			$this->process_connect();
+		} elseif ( 'save_settings' === $action ) {
+			$this->process_settings();
+		}
+	}
+
+	/**
+	 * Process the connect step: provision, create a REST key, hand it to Wall.
+	 *
+	 * @return void
+	 */
+	private function process_connect(): void {
+		$email = isset( $_POST['artinar_email'] ) ? sanitize_email( wp_unslash( $_POST['artinar_email'] ) ) : '';
+
+		if ( ! is_email( $email ) ) {
+			$this->fail( 'connect', __( 'Please enter a valid email address.', 'artinar' ) );
+		}
+
+		// Both buttons on the connect step provision the same free account; the
+		// intent only decides where we drop the merchant once setup is done.
+		$intent = ( isset( $_POST['artinar_intent'] ) && 'subscribe' === sanitize_key( wp_unslash( $_POST['artinar_intent'] ) ) )
+			? 'subscribe'
+			: 'demo';
+
+		if ( ! function_exists( 'wc_rand_hash' ) || ! function_exists( 'wc_api_hash' ) ) {
+			$this->fail( 'connect', __( 'WooCommerce must be active to connect.', 'artinar' ) );
+		}
+
+		// Generate a strong secret shared between this store and Wall. It is sent
+		// once during provisioning; both sides keep it to authenticate ongoing
+		// communication (e.g. signed webhooks). Reuse an existing one on reconnect.
+		$shop_secret = (string) get_option( 'artinar_shop_secret', '' );
+		if ( '' === $shop_secret ) {
+			$shop_secret = $this->generate_secret();
+		}
+
+		// 1. Provision a Wall account/shop, exchanging the shared secret.
+		$provision = $this->api_post(
+			'api/v1/provision',
+			array(),
+			array(
+				'email'      => $email,
+				'store_url'  => home_url(),
+				'store_name' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+				'secret'     => $shop_secret,
+			)
+		);
+		if ( is_wp_error( $provision ) ) {
+			$this->fail( 'connect', $provision->get_error_message() );
+		}
+		if ( empty( $provision['api_token'] ) ) {
+			$this->fail( 'connect', __( 'Connection failed: the server did not return an access token.', 'artinar' ) );
+		}
+
+		// 2. Create a WooCommerce REST API key for Wall to read/write products.
+		$keys = $this->create_wc_key( get_current_user_id() );
+		if ( is_wp_error( $keys ) ) {
+			$this->fail( 'connect', $keys->get_error_message() );
+		}
+
+		// 3. Hand the credentials to Wall.
+		$sent = $this->api_post(
+			'api/v1/woocommerce-credentials',
+			array( 'Authorization' => 'Bearer ' . $provision['api_token'] ),
+			array(
+				'consumer_key'    => $keys['consumer_key'],
+				'consumer_secret' => $keys['consumer_secret'],
+				// REST base (where /wp-json lives); differs from home_url() on sub-dir installs.
+				'base_url'        => get_site_url(),
+			)
+		);
+		if ( is_wp_error( $sent ) ) {
+			$this->fail( 'connect', $sent->get_error_message() );
+		}
+
+		update_option( 'artinar_connected', 1 );
+		update_option( 'artinar_connected_email', $email );
+		// Remember whether they came here to buy, so the final step can offer the
+		// plan picker as the obvious next step instead of burying it.
+		update_option( 'artinar_signup_intent', $intent );
+		update_option( 'artinar_shop_uuid', isset( $provision['shop_uuid'] ) ? sanitize_text_field( $provision['shop_uuid'] ) : '' );
+		// Secrets/tokens: keep server-side, never autoload.
+		update_option( 'artinar_shop_secret', $shop_secret, false );
+		update_option( 'artinar_api_token', (string) $provision['api_token'], false );
+
+		// The plan and its product limit come back from provisioning; keep them so
+		// the wizard can name the plan before the first status call lands.
+		update_option( 'artinar_plan', isset( $provision['plan'] ) ? sanitize_key( $provision['plan'] ) : '' );
+		update_option( 'artinar_product_limit', isset( $provision['product_limit'] ) && null !== $provision['product_limit'] ? (int) $provision['product_limit'] : '' );
+
+		// A fresh connection invalidates anything we knew about the old shop.
+		delete_transient( self::STATUS_TRANSIENT );
+		delete_transient( self::STATUS_TRANSIENT . '_backoff' );
+		delete_user_meta( get_current_user_id(), self::NOTICE_DISMISSED_META );
+
+		wp_safe_redirect( $this->step_url( 'settings' ) );
+		exit;
+	}
+
+	/**
+	 * Process the display-settings step.
+	 *
+	 * @return void
+	 */
+	private function process_settings(): void {
+		update_option( 'artinar_enable_hook', empty( $_POST['artinar_enable_hook'] ) ? 0 : 1 );
+
+		$hook = isset( $_POST['artinar_hook_position'] ) ? sanitize_text_field( wp_unslash( $_POST['artinar_hook_position'] ) ) : '';
+		$allowed_hooks = array(
+			'woocommerce_before_add_to_cart_button',
+			'woocommerce_after_add_to_cart_button',
+			'woocommerce_single_product_summary',
+		);
+		if ( in_array( $hook, $allowed_hooks, true ) ) {
+			update_option( 'artinar_hook_position', $hook );
+		}
+
+		if ( isset( $_POST['artinar_button_text'] ) ) {
+			update_option( 'artinar_button_text', sanitize_text_field( wp_unslash( $_POST['artinar_button_text'] ) ) );
+		}
+
+		update_option( 'artinar_enable_qr', empty( $_POST['artinar_enable_qr'] ) ? 0 : 1 );
+
+		wp_safe_redirect( $this->step_url( 'ready' ) );
+		exit;
+	}
+
+	/**
+	 * Send a JSON POST to the Wall API and decode the response.
+	 *
+	 * @param string $path    API path (relative to ARTINAR_API_BASE).
+	 * @param array  $headers Extra request headers.
+	 * @param array  $body    Body to send as JSON.
+	 * @return array|\WP_Error Decoded response array, or WP_Error on failure.
+	 */
+	private function api_post( string $path, array $headers, array $body ) {
+		return $this->api_request( 'POST', $path, $headers, $body );
+	}
+
+	/**
+	 * Send a JSON GET to the Wall API and decode the response.
+	 *
+	 * @param string $path    API path (relative to ARTINAR_API_BASE).
+	 * @param array  $headers Extra request headers.
+	 * @param int    $timeout Request timeout in seconds.
+	 * @return array|\WP_Error Decoded response array, or WP_Error on failure.
+	 */
+	private function api_get( string $path, array $headers, int $timeout = 20 ) {
+		return $this->api_request( 'GET', $path, $headers, null, $timeout );
+	}
+
+	/**
+	 * Send a request to the Wall API and decode the JSON response.
+	 *
+	 * @param string     $method  HTTP method.
+	 * @param string     $path    API path (relative to ARTINAR_API_BASE).
+	 * @param array      $headers Extra request headers.
+	 * @param array|null $body    Body to send as JSON, or null to send none.
+	 * @param int        $timeout Request timeout in seconds.
+	 * @return array|\WP_Error Decoded response array, or WP_Error on failure.
+	 */
+	private function api_request( string $method, string $path, array $headers, ?array $body = null, int $timeout = 20 ) {
+		$url = trailingslashit( ARTINAR_API_BASE ) . ltrim( $path, '/' );
+
+		$args = array(
+			'method'  => $method,
+			'timeout' => $timeout,
+			'headers' => array_merge(
+				array(
+					'Accept'       => 'application/json',
+					'Content-Type' => 'application/json',
+				),
+				$headers
+			),
+		);
+		if ( null !== $body ) {
+			$args['body'] = wp_json_encode( $body );
+		}
+
+		$response = wp_remote_request( $url, $args );
+
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		$data = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( $code < 200 || $code >= 300 ) {
+			$message = is_array( $data ) && ! empty( $data['message'] )
+				? (string) $data['message']
+				/* translators: %d: HTTP status code. */
+				: sprintf( __( 'The server returned an error (HTTP %d).', 'artinar' ), $code );
+			return new \WP_Error( 'artinar_api', $message );
+		}
+
+		return is_array( $data ) ? $data : array();
+	}
+
+	/**
+	 * Create a read/write WooCommerce REST API key.
+	 *
+	 * @param int $user_id User the key belongs to.
+	 * @return array|\WP_Error Array with consumer_key/consumer_secret, or WP_Error.
+	 */
+	private function create_wc_key( int $user_id ) {
+		global $wpdb;
+
+		$consumer_key    = 'ck_' . wc_rand_hash();
+		$consumer_secret = 'cs_' . wc_rand_hash();
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$inserted = $wpdb->insert(
+			$wpdb->prefix . 'woocommerce_api_keys',
+			array(
+				'user_id'         => $user_id,
+				'description'     => 'ArtInAR (Wall)',
+				'permissions'     => 'read_write',
+				'consumer_key'    => wc_api_hash( $consumer_key ),
+				'consumer_secret' => $consumer_secret,
+				'truncated_key'   => substr( $consumer_key, -7 ),
+			),
+			array( '%d', '%s', '%s', '%s', '%s', '%s' )
+		);
+
+		if ( ! $inserted ) {
+			return new \WP_Error( 'artinar_key', __( 'Could not create a WooCommerce API key.', 'artinar' ) );
+		}
+
+		return array(
+			'consumer_key'    => $consumer_key,
+			'consumer_secret' => $consumer_secret,
+		);
+	}
+
+	/**
+	 * Generate a strong random secret for the store↔Wall connection.
+	 *
+	 * @return string
+	 */
+	private function generate_secret(): string {
+		try {
+			return bin2hex( random_bytes( 32 ) );
+		} catch ( \Exception $e ) {
+			// Fall back to WordPress's CSPRNG-backed generator.
+			return wp_generate_password( 64, false, false );
+		}
+	}
+
+	/**
+	 * Whether the store has been connected to Wall.
+	 *
+	 * @return bool
+	 */
+	private function is_connected(): bool {
+		return 1 === (int) get_option( 'artinar_connected', 0 );
+	}
+
+	/**
+	 * Nonced URL that logs the admin into the ArtInAR dashboard and redirects there.
+	 *
+	 * @return string
+	 */
+	private function dashboard_login_url( string $intent = '' ): string {
+		$url = admin_url( 'admin-post.php?action=artinar_dashboard_login' );
+		if ( 'subscribe' === $intent ) {
+			$url = add_query_arg( 'intent', 'subscribe', $url );
+		}
+		return wp_nonce_url( $url, 'artinar_dashboard_login' );
+	}
+
+	/**
+	 * Handle the "open dashboard" action: fetch a one-time login URL and redirect.
+	 *
+	 * @return void
+	 */
+	public function handle_dashboard_login(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'artinar' ) );
+		}
+		check_admin_referer( 'artinar_dashboard_login' );
+
+		$intent = isset( $_GET['intent'] ) ? sanitize_key( wp_unslash( $_GET['intent'] ) ) : '';
+
+		$url = $this->request_login_url( 'subscribe' === $intent ? 'subscribe' : '' );
+		if ( is_wp_error( $url ) ) {
+			// Fall back to the plain dashboard, where the user can log in manually.
+			wp_redirect( ARTINAR_API_BASE );
+			exit;
+		}
+
+		// External, trusted redirect (host validated in request_login_url()).
+		wp_redirect( $url );
+		exit;
+	}
+
+	/**
+	 * Ask Wall for a short-lived, single-use auto-login URL for this store's owner.
+	 *
+	 * @param string $intent Pass 'subscribe' to land on the plan picker instead of the dashboard.
+	 * @return string|\WP_Error Login URL, or WP_Error on failure.
+	 */
+	private function request_login_url( string $intent = '' ) {
+		$token = (string) get_option( 'artinar_api_token', '' );
+		if ( '' === $token ) {
+			return new \WP_Error( 'artinar_no_token', __( 'Your store is not connected yet.', 'artinar' ) );
+		}
+
+		$body = array( 'store_url' => home_url() );
+		if ( 'subscribe' === $intent ) {
+			$body['intent'] = 'subscribe';
+		}
+
+		$response = $this->api_post(
+			'api/v1/login-link',
+			array( 'Authorization' => 'Bearer ' . $token ),
+			$body
+		);
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+
+		$url = isset( $response['url'] ) ? (string) $response['url'] : '';
+		// Only allow redirecting back to the ArtInAR host (guard against open redirect).
+		if ( '' === $url || wp_parse_url( $url, PHP_URL_HOST ) !== wp_parse_url( ARTINAR_API_BASE, PHP_URL_HOST ) ) {
+			return new \WP_Error( 'artinar_bad_login_url', __( 'The dashboard login link could not be created.', 'artinar' ) );
+		}
+
+		return $url;
+	}
+
+	/**
+	 * Ask Wall where this store stands against its plan: which plan applies, how
+	 * many products it holds, and how many a sync had to skip because the plan
+	 * was full. Cached, because it is read on admin page loads.
+	 *
+	 * @param bool $force Skip the cache and fetch again.
+	 * @return array|\WP_Error Status array, or WP_Error on failure.
+	 */
+	private function get_status( bool $force = false ) {
+		if ( ! $force ) {
+			$cached = get_transient( self::STATUS_TRANSIENT );
+			if ( is_array( $cached ) ) {
+				return $cached;
+			}
+			// A recent failure means don't ask again yet: without this the notice
+			// would retry the call on every admin page load.
+			if ( get_transient( self::STATUS_TRANSIENT . '_backoff' ) ) {
+				return new \WP_Error( 'artinar_status_unavailable', __( 'The ArtInAR status could not be retrieved.', 'artinar' ) );
+			}
+		}
+
+		$token = (string) get_option( 'artinar_api_token', '' );
+		if ( '' === $token ) {
+			return new \WP_Error( 'artinar_no_token', __( 'Your store is not connected yet.', 'artinar' ) );
+		}
+
+		// Short timeout: this may run on a normal admin page load, and a slow
+		// back-end must never hold up the dashboard.
+		$status = $this->api_get(
+			'api/v1/status',
+			array( 'Authorization' => 'Bearer ' . $token ),
+			8
+		);
+
+		if ( is_wp_error( $status ) ) {
+			// Back off on failure so a broken connection isn't retried on every load.
+			set_transient( self::STATUS_TRANSIENT . '_backoff', 1, HOUR_IN_SECONDS );
+			return $status;
+		}
+
+		$status = array(
+			'plan'             => isset( $status['plan'] ) ? sanitize_key( $status['plan'] ) : '',
+			'plan_label'       => isset( $status['plan_label'] ) ? sanitize_text_field( (string) $status['plan_label'] ) : '',
+			// A missing limit means unlimited; keep that distinct from zero.
+			'product_limit'    => isset( $status['product_limit'] ) && null !== $status['product_limit'] ? (int) $status['product_limit'] : null,
+			'products_used'    => isset( $status['products_used'] ) ? (int) $status['products_used'] : 0,
+			'products_skipped' => isset( $status['products_skipped'] ) ? (int) $status['products_skipped'] : 0,
+			'limit_reached'    => ! empty( $status['limit_reached'] ),
+			'is_active'        => ! empty( $status['is_active'] ),
+		);
+
+		set_transient( self::STATUS_TRANSIENT, $status, self::STATUS_TTL );
+		delete_transient( self::STATUS_TRANSIENT . '_backoff' );
+
+		return $status;
+	}
+
+	/**
+	 * Refresh the cached status in the background of an admin request, at most
+	 * once per TTL. Runs only for users who could act on the outcome.
+	 *
+	 * @return void
+	 */
+	public function maybe_refresh_status(): void {
+		if ( ! $this->is_connected() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( wp_doing_ajax() || wp_doing_cron() || is_network_admin() ) {
+			return;
+		}
+		if ( false !== get_transient( self::STATUS_TRANSIENT ) || get_transient( self::STATUS_TRANSIENT . '_backoff' ) ) {
+			return;
+		}
+
+		$this->get_status( true );
+	}
+
+	/**
+	 * Warn the merchant when their plan is full, because Wall skips the products
+	 * that don't fit without WordPress showing anything.
+	 *
+	 * @return void
+	 */
+	public function plan_limit_notice(): void {
+		if ( ! current_user_can( 'manage_options' ) || ! $this->is_connected() ) {
+			return;
+		}
+		$status = $this->get_status();
+		if ( is_wp_error( $status ) || empty( $status['limit_reached'] ) ) {
+			return;
+		}
+
+		// Dismissal is per plan: once they upgrade and fill that plan too, the
+		// warning is news again rather than something they already answered.
+		$dismissed = (string) get_user_meta( get_current_user_id(), self::NOTICE_DISMISSED_META, true );
+		if ( $dismissed === $status['plan'] ) {
+			return;
+		}
+
+		$skipped = (int) $status['products_skipped'];
+
+		echo '<div class="notice notice-warning"><p><strong>';
+		echo esc_html(
+			sprintf(
+				/* translators: %s: plan name, e.g. Demo. */
+				__( 'Your ArtInAR %s plan is full.', 'artinar' ),
+				$status['plan_label'] ? $status['plan_label'] : $status['plan']
+			)
+		);
+		echo '</strong> ';
+		echo esc_html(
+			sprintf(
+				/* translators: %1$d: number of products skipped. %2$d: product limit of the current plan. */
+				_n(
+					'%1$d artwork was not given an AR preview because your plan holds %2$d products.',
+					'%1$d artworks were not given an AR preview because your plan holds %2$d products.',
+					$skipped,
+					'artinar'
+				),
+				$skipped,
+				(int) $status['product_limit']
+			)
+		);
+		echo '</p><p>';
+		echo '<a class="button button-primary" href="' . esc_url( $this->dashboard_login_url( 'subscribe' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Upgrade your plan', 'artinar' ) . '</a> ';
+		echo '<a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=artinar_dismiss_limit_notice' ), 'artinar_dismiss_limit_notice' ) ) . '">' . esc_html__( 'Dismiss', 'artinar' ) . '</a>';
+		echo '</p></div>';
+	}
+
+	/**
+	 * Dismiss the plan-limit notice for the current user.
+	 *
+	 * @return void
+	 */
+	public function handle_dismiss_limit_notice(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'artinar' ) );
+		}
+		check_admin_referer( 'artinar_dismiss_limit_notice' );
+
+		$status = $this->get_status();
+		$plan   = is_wp_error( $status ) ? '' : (string) $status['plan'];
+
+		update_user_meta( get_current_user_id(), self::NOTICE_DISMISSED_META, $plan );
+
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url() );
+		exit;
+	}
+
+	/**
+	 * Count products that already carry an AR preview URL.
+	 *
+	 * @return int
+	 */
+	private function count_ar_products(): int {
+		global $wpdb;
+		$key = (string) get_option( 'artinar_preview_meta_key', 'art_in_ar_preview_url' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$count = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(DISTINCT post_id) FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value <> ''",
+				$key
+			)
+		);
+		return (int) $count;
+	}
+
+	/**
+	 * Store an error for the current step and redirect back to it.
+	 *
+	 * @param string $step    Step to return to.
+	 * @param string $message Error message.
+	 * @return void
+	 */
+	private function fail( string $step, string $message ): void {
+		set_transient( 'artinar_wizard_error_' . get_current_user_id(), $message, 60 );
+		wp_safe_redirect( $this->step_url( $step ) );
+		exit;
+	}
+
+	/**
+	 * Read and clear the stored error for the current user.
+	 *
+	 * @return string
+	 */
+	private function take_error(): string {
+		$key   = 'artinar_wizard_error_' . get_current_user_id();
+		$error = (string) get_transient( $key );
+		if ( '' !== $error ) {
+			delete_transient( $key );
+		}
+		return $error;
+	}
+
+	/**
+	 * Current step key.
+	 *
+	 * @return string
+	 */
+	private function current_step(): string {
+		$steps = array( 'welcome', 'connect', 'settings', 'ready' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$step = isset( $_GET['step'] ) ? sanitize_key( wp_unslash( $_GET['step'] ) ) : 'welcome';
+		return in_array( $step, $steps, true ) ? $step : 'welcome';
+	}
+
+	/**
+	 * Render the wizard.
+	 *
+	 * @return void
+	 */
+	public function render(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$step  = $this->current_step();
+		$error = $this->take_error();
+
+		$labels = array(
+			'welcome'  => __( 'Welcome', 'artinar' ),
+			'connect'  => __( 'Connect', 'artinar' ),
+			'settings' => __( 'Display', 'artinar' ),
+			'ready'    => __( 'Done', 'artinar' ),
+		);
+		$order = array_keys( $labels );
+		$index = array_search( $step, $order, true );
+
+		echo '<div class="wrap artinar-wizard">';
+		$this->styles();
+
+		echo '<h1 class="artinar-wizard__title">' . esc_html__( 'ArtInAR setup', 'artinar' ) . '</h1>';
+
+		// Steps indicator.
+		echo '<ol class="artinar-steps">';
+		foreach ( $order as $i => $key ) {
+			$state = $i < $index ? 'done' : ( $i === $index ? 'current' : '' );
+			echo '<li class="artinar-step ' . esc_attr( $state ) . '"><span class="artinar-step__num">' . esc_html( (string) ( $i + 1 ) ) . '</span>' . esc_html( $labels[ $key ] ) . '</li>';
+		}
+		echo '</ol>';
+
+		echo '<div class="artinar-wizard__card">';
+		if ( '' !== $error ) {
+			echo '<div class="notice notice-error inline"><p>' . esc_html( $error ) . '</p></div>';
+		}
+
+		switch ( $step ) {
+			case 'connect':
+				$this->render_connect();
+				break;
+			case 'settings':
+				$this->render_settings();
+				break;
+			case 'ready':
+				$this->render_ready();
+				break;
+			case 'welcome':
+			default:
+				$this->render_welcome();
+				break;
+		}
+		echo '</div>'; // card.
+		echo '</div>'; // wrap.
+	}
+
+	/**
+	 * Welcome step.
+	 *
+	 * @return void
+	 */
+	private function render_welcome(): void {
+		echo '<h2>' . esc_html__( 'Show your art on your customers’ walls', 'artinar' ) . '</h2>';
+		echo '<p>' . esc_html__( 'ArtInAR turns your product images into realistic 3D canvases that customers can preview at true scale in their own room — straight from their phone, no app required. This wizard connects your store and gets the AR button live.', 'artinar' ) . '</p>';
+		echo '<p class="artinar-highlight">' . esc_html__( 'Start with a free demo — no payment and no credit card required.', 'artinar' ) . '</p>';
+		echo '<ul class="artinar-list">';
+		echo '<li>' . esc_html__( 'Connect your store to ArtInAR (just your email).', 'artinar' ) . '</li>';
+		echo '<li>' . esc_html__( 'Choose where the AR button appears.', 'artinar' ) . '</li>';
+		echo '<li>' . esc_html__( 'Start uploading artwork in your ArtInAR dashboard.', 'artinar' ) . '</li>';
+		echo '</ul>';
+		echo '<p class="artinar-actions"><a class="button button-primary button-hero" href="' . esc_url( $this->step_url( 'connect' ) ) . '">' . esc_html__( 'Get started', 'artinar' ) . '</a></p>';
+	}
+
+	/**
+	 * Connect step.
+	 *
+	 * @return void
+	 */
+	private function render_connect(): void {
+		if ( $this->is_connected() ) {
+			echo '<h2>' . esc_html__( 'Your store is connected', 'artinar' ) . '</h2>';
+			echo '<p>' . sprintf(
+				/* translators: %s: connected email address. */
+				esc_html__( 'Connected as %s. You can continue, or reconnect with a different email.', 'artinar' ),
+				'<strong>' . esc_html( (string) get_option( 'artinar_connected_email', '' ) ) . '</strong>'
+			) . '</p>';
+			echo '<p class="artinar-actions"><a class="button button-primary" href="' . esc_url( $this->step_url( 'settings' ) ) . '">' . esc_html__( 'Continue', 'artinar' ) . '</a></p>';
+			echo '<hr />';
+		}
+
+		$email = (string) get_option( 'artinar_connected_email', '' );
+		if ( '' === $email ) {
+			$user  = wp_get_current_user();
+			$email = $user ? (string) $user->user_email : '';
+		}
+
+		$wc_active   = function_exists( 'wc_rand_hash' );
+		$can_connect = $wc_active;
+
+		echo '<h2>' . esc_html__( 'Connect your store', 'artinar' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Enter your email to start your free ArtInAR demo and link this store. We’ll automatically set up the secure connection so ArtInAR can sync your products — you don’t need to copy any keys, and no payment is required to start.', 'artinar' ) . '</p>';
+
+		if ( ! $wc_active ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'WooCommerce is not active. Please activate WooCommerce before connecting.', 'artinar' ) . '</p></div>';
+		}
+
+		echo '<form method="post" action="' . esc_url( $this->step_url( 'connect' ) ) . '">';
+		wp_nonce_field( 'artinar_wizard' );
+		echo '<input type="hidden" name="artinar_wizard_action" value="connect" />';
+		echo '<p><label for="artinar_email"><strong>' . esc_html__( 'Email address', 'artinar' ) . '</strong></label><br />';
+		echo '<input type="email" id="artinar_email" name="artinar_email" class="regular-text" required value="' . esc_attr( $email ) . '" /></p>';
+		echo '<p class="artinar-actions">';
+		echo '<button type="submit" name="artinar_intent" value="demo" class="button button-primary button-hero"' . disabled( $can_connect, false, false ) . '>' . esc_html__( 'Start free demo', 'artinar' ) . '</button> ';
+		echo '<button type="submit" name="artinar_intent" value="subscribe" class="button button-hero"' . disabled( $can_connect, false, false ) . '>' . esc_html__( 'Connect and choose a plan', 'artinar' ) . '</button> ';
+		echo '<a class="button-link" href="' . esc_url( $this->step_url( 'settings' ) ) . '">' . esc_html__( 'Skip for now', 'artinar' ) . '</a>';
+		echo '</p>';
+		echo '<p class="description">' . esc_html__( 'Both options connect your store the same way. The demo is free and needs no card; you can pick a plan whenever you like.', 'artinar' ) . '</p>';
+		echo '</form>';
+	}
+
+	/**
+	 * Display-settings step.
+	 *
+	 * @return void
+	 */
+	private function render_settings(): void {
+		$enable_hook = 1 === (int) get_option( 'artinar_enable_hook', 1 );
+		$hook        = (string) get_option( 'artinar_hook_position', 'woocommerce_before_add_to_cart_button' );
+		$button_text = (string) get_option( 'artinar_button_text', __( 'View on your wall', 'artinar' ) );
+		$enable_qr   = 1 === (int) get_option( 'artinar_enable_qr', 1 );
+
+		$hooks = array(
+			'woocommerce_before_add_to_cart_button' => __( 'Before the Add to cart button', 'artinar' ),
+			'woocommerce_after_add_to_cart_button'  => __( 'After the Add to cart button', 'artinar' ),
+			'woocommerce_single_product_summary'    => __( 'Product summary (below title)', 'artinar' ),
+		);
+
+		echo '<h2>' . esc_html__( 'How the button appears', 'artinar' ) . '</h2>';
+		echo '<form method="post" action="' . esc_url( $this->step_url( 'settings' ) ) . '">';
+		wp_nonce_field( 'artinar_wizard' );
+		echo '<input type="hidden" name="artinar_wizard_action" value="save_settings" />';
+
+		echo '<table class="form-table" role="presentation"><tbody>';
+
+		echo '<tr><th scope="row">' . esc_html__( 'Automatic display', 'artinar' ) . '</th><td>';
+		echo '<label><input type="checkbox" name="artinar_enable_hook" value="1" ' . checked( $enable_hook, true, false ) . ' /> ' . esc_html__( 'Show the button automatically on product pages', 'artinar' ) . '</label>';
+		echo '</td></tr>';
+
+		echo '<tr><th scope="row"><label for="artinar_hook_position">' . esc_html__( 'Button position', 'artinar' ) . '</label></th><td>';
+		echo '<select id="artinar_hook_position" name="artinar_hook_position">';
+		foreach ( $hooks as $value => $label ) {
+			echo '<option value="' . esc_attr( $value ) . '" ' . selected( $hook, $value, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select></td></tr>';
+
+		echo '<tr><th scope="row"><label for="artinar_button_text">' . esc_html__( 'Button text', 'artinar' ) . '</label></th><td>';
+		echo '<input type="text" id="artinar_button_text" name="artinar_button_text" class="regular-text" value="' . esc_attr( $button_text ) . '" /></td></tr>';
+
+		echo '<tr><th scope="row">' . esc_html__( 'Desktop QR code', 'artinar' ) . '</th><td>';
+		echo '<label><input type="checkbox" name="artinar_enable_qr" value="1" ' . checked( $enable_qr, true, false ) . ' /> ' . esc_html__( 'Show a QR code on desktop so visitors can open AR on their phone', 'artinar' ) . '</label>';
+		echo '</td></tr>';
+
+		echo '</tbody></table>';
+
+		echo '<p class="artinar-actions"><button type="submit" class="button button-primary button-hero">' . esc_html__( 'Save and continue', 'artinar' ) . '</button></p>';
+		echo '</form>';
+	}
+
+	/**
+	 * Final step.
+	 *
+	 * @return void
+	 */
+	private function render_ready(): void {
+		$connected = $this->is_connected();
+		$ar_count  = $this->count_ar_products();
+
+		echo '<h2>' . esc_html__( 'You’re all set', 'artinar' ) . '</h2>';
+
+		echo '<ul class="artinar-checklist">';
+		echo '<li class="' . ( $connected ? 'ok' : 'todo' ) . '">' . ( $connected
+			? esc_html__( 'Store connected to ArtInAR.', 'artinar' )
+			: esc_html__( 'Store not connected yet — you can connect later from the wizard.', 'artinar' ) ) . '</li>';
+
+		if ( $ar_count > 0 ) {
+			echo '<li class="ok">' . esc_html(
+				sprintf(
+					/* translators: %d: number of products. */
+					_n( '%d product already has an AR preview.', '%d products already have an AR preview.', $ar_count, 'artinar' ),
+					$ar_count
+				)
+			) . '</li>';
+		} else {
+			echo '<li class="todo">' . esc_html__( 'No products have AR yet. Upload artwork in your ArtInAR dashboard to generate previews.', 'artinar' ) . '</li>';
+		}
+
+		$status = $connected ? $this->get_status() : null;
+		$full   = is_array( $status ) && ! empty( $status['limit_reached'] );
+
+		if ( is_array( $status ) && null !== $status['product_limit'] ) {
+			echo '<li class="' . ( $full ? 'todo' : 'ok' ) . '">' . esc_html(
+				sprintf(
+					/* translators: %1$s: plan name. %2$d: products in use. %3$d: product limit. */
+					__( '%1$s plan — %2$d of %3$d products in use.', 'artinar' ),
+					$status['plan_label'] ? $status['plan_label'] : $status['plan'],
+					(int) $status['products_used'],
+					(int) $status['product_limit']
+				)
+			) . '</li>';
+		}
+		echo '</ul>';
+
+		if ( $full ) {
+			echo '<p class="artinar-warning">' . esc_html(
+				sprintf(
+					/* translators: %d: number of products skipped. */
+					_n(
+						'%d artwork could not be added because your plan is full. Upgrade to give it an AR preview too.',
+						'%d artworks could not be added because your plan is full. Upgrade to give them an AR preview too.',
+						(int) $status['products_skipped'],
+						'artinar'
+					),
+					(int) $status['products_skipped']
+				)
+			) . '</p>';
+		}
+
+		// When connected, log the owner straight into the dashboard; otherwise link plainly.
+		$dashboard_url = $connected ? $this->dashboard_login_url() : ARTINAR_API_BASE;
+		// Lead with the plan picker when they came here to buy, or when their plan
+		// is already turning artwork away.
+		$wants_plan = $full || ( $connected && 'subscribe' === (string) get_option( 'artinar_signup_intent', '' ) );
+
+		echo '<p class="artinar-actions">';
+
+		if ( $wants_plan ) {
+			// They asked to buy: lead with the plan picker, keep the dashboard as the escape hatch.
+			echo '<a class="button button-primary button-hero" href="' . esc_url( $this->dashboard_login_url( 'subscribe' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Choose your plan', 'artinar' ) . '</a> ';
+			echo '<a class="button button-hero" href="' . esc_url( $dashboard_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open ArtInAR dashboard', 'artinar' ) . '</a> ';
+		} else {
+			echo '<a class="button button-primary button-hero" href="' . esc_url( $dashboard_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open ArtInAR dashboard', 'artinar' ) . '</a> ';
+			if ( $connected ) {
+				echo '<a class="button button-hero" href="' . esc_url( $this->dashboard_login_url( 'subscribe' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'View plans', 'artinar' ) . '</a> ';
+			}
+		}
+
+		echo '<a class="button" href="' . esc_url( admin_url( 'options-general.php?page=artinar' ) ) . '">' . esc_html__( 'Go to settings', 'artinar' ) . '</a>';
+		echo '</p>';
+	}
+
+	/**
+	 * Inline wizard styles.
+	 *
+	 * @return void
+	 */
+	private function styles(): void {
+		echo '<style>
+			.artinar-wizard{max-width:720px;}
+			.artinar-wizard__title{margin-top:18px;}
+			.artinar-steps{display:flex;gap:0;list-style:none;margin:18px 0 0;padding:0;counter-reset:none;}
+			.artinar-step{flex:1;position:relative;padding:0 6px 12px;color:#8c8f94;font-size:13px;text-align:center;border-bottom:3px solid #dcdcde;}
+			.artinar-step.current{color:#1d2327;border-bottom-color:#2271b1;font-weight:600;}
+			.artinar-step.done{color:#1d2327;border-bottom-color:#2271b1;}
+			.artinar-step__num{display:block;width:26px;height:26px;line-height:26px;margin:0 auto 6px;border-radius:50%;background:#dcdcde;color:#fff;font-weight:600;}
+			.artinar-step.current .artinar-step__num,.artinar-step.done .artinar-step__num{background:#2271b1;}
+			.artinar-wizard__card{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:24px 28px;margin-top:20px;box-shadow:0 1px 2px rgba(0,0,0,0.04);}
+			.artinar-wizard__card h2{margin-top:0;}
+			.artinar-actions{margin-top:24px;}
+			.artinar-highlight{display:inline-block;background:#edf7ed;border:1px solid #c3e6c3;color:#1e4620;border-radius:6px;padding:8px 12px;font-weight:600;}
+			.artinar-warning{background:#fcf9e8;border-left:4px solid #dba617;padding:10px 12px;margin:16px 0 0;}
+			.artinar-list,.artinar-checklist{margin:12px 0 0;padding:0;list-style:none;}
+			.artinar-list li,.artinar-checklist li{padding:6px 0 6px 26px;position:relative;}
+			.artinar-list li:before,.artinar-checklist li.ok:before{content:"";position:absolute;left:2px;top:11px;width:12px;height:7px;border-left:2px solid #2271b1;border-bottom:2px solid #2271b1;transform:rotate(-45deg);}
+			.artinar-checklist li.todo:before{content:"!";position:absolute;left:4px;top:6px;color:#bd8600;font-weight:700;}
+		</style>';
+	}
+}

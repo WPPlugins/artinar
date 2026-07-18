@@ -4,25 +4,48 @@ Tags: woocommerce, 3d, augmented reality, product, shortcode
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.3
+Stable tag: 1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Convert 2D paintings into realistic 3D canvas models that customers can preview on their wall in Augmented Reality.
 
 == Description ==
-Art In AR adds an AR/3D button to WooCommerce product pages so customers can view your product in their own space. It supports GLB (Android) and USDZ (iOS) models and works with Advanced Custom Fields (ACF) or standard post meta.
+**Sell more art without more marketing.** ArtInAR lets art galleries and individual artists show their work at true scale on the customer's own wall, right before they buy. While competitors show static photos, you offer a real, in-room experience — removing doubt about dimensions and atmosphere, and reducing returns.
 
-Features:
-- Automatic button display via a configurable WooCommerce hook
+ArtInAR adds a "View in your room" button to your WooCommerce product pages. On a phone the button opens the AR preview page, which guides the visitor and then launches native Augmented Reality (AR Quick Look on iOS, Scene Viewer on Android) — straight in the mobile browser, with no app to install. On desktop an optional QR code lets visitors scan and open the same preview on their phone.
+
+Built specifically for art: your 2D image is automatically turned into a realistic 3D canvas with proper depth and shadow (not a generic furniture/product viewer), shown at 100% scale accuracy.
+
+= How it works =
+1. Upload your artwork image.
+2. ArtInAR automatically creates a realistic 3D canvas — no 3D knowledge required.
+3. The plugin adds a "View in your room" button to the matching WooCommerce product.
+4. The customer taps the button on mobile (or scans the QR code on desktop).
+5. The camera opens and the artwork appears at actual scale on their wall.
+
+= Why galleries and artists use it =
+- **Increase sales** — customers see the work at true size in their own interior, so they buy with confidence.
+- **Fewer returns** — less hesitation about dimensions, visual impact and spatial fit.
+- **No technical barrier** — automatic 2D-to-3D conversion; no 3D modelling skills needed.
+- **Made for art** — realistic canvases with depth and shadow, designed for paintings.
+- **Browser-based** — works directly in mobile browsers; nothing for customers to install.
+- **Seamless WooCommerce integration** — fits naturally into your existing storefront.
+
+The preview page (interstitial) is hosted by the ArtInAR back-end; the plugin links to it via a per-product preview URL stored in post meta. This keeps the on-boarding and 3D experience in one place and works the same whether a visitor arrives from the product page or by scanning a QR code.
+
+= Plugin features =
+- "View in your room" button, auto-displayed via a configurable WooCommerce hook
 - Shortcode: `[art_in_ar_buttons]` for manual placement
-- GLB and USDZ URLs via meta keys
+- Per-product AR preview URL via a meta key (supports variable products per variation)
 - Optional QR-code fallback for desktop/unsupported devices
-- Lightweight and privacy-friendly: no tracking, no external ads.
+- Lightweight and privacy-friendly: no tracking, no external ads on the product page
+
+Start with a free demo — no payment and no credit card required. The setup wizard creates your demo account in one step (just your email). ArtInAR is then offered as a subscription for catalogues ranging from around 100 to 5,000+ works; see https://artinar.app/ for current plans and details.
 
 = Translations =
 - Base language: English (`artinar`).
-- Included locales: Dutch (Netherlands `nl_NL`), Dutch (Belgium `nl_BE`), German (Germany `de_DE`).
+- Included locales: Dutch (Netherlands `nl_NL`), Dutch (Belgium `nl_BE`), German (`de_DE`), French (`fr_FR`), Spanish (`es_ES`), Italian (`it_IT`), Portuguese (`pt_PT`).
 - Community translations are managed via translate.wordpress.org. When this plugin is hosted on WordPress.org, translations are delivered automatically.
 
 = Requirements =
@@ -32,34 +55,47 @@ Features:
 
 == Installation ==
 1. Upload the plugin folder to `/wp-content/plugins/` or install via the WordPress dashboard.
-2. Activate the plugin through the ‘Plugins’ menu in WordPress.
-3. Configure the meta keys and texts via Settings → Art In AR.
-   - Default meta keys: `art_in_ar_glb_url` and `art_in_ar_usdz_url`.
-4. Add the GLB/USDZ URLs to your product (via ACF or post meta).
-5. Optional: use the `[art_in_ar_buttons]` shortcode to place the buttons manually.
+2. Activate the plugin. The setup wizard opens automatically — enter your email to start a free demo (no payment required); it connects your store automatically.
+3. Configure the meta key and texts via Settings → Art In AR.
+   - Default preview URL meta key: `art_in_ar_preview_url`.
+4. Store the AR preview URL on your product in that meta key (typically pushed automatically by your AR back-end).
+5. Optional: use the `[art_in_ar_buttons]` shortcode to place the button manually.
 
 == Frequently Asked Questions ==
 
-= The 3D model fails to load ("Failed to fetch") =
-If you host your GLB files on a different domain or a CDN, ensure that your server sends the correct CORS headers. Specifically, the `Access-Control-Allow-Origin` header must be present. The plugin automatically adds `crossorigin="anonymous"` when an external URL is detected to support this.
+= Where do I store the AR preview URL? =
+Use the standard post meta field `art_in_ar_preview_url` (configurable via Settings → Art In AR). This is usually pushed automatically by your AR back-end. The value is read with `get_post_meta()`, so it is also compatible with an ACF field that uses the same key.
 
-= Where do I store the GLB/USDZ URLs? =
-Use the standard post meta fields `art_in_ar_glb_url` and/or `art_in_ar_usdz_url`. If ACF is installed, you can also use ACF fields with those keys.
-
-= Does this work without ACF? =
-Yes. The plugin tries `get_field()` first and falls back to `get_post_meta()`.
+= Nothing shows on the product page =
+The button/QR only appears when the product (or, for variable products, the selected variation) has a value in the preview URL meta key. Make sure your AR back-end has pushed `art_in_ar_preview_url` for that product.
 
 = Can I change the button position? =
 Yes, via Settings → Art In AR you can adjust the WooCommerce hook or disable automatic display and use the shortcode.
 
 = Does the plugin load external scripts or track users? =
-Yes, it utilizes Google Scene Viewer for AR on Android. No tracking is performed by the plugin itself. The QR-code styling library is bundled locally for better privacy. See the Privacy section for more details.
+No tracking is performed by the plugin itself. The native AR experience (AR Quick Look / Scene Viewer) and the 3D models are served by the AR preview page you link to, not by this plugin. The QR-code styling library is bundled locally for better privacy. See the Privacy section for more details.
 
 == Screenshots ==
 1. Example of the AR/3D button on the product page.
 2. Settings page with meta key and text options.
 
 == Changelog ==
+= 1.6 =
+* The desktop QR code is now enabled by default, so visitors on desktop can immediately scan to view artwork in AR on their phone. You can still turn it off under Settings → Art In AR.
+* When connecting your store, your WordPress site title is now sent as the shop name in ArtInAR.
+* The setup wizard now shows which ArtInAR plan your store is on and how many of its products are in use.
+* Added a notice for when your plan is full. ArtInAR only converts as many products as your plan holds; until now the artwork that didn't fit was skipped without WordPress telling you. The notice reports how many were left out and links straight to the plan picker.
+
+= 1.5 =
+* Added a setup wizard that opens on activation: start a free demo and connect your store to ArtInAR (one-click, email only — it provisions the account and creates the WooCommerce REST key automatically), choose how the button is displayed, and see a final readiness check.
+* Added a "Setup" link on the Plugins screen and a "Run setup wizard" button on the settings page.
+* Added translations for French (fr_FR), Spanish (es_ES), Italian (it_IT) and Portuguese (pt_PT), and refreshed the Dutch and German translations. Bundled translations are now loaded for self-hosted installs.
+
+= 1.4 =
+* The button and QR code now link to a hosted AR preview page (interstitial) via a per-product `art_in_ar_preview_url` meta key, instead of launching native AR directly. On-boarding and the 3D/AR experience now live on that page.
+* Settings: replaced the GLB/USDZ meta keys with a single "Preview URL meta key".
+* Removed the in-plugin native AR launch and QR hash auto-open (now handled by the preview page).
+
 = 1.3 =
 * QR fallback redesign to boost AR engagement: larger, more scannable QR code, a product image teaser with an AR badge, a benefit-led default title, and an attention-drawing pulse.
 
@@ -81,14 +117,13 @@ Adds per-variation AR/3D model support for WooCommerce variable products.
 Initial stable release.
 
 == Privacy ==
-This plugin is designed with privacy in mind.
+This plugin is designed with privacy in mind. It does not load external scripts or send any data on the product page; it only links to the AR preview URL you configure.
 
-1. **Google Scene Viewer**
-   - **Service:** An Android system component for viewing 3D models in AR.
-   - **Usage:** Used to display GLB models on Android devices.
-   - **Data sent:** When an Android user clicks the "View on your wall" button, the URL of the GLB model is sent to Google's Scene Viewer.
-   - **Terms & Privacy:** [Google Terms of Service](https://policies.google.com/terms) / [Google Privacy Policy](https://policies.google.com/privacy)
+1. **AR preview page (interstitial)**
+   - **Service:** The AR preview page hosted by your own AR back-end, which the button and QR code link to.
+   - **Usage:** Guides the visitor and launches native AR (AR Quick Look on iOS, Google Scene Viewer on Android). Any data sent to those native viewers, and the serving of the 3D models, happens on that page — not by this plugin.
+   - **Responsibility:** Because you host the preview page and the models, this is subject to your own privacy policy.
 
 The `qr-code-styling` library is bundled within the plugin and is loaded locally from your own server, so no IP addresses are shared with a third-party CDN for this purpose.
 
-Optionally, you can enable a QR display (Settings → Art In AR). When enabled, a QR code is generated using the `qr-code-styling` library. If you host your own GLB/USDZ assets on an external domain, this is your own responsibility and subject to your privacy policy.
+Optionally, you can enable a QR display (Settings → Art In AR). When enabled, a QR code encoding your preview URL is generated locally using the `qr-code-styling` library.

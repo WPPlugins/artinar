@@ -1,97 +1,428 @@
+# ArtInAR Dutch (Netherlands) translation.
+# Copyright (C) 2026 Roesware.
+# This file is distributed under the same license as the ArtInAR package.
 msgid ""
 msgstr ""
-"Project-Id-Version: ArtInAR 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
-"POT-Creation-Date: 2025-12-14 00:00+0000\n"
-"PO-Revision-Date: 2025-12-14 00:00+0000\n"
-"Last-Translator: \n"
+"Project-Id-Version: ArtInAR 1.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trunk\n"
+"POT-Creation-Date: 2026-07-17T14:13:36+00:00\n"
+"PO-Revision-Date: 2026-06-30 17:23+0200\n"
+"Last-Translator: ArtInAR\n"
 "Language-Team: Dutch (Netherlands)\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: artinar\n"
 
-#: includes/class-art-in-ar.php:109
+#. Plugin Name of the plugin
+#: artinar.php
+msgid "ArtInAR – 2D to 3D Art"
+msgstr ""
+
+#. Description of the plugin
+#: artinar.php
+msgid ""
+"Convert 2D paintings into realistic 3D canvas models that customers can "
+"preview on their wall in Augmented Reality."
+msgstr ""
+"Zet 2D-schilderijen om in realistische 3D-doeken die klanten via Augmented "
+"Reality op hun eigen muur kunnen bekijken."
+
+#. Author of the plugin
+#: artinar.php
+msgid "Roesware"
+msgstr ""
+
+#. Author URI of the plugin
+#: artinar.php
+msgid "https://roesware.nl"
+msgstr ""
+
+#: artinar.php:102 includes/class-plugin.php:149 includes/class-plugin.php:335
+#: includes/class-setup-wizard.php:841
+msgid "View on your wall"
+msgstr "Bekijk aan je muur"
+
+#: artinar.php:103 includes/class-plugin.php:150 includes/class-plugin.php:346
+msgid "For the best experience, view this product in 3D on your phone."
+msgstr "Voor de beste ervaring bekijk je dit product in 3D op je telefoon."
+
+#: artinar.php:108 includes/class-plugin.php:152 includes/class-plugin.php:362
+msgid "See this artwork on your own wall"
+msgstr "Bekijk dit kunstwerk aan je eigen muur"
+
+#: artinar.php:109 includes/class-plugin.php:153 includes/class-plugin.php:373
+msgid "Scan the code with your phone to view it in your room."
+msgstr "Scan de code met je telefoon om het in je kamer te bekijken."
+
+#: artinar.php:126
+msgid "Setup"
+msgstr "Instellen"
+
+#: includes/class-plugin.php:309 includes/class-plugin.php:397
 msgid "Art In AR settings"
-msgstr "Art In AR instellingen"
+msgstr "Art In AR-instellingen"
 
-#: includes/class-art-in-ar.php:110
+#: includes/class-plugin.php:311
 msgid "Configure the meta keys and UI texts."
-msgstr "Configureer de meta-sleutels en UI-teksten."
+msgstr "Stel de metasleutels en interfaceteksten in."
 
-#: includes/class-art-in-ar.php:113
-msgid "GLB meta key"
-msgstr "GLB-metakey"
+#: includes/class-plugin.php:318
+msgid "Preview URL meta key"
+msgstr "Metasleutel voor preview-URL"
 
-#: includes/class-art-in-ar.php:114
-msgid "USDZ meta key"
-msgstr "USDZ-metakey"
-
-#: includes/class-art-in-ar.php:115
+#: includes/class-plugin.php:329 includes/class-setup-wizard.php:868
 msgid "Button text"
 msgstr "Knoptekst"
 
-#: includes/class-art-in-ar.php:116
+#: includes/class-plugin.php:340
 msgid "Fallback text"
-msgstr "Fallback-tekst"
+msgstr "Terugvalwaarde tekst"
 
-#: includes/class-art-in-ar.php:118
+#: includes/class-plugin.php:350
 msgid "Automatically display via hook"
 msgstr "Automatisch tonen via hook"
 
-#: includes/class-art-in-ar.php:119
+#: includes/class-plugin.php:351
 msgid "Hook position"
 msgstr "Hook-positie"
 
-#: includes/class-art-in-ar.php:121
+#: includes/class-plugin.php:353
 msgid "Show QR on desktop/unsupported"
-msgstr "Toon QR op desktop/niet-ondersteund"
+msgstr "QR tonen op desktop/niet-ondersteund"
 
-#: includes/class-art-in-ar.php:122
+#: includes/class-plugin.php:356
 msgid "QR title"
 msgstr "QR-titel"
 
-#: includes/class-art-in-ar.php:123
+#: includes/class-plugin.php:367
 msgid "QR note"
-msgstr "QR-notitie"
+msgstr "QR-opmerking"
 
-#: includes/class-art-in-ar.php:127
+#: includes/class-plugin.php:384
 msgid "Art In AR"
 msgstr "Art In AR"
 
-#: includes/class-art-in-ar.php:135
-msgid "Use the %s shortcode to place the buttons manually."
-msgstr "Gebruik de shortcode %s om de knoppen handmatig te plaatsen."
+#: includes/class-plugin.php:398
+msgid "Run setup wizard"
+msgstr "Configuratiewizard starten"
 
-#: includes/class-art-in-ar.php:157
+#. translators: %s: the shortcode tag users can place to render the AR
+#. buttons.
+#: includes/class-plugin.php:405
+#, php-format
+msgid "Use the %s shortcode to place the buttons manually."
+msgstr "Gebruik de %s shortcode om de knoppen handmatig te plaatsen."
+
+#: includes/class-plugin.php:431
 msgid "Enable"
 msgstr "Inschakelen"
 
-#: includes/class-art-in-ar.php:164
+#: includes/class-plugin.php:444 includes/class-setup-wizard.php:845
 msgid "Before the Add to cart button"
-msgstr "Voor de ‘In winkelwagen’-knop"
+msgstr "Vóór de knop In winkelwagen"
 
-#: includes/class-art-in-ar.php:165
+#: includes/class-plugin.php:445 includes/class-setup-wizard.php:846
 msgid "After the Add to cart button"
-msgstr "Na de ‘In winkelwagen’-knop"
+msgstr "Na de knop In winkelwagen"
 
-#: includes/class-art-in-ar.php:166
+#: includes/class-plugin.php:446 includes/class-setup-wizard.php:847
 msgid "Product summary (below title)"
-msgstr "Productsamenvatting (onder titel)"
+msgstr "Productsamenvatting (onder de titel)"
 
-#: art-in-ar.php:70 assets/js/artinar.js:7 includes/class-art-in-ar.php:47
-msgid "View on your wall"
-msgstr "Bekijk aan jouw muur"
+#: includes/class-setup-wizard.php:88 includes/class-setup-wizard.php:89
+#: includes/class-setup-wizard.php:735
+msgid "ArtInAR setup"
+msgstr "ArtInAR instellen"
 
-#: art-in-ar.php:71 assets/js/artinar.js:83 includes/class-art-in-ar.php:48
-msgid "For the best experience, view this product in 3D on your phone."
-msgstr "Bekijk dit product in 3D via je telefoon voor de beste ervaring."
+#. translators: %s: link to start the setup wizard.
+#: includes/class-setup-wizard.php:152
+#, php-format
+msgid ""
+"ArtInAR is almost ready. %s to connect your store and start showing artwork "
+"in AR."
+msgstr ""
+"ArtInAR is bijna klaar. %s om je winkel te verbinden en kunst in AR te "
+"tonen."
 
-#: art-in-ar.php:77 assets/js/artinar.js:85 includes/class-art-in-ar.php:50
-msgid "See this artwork on your own wall"
-msgstr "Zie dit kunstwerk op je eigen muur"
+#: includes/class-setup-wizard.php:153
+msgid "Run the setup wizard"
+msgstr "Start de configuratiewizard"
 
-#: art-in-ar.php:78 includes/class-art-in-ar.php:51
-msgid "Scan the code with your phone to view it in your room."
-msgstr "Scan de code met je telefoon en bekijk het in jouw kamer."
+#: includes/class-setup-wizard.php:188
+msgid "Please enter a valid email address."
+msgstr "Voer een geldig e-mailadres in."
+
+#: includes/class-setup-wizard.php:198
+msgid "WooCommerce must be active to connect."
+msgstr "WooCommerce moet actief zijn om te verbinden."
+
+#: includes/class-setup-wizard.php:224
+msgid "Connection failed: the server did not return an access token."
+msgstr "Verbinden mislukt: de server gaf geen toegangstoken terug."
+
+#. translators: %d: HTTP status code.
+#: includes/class-setup-wizard.php:365
+#, php-format
+msgid "The server returned an error (HTTP %d)."
+msgstr "De server gaf een fout terug (HTTP %d)."
+
+#: includes/class-setup-wizard.php:399
+msgid "Could not create a WooCommerce API key."
+msgstr "Kon geen WooCommerce API-sleutel aanmaken."
+
+#: includes/class-setup-wizard.php:451 includes/class-setup-wizard.php:640
+msgid "You are not allowed to do this."
+msgstr "Je hebt geen toestemming om dit te doen."
+
+#: includes/class-setup-wizard.php:478 includes/class-setup-wizard.php:527
+msgid "Your store is not connected yet."
+msgstr "Je winkel is nog niet verbonden."
+
+#: includes/class-setup-wizard.php:498
+msgid "The dashboard login link could not be created."
+msgstr "De inloglink voor het dashboard kon niet worden aangemaakt."
+
+#: includes/class-setup-wizard.php:521
+msgid "The ArtInAR status could not be retrieved."
+msgstr "De ArtInAR-status kon niet worden opgehaald."
+
+#. translators: %s: plan name, e.g. Demo.
+#: includes/class-setup-wizard.php:609
+#, php-format
+msgid "Your ArtInAR %s plan is full."
+msgstr "Je ArtInAR %s-plan is vol."
+
+#. translators: %1$d: number of products skipped. %2$d: product limit of the
+#. current plan.
+#: includes/class-setup-wizard.php:617
+#, php-format
+msgid ""
+"%1$d artwork was not given an AR preview because your plan holds %2$d "
+"products."
+msgid_plural ""
+"%1$d artworks were not given an AR preview because your plan holds %2$d "
+"products."
+msgstr[0] ""
+"%1$d kunstwerk heeft geen AR-preview gekregen omdat je plan %2$d producten "
+"bevat."
+msgstr[1] ""
+"%1$d kunstwerken hebben geen AR-preview gekregen omdat je plan %2$d "
+"producten bevat."
+
+#: includes/class-setup-wizard.php:628
+msgid "Upgrade your plan"
+msgstr "Upgrade je plan"
+
+#: includes/class-setup-wizard.php:629
+msgid "Dismiss"
+msgstr "Verbergen"
+
+#: includes/class-setup-wizard.php:724
+msgid "Welcome"
+msgstr "Welkom"
+
+#: includes/class-setup-wizard.php:725
+msgid "Connect"
+msgstr "Verbinden"
+
+#: includes/class-setup-wizard.php:726
+msgid "Display"
+msgstr "Weergave"
+
+#: includes/class-setup-wizard.php:727
+msgid "Done"
+msgstr "Klaar"
+
+#: includes/class-setup-wizard.php:775
+msgid "Show your art on your customers’ walls"
+msgstr "Toon je kunst aan de muren van je klanten"
+
+#: includes/class-setup-wizard.php:776
+msgid ""
+"ArtInAR turns your product images into realistic 3D canvases that customers "
+"can preview at true scale in their own room — straight from their phone, no "
+"app required. This wizard connects your store and gets the AR button live."
+msgstr ""
+"ArtInAR verandert je productafbeeldingen in realistische 3D-doeken die "
+"klanten op ware grootte in hun eigen kamer kunnen bekijken — rechtstreeks "
+"vanaf hun telefoon, zonder app. Deze wizard verbindt je winkel en zet de AR-"
+"knop live."
+
+#: includes/class-setup-wizard.php:777
+msgid "Start with a free demo — no payment and no credit card required."
+msgstr "Begin met een gratis demo — geen betaling en geen creditcard nodig."
+
+#: includes/class-setup-wizard.php:779
+msgid "Connect your store to ArtInAR (just your email)."
+msgstr "Verbind je winkel met ArtInAR (alleen je e-mailadres)."
+
+#: includes/class-setup-wizard.php:780
+msgid "Choose where the AR button appears."
+msgstr "Kies waar de AR-knop verschijnt."
+
+#: includes/class-setup-wizard.php:781
+msgid "Start uploading artwork in your ArtInAR dashboard."
+msgstr "Begin met het uploaden van kunst in je ArtInAR-dashboard."
+
+#: includes/class-setup-wizard.php:783
+msgid "Get started"
+msgstr "Aan de slag"
+
+#: includes/class-setup-wizard.php:793
+msgid "Your store is connected"
+msgstr "Je winkel is verbonden"
+
+#. translators: %s: connected email address.
+#: includes/class-setup-wizard.php:796
+#, php-format
+msgid ""
+"Connected as %s. You can continue, or reconnect with a different email."
+msgstr ""
+"Verbonden als %s. Je kunt doorgaan of opnieuw verbinden met een ander "
+"e-mailadres."
+
+#: includes/class-setup-wizard.php:799
+msgid "Continue"
+msgstr "Doorgaan"
+
+#: includes/class-setup-wizard.php:812
+msgid "Connect your store"
+msgstr "Verbind je winkel"
+
+#: includes/class-setup-wizard.php:813
+msgid ""
+"Enter your email to start your free ArtInAR demo and link this store. We’ll "
+"automatically set up the secure connection so ArtInAR can sync your products"
+" — you don’t need to copy any keys, and no payment is required to start."
+msgstr ""
+"Voer je e-mailadres in om je gratis ArtInAR-demo te starten en deze winkel "
+"te koppelen. We stellen automatisch de beveiligde verbinding in zodat "
+"ArtInAR je producten kan synchroniseren — je hoeft geen sleutels te kopiëren"
+" en om te beginnen is geen betaling nodig."
+
+#: includes/class-setup-wizard.php:816
+msgid ""
+"WooCommerce is not active. Please activate WooCommerce before connecting."
+msgstr "WooCommerce is niet actief. Activeer WooCommerce voordat je verbindt."
+
+#: includes/class-setup-wizard.php:822
+msgid "Email address"
+msgstr "E-mailadres"
+
+#: includes/class-setup-wizard.php:825
+msgid "Start free demo"
+msgstr "Gratis demo starten"
+
+#: includes/class-setup-wizard.php:826
+msgid "Connect and choose a plan"
+msgstr "Verbinden en een plan kiezen"
+
+#: includes/class-setup-wizard.php:827
+msgid "Skip for now"
+msgstr "Voorlopig overslaan"
+
+#: includes/class-setup-wizard.php:829
+msgid ""
+"Both options connect your store the same way. The demo is free and needs no "
+"card; you can pick a plan whenever you like."
+msgstr ""
+"Beide opties verbinden je winkel op dezelfde manier. De demo is gratis en "
+"vraagt geen kaartgegevens; je kunt op elk moment een plan kiezen."
+
+#: includes/class-setup-wizard.php:850
+msgid "How the button appears"
+msgstr "Hoe de knop verschijnt"
+
+#: includes/class-setup-wizard.php:857
+msgid "Automatic display"
+msgstr "Automatische weergave"
+
+#: includes/class-setup-wizard.php:858
+msgid "Show the button automatically on product pages"
+msgstr "De knop automatisch tonen op productpagina’s"
+
+#: includes/class-setup-wizard.php:861
+msgid "Button position"
+msgstr "Knoppositie"
+
+#: includes/class-setup-wizard.php:871
+msgid "Desktop QR code"
+msgstr "QR-code voor desktop"
+
+#: includes/class-setup-wizard.php:872
+msgid "Show a QR code on desktop so visitors can open AR on their phone"
+msgstr ""
+"Toon een QR-code op desktop zodat bezoekers AR op hun telefoon kunnen openen"
+
+#: includes/class-setup-wizard.php:877
+msgid "Save and continue"
+msgstr "Opslaan en doorgaan"
+
+#: includes/class-setup-wizard.php:890
+msgid "You’re all set"
+msgstr "Alles is geregeld"
+
+#: includes/class-setup-wizard.php:894
+msgid "Store connected to ArtInAR."
+msgstr "Winkel verbonden met ArtInAR."
+
+#: includes/class-setup-wizard.php:895
+msgid "Store not connected yet — you can connect later from the wizard."
+msgstr "Winkel nog niet verbonden — je kunt later verbinden via de wizard."
+
+#. translators: %d: number of products.
+#: includes/class-setup-wizard.php:901
+#, php-format
+msgid "%d product already has an AR preview."
+msgid_plural "%d products already have an AR preview."
+msgstr[0] "%d product heeft al een AR-preview."
+msgstr[1] "%d producten hebben al een AR-preview."
+
+#: includes/class-setup-wizard.php:906
+msgid ""
+"No products have AR yet. Upload artwork in your ArtInAR dashboard to "
+"generate previews."
+msgstr ""
+"Nog geen enkel product heeft AR. Upload kunst in je ArtInAR-dashboard om "
+"previews te genereren."
+
+#. translators: %1$s: plan name. %2$d: products in use. %3$d: product limit.
+#: includes/class-setup-wizard.php:916
+#, php-format
+msgid "%1$s plan — %2$d of %3$d products in use."
+msgstr "%1$s-plan — %2$d van %3$d producten in gebruik."
+
+#. translators: %d: number of products skipped.
+#: includes/class-setup-wizard.php:929
+#, php-format
+msgid ""
+"%d artwork could not be added because your plan is full. Upgrade to give it "
+"an AR preview too."
+msgid_plural ""
+"%d artworks could not be added because your plan is full. Upgrade to give "
+"them an AR preview too."
+msgstr[0] ""
+"%d kunstwerk kon niet worden toegevoegd omdat je plan vol is. Upgrade om ook"
+" dit werk een AR-preview te geven."
+msgstr[1] ""
+"%d kunstwerken konden niet worden toegevoegd omdat je plan vol is. Upgrade "
+"om ook deze werken een AR-preview te geven."
+
+#: includes/class-setup-wizard.php:950
+msgid "Choose your plan"
+msgstr "Kies je plan"
+
+#: includes/class-setup-wizard.php:951 includes/class-setup-wizard.php:953
+msgid "Open ArtInAR dashboard"
+msgstr "ArtInAR-dashboard openen"
+
+#: includes/class-setup-wizard.php:955
+msgid "View plans"
+msgstr "Bekijk de plannen"
+
+#: includes/class-setup-wizard.php:959
+msgid "Go to settings"
+msgstr "Naar instellingen"
