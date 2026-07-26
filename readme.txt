@@ -1,14 +1,14 @@
 === ArtInAR – 2D to 3D Art ===
 Contributors: roesware
-Tags: woocommerce, 3d, augmented reality, product, shortcode
+Tags: woocommerce, augmented reality, 3d, ar, art
 Requires at least: 5.8
 Tested up to: 7.0.2
 Requires PHP: 7.4
-Stable tag: 1.7
+Stable tag: 1.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Convert 2D paintings into realistic 3D canvas models that customers can preview on their wall in Augmented Reality.
+Show artwork at true scale on your customer's own wall in Augmented Reality. Adds a "View in your room" button to WooCommerce — no app needed.
 
 == Description ==
 **Sell more art without more marketing.** ArtInAR lets art galleries and individual artists show their work at true scale on the customer's own wall, right before they buy. While competitors show static photos, you offer a real, in-room experience — removing doubt about dimensions and atmosphere, and reducing returns.
@@ -39,6 +39,7 @@ The preview page (interstitial) is hosted by the ArtInAR back-end; the plugin li
 - Shortcode: `[art_in_ar_buttons]` for manual placement
 - Per-product AR preview URL via a meta key (supports variable products per variation)
 - Optional QR-code fallback for desktop/unsupported devices
+- See each product's AR status right inside WordPress — a column in the Products list and an indicator in the product editor — without logging in to the dashboard
 - Lightweight and privacy-friendly: no tracking, no external ads on the product page
 
 Start with a free demo — no payment and no credit card required. The setup wizard creates your demo account in one step (just your email). ArtInAR is then offered as a subscription for catalogues ranging from around 100 to 5,000+ works; see https://artinar.app/ for current plans and details.
@@ -82,6 +83,10 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 4. One-click setup wizard in WordPress — connect your store with just your email.
 
 == Changelog ==
+= 1.8 =
+* You can now see each product's AR status directly in WordPress: a new "AR" column in the Products list and a status indicator in the product editor (AR ready / processing / queued / failed / no AR yet), so you no longer need to open the ArtInAR dashboard to check where a product stands.
+* Translated the new admin texts into all 13 bundled locales.
+
 = 1.7 =
 * Added six new bundled translations: Brazilian Portuguese (pt_BR), Japanese (ja), Polish (pl_PL), Swedish (sv_SE), Danish (da_DK) and Russian (ru_RU). ArtInAR now ships in 13 locales.
 

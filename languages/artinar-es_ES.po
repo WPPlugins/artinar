@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ArtInAR 1.5\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trunk\n"
-"POT-Creation-Date: 2026-07-17T14:13:36+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
+"POT-Creation-Date: 2026-07-26T12:36:58+00:00\n"
 "PO-Revision-Date: 2026-06-30 17:23+0200\n"
 "Last-Translator: ArtInAR\n"
 "Language-Team: Spanish\n"
@@ -40,25 +40,25 @@ msgstr ""
 msgid "https://roesware.nl"
 msgstr ""
 
-#: artinar.php:102 includes/class-plugin.php:149 includes/class-plugin.php:335
+#: artinar.php:104 includes/class-plugin.php:149 includes/class-plugin.php:335
 #: includes/class-setup-wizard.php:841
 msgid "View on your wall"
 msgstr "Verlo en tu pared"
 
-#: artinar.php:103 includes/class-plugin.php:150 includes/class-plugin.php:346
+#: artinar.php:105 includes/class-plugin.php:150 includes/class-plugin.php:346
 msgid "For the best experience, view this product in 3D on your phone."
 msgstr ""
 "Para una mejor experiencia, mira este producto en 3D desde tu teléfono."
 
-#: artinar.php:108 includes/class-plugin.php:152 includes/class-plugin.php:362
+#: artinar.php:110 includes/class-plugin.php:152 includes/class-plugin.php:362
 msgid "See this artwork on your own wall"
 msgstr "Mira esta obra en tu propia pared"
 
-#: artinar.php:109 includes/class-plugin.php:153 includes/class-plugin.php:373
+#: artinar.php:111 includes/class-plugin.php:153 includes/class-plugin.php:373
 msgid "Scan the code with your phone to view it in your room."
 msgstr "Escanea el código con tu teléfono para verlo en tu habitación."
 
-#: artinar.php:126
+#: artinar.php:128
 msgid "Setup"
 msgstr "Configuración"
 
@@ -110,8 +110,7 @@ msgstr "Art In AR"
 msgid "Run setup wizard"
 msgstr "Ejecutar el asistente de configuración"
 
-#. translators: %s: the shortcode tag users can place to render the AR
-#. buttons.
+#. translators: %s: the shortcode tag users can place to render the AR buttons.
 #: includes/class-plugin.php:405
 #, php-format
 msgid "Use the %s shortcode to place the buttons manually."
@@ -132,6 +131,58 @@ msgstr "Después del botón Añadir al carrito"
 #: includes/class-plugin.php:446 includes/class-setup-wizard.php:847
 msgid "Product summary (below title)"
 msgstr "Resumen del producto (debajo del título)"
+
+#: includes/class-product-status.php:126 includes/class-product-status.php:130
+msgid "AR"
+msgstr "AR"
+
+#: includes/class-product-status.php:180
+msgid "ArtInAR"
+msgstr "ArtInAR"
+
+#: includes/class-product-status.php:199
+msgid ""
+"This product has an AR preview and shows the “View on your wall” button."
+msgstr "Este producto tiene una vista previa en AR y muestra el botón “Verlo en tu pared”."
+
+#: includes/class-product-status.php:200
+msgid "The platform is generating the 3D model for this product."
+msgstr "La plataforma está generando el modelo 3D de este producto."
+
+#: includes/class-product-status.php:201
+msgid "This product is queued for 3D generation on the platform."
+msgstr "Este producto está en cola para la generación 3D en la plataforma."
+
+#: includes/class-product-status.php:202
+msgid ""
+"3D generation failed for this product. Please retry from your ArtInAR "
+"dashboard."
+msgstr "La generación 3D ha fallado para este producto. Vuelve a intentarlo desde tu panel de ArtInAR."
+
+#: includes/class-product-status.php:203
+msgid ""
+"No AR preview yet. Upload artwork in your ArtInAR dashboard to generate one."
+msgstr "Aún no hay vista previa en AR. Sube obras en tu panel de ArtInAR para generar una."
+
+#: includes/class-product-status.php:224
+msgid "AR ready"
+msgstr "AR listo"
+
+#: includes/class-product-status.php:229
+msgid "Processing…"
+msgstr "Procesando…"
+
+#: includes/class-product-status.php:234
+msgid "Queued"
+msgstr "En cola"
+
+#: includes/class-product-status.php:239
+msgid "Failed"
+msgstr "Error"
+
+#: includes/class-product-status.php:244
+msgid "No AR yet"
+msgstr "Sin AR todavía"
 
 #: includes/class-setup-wizard.php:88 includes/class-setup-wizard.php:89
 #: includes/class-setup-wizard.php:735
@@ -196,8 +247,7 @@ msgstr "No se ha podido obtener el estado de ArtInAR."
 msgid "Your ArtInAR %s plan is full."
 msgstr "Tu plan %s de ArtInAR está lleno."
 
-#. translators: %1$d: number of products skipped. %2$d: product limit of the
-#. current plan.
+#. translators: %1$d: number of products skipped. %2$d: product limit of the current plan.
 #: includes/class-setup-wizard.php:617
 #, php-format
 msgid ""
@@ -279,8 +329,7 @@ msgstr "Tu tienda está conectada"
 #. translators: %s: connected email address.
 #: includes/class-setup-wizard.php:796
 #, php-format
-msgid ""
-"Connected as %s. You can continue, or reconnect with a different email."
+msgid "Connected as %s. You can continue, or reconnect with a different email."
 msgstr ""
 "Conectado como %s. Puedes continuar o volver a conectarte con un correo "
 "electrónico diferente."
@@ -296,12 +345,12 @@ msgstr "Conecta tu tienda"
 #: includes/class-setup-wizard.php:813
 msgid ""
 "Enter your email to start your free ArtInAR demo and link this store. We’ll "
-"automatically set up the secure connection so ArtInAR can sync your products"
-" — you don’t need to copy any keys, and no payment is required to start."
+"automatically set up the secure connection so ArtInAR can sync your products "
+"— you don’t need to copy any keys, and no payment is required to start."
 msgstr ""
 "Introduce tu correo electrónico para empezar tu demo gratuita de ArtInAR y "
-"vincular esta tienda. Configuraremos automáticamente la conexión segura para"
-" que ArtInAR pueda sincronizar tus productos; no necesitas copiar ninguna "
+"vincular esta tienda. Configuraremos automáticamente la conexión segura para "
+"que ArtInAR pueda sincronizar tus productos; no necesitas copiar ninguna "
 "clave y no se requiere ningún pago para empezar."
 
 #: includes/class-setup-wizard.php:816

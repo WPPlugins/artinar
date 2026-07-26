@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ArtInAR 1.6.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trunk\n"
-"POT-Creation-Date: 2026-07-17T14:13:36+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
+"POT-Creation-Date: 2026-07-26T12:36:58+00:00\n"
 "PO-Revision-Date: 2026-07-26 12:00+0000\n"
 "Last-Translator: ArtInAR\n"
 "Language-Team: Russian\n"
@@ -13,9 +13,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Domain: artinar\n"
-
 
 #. Plugin Name of the plugin
 #: artinar.php
@@ -24,8 +24,12 @@ msgstr ""
 
 #. Description of the plugin
 #: artinar.php
-msgid "Convert 2D paintings into realistic 3D canvas models that customers can preview on their wall in Augmented Reality."
-msgstr "Преобразуйте 2D-картины в реалистичные 3D-модели холстов, которые покупатели смогут увидеть на своей стене в дополненной реальности (AR)."
+msgid ""
+"Convert 2D paintings into realistic 3D canvas models that customers can "
+"preview on their wall in Augmented Reality."
+msgstr ""
+"Преобразуйте 2D-картины в реалистичные 3D-модели холстов, которые покупатели "
+"смогут увидеть на своей стене в дополненной реальности (AR)."
 
 #. Author of the plugin
 #: artinar.php
@@ -37,37 +41,28 @@ msgstr ""
 msgid "https://roesware.nl"
 msgstr ""
 
-#: artinar.php:102
-#: includes/class-plugin.php:149
-#: includes/class-plugin.php:335
+#: artinar.php:104 includes/class-plugin.php:149 includes/class-plugin.php:335
 #: includes/class-setup-wizard.php:841
 msgid "View on your wall"
 msgstr "Посмотреть на своей стене"
 
-#: artinar.php:103
-#: includes/class-plugin.php:150
-#: includes/class-plugin.php:346
+#: artinar.php:105 includes/class-plugin.php:150 includes/class-plugin.php:346
 msgid "For the best experience, view this product in 3D on your phone."
 msgstr "Для наилучшего результата откройте этот товар в 3D на телефоне."
 
-#: artinar.php:108
-#: includes/class-plugin.php:152
-#: includes/class-plugin.php:362
+#: artinar.php:110 includes/class-plugin.php:152 includes/class-plugin.php:362
 msgid "See this artwork on your own wall"
 msgstr "Посмотрите эту работу на своей стене"
 
-#: artinar.php:109
-#: includes/class-plugin.php:153
-#: includes/class-plugin.php:373
+#: artinar.php:111 includes/class-plugin.php:153 includes/class-plugin.php:373
 msgid "Scan the code with your phone to view it in your room."
 msgstr "Отсканируйте код телефоном, чтобы увидеть её в вашей комнате."
 
-#: artinar.php:126
+#: artinar.php:128
 msgid "Setup"
 msgstr "Настройка"
 
-#: includes/class-plugin.php:309
-#: includes/class-plugin.php:397
+#: includes/class-plugin.php:309 includes/class-plugin.php:397
 msgid "Art In AR settings"
 msgstr "Настройки Art In AR"
 
@@ -79,8 +74,7 @@ msgstr "Настройте meta key и тексты интерфейса."
 msgid "Preview URL meta key"
 msgstr "Meta key URL предпросмотра"
 
-#: includes/class-plugin.php:329
-#: includes/class-setup-wizard.php:868
+#: includes/class-plugin.php:329 includes/class-setup-wizard.php:868
 msgid "Button text"
 msgstr "Текст кнопки"
 
@@ -126,23 +120,71 @@ msgstr "Используйте шорткод %s, чтобы разместит�
 msgid "Enable"
 msgstr "Включить"
 
-#: includes/class-plugin.php:444
-#: includes/class-setup-wizard.php:845
+#: includes/class-plugin.php:444 includes/class-setup-wizard.php:845
 msgid "Before the Add to cart button"
 msgstr "Перед кнопкой «Добавить в корзину»"
 
-#: includes/class-plugin.php:445
-#: includes/class-setup-wizard.php:846
+#: includes/class-plugin.php:445 includes/class-setup-wizard.php:846
 msgid "After the Add to cart button"
 msgstr "После кнопки «Добавить в корзину»"
 
-#: includes/class-plugin.php:446
-#: includes/class-setup-wizard.php:847
+#: includes/class-plugin.php:446 includes/class-setup-wizard.php:847
 msgid "Product summary (below title)"
 msgstr "Краткое описание товара (под названием)"
 
-#: includes/class-setup-wizard.php:88
-#: includes/class-setup-wizard.php:89
+#: includes/class-product-status.php:126 includes/class-product-status.php:130
+msgid "AR"
+msgstr "AR"
+
+#: includes/class-product-status.php:180
+msgid "ArtInAR"
+msgstr "ArtInAR"
+
+#: includes/class-product-status.php:199
+msgid ""
+"This product has an AR preview and shows the “View on your wall” button."
+msgstr "У этого товара есть AR-предпросмотр, и отображается кнопка «Посмотреть на своей стене»."
+
+#: includes/class-product-status.php:200
+msgid "The platform is generating the 3D model for this product."
+msgstr "Платформа создаёт 3D-модель для этого товара."
+
+#: includes/class-product-status.php:201
+msgid "This product is queued for 3D generation on the platform."
+msgstr "Этот товар в очереди на создание 3D-модели на платформе."
+
+#: includes/class-product-status.php:202
+msgid ""
+"3D generation failed for this product. Please retry from your ArtInAR "
+"dashboard."
+msgstr "Не удалось создать 3D-модель для этого товара. Повторите попытку из панели управления ArtInAR."
+
+#: includes/class-product-status.php:203
+msgid ""
+"No AR preview yet. Upload artwork in your ArtInAR dashboard to generate one."
+msgstr "AR-предпросмотра пока нет. Загрузите работу в панели управления ArtInAR, чтобы создать его."
+
+#: includes/class-product-status.php:224
+msgid "AR ready"
+msgstr "AR готов"
+
+#: includes/class-product-status.php:229
+msgid "Processing…"
+msgstr "Обработка…"
+
+#: includes/class-product-status.php:234
+msgid "Queued"
+msgstr "В очереди"
+
+#: includes/class-product-status.php:239
+msgid "Failed"
+msgstr "Ошибка"
+
+#: includes/class-product-status.php:244
+msgid "No AR yet"
+msgstr "Пока нет AR"
+
+#: includes/class-setup-wizard.php:88 includes/class-setup-wizard.php:89
 #: includes/class-setup-wizard.php:735
 msgid "ArtInAR setup"
 msgstr "Настройка ArtInAR"
@@ -150,8 +192,12 @@ msgstr "Настройка ArtInAR"
 #. translators: %s: link to start the setup wizard.
 #: includes/class-setup-wizard.php:152
 #, php-format
-msgid "ArtInAR is almost ready. %s to connect your store and start showing artwork in AR."
-msgstr "ArtInAR почти готов. %s, чтобы подключить магазин и начать показывать работы в AR."
+msgid ""
+"ArtInAR is almost ready. %s to connect your store and start showing artwork "
+"in AR."
+msgstr ""
+"ArtInAR почти готов. %s, чтобы подключить магазин и начать показывать работы "
+"в AR."
 
 #: includes/class-setup-wizard.php:153
 msgid "Run the setup wizard"
@@ -179,13 +225,11 @@ msgstr "Сервер вернул ошибку (HTTP %d)."
 msgid "Could not create a WooCommerce API key."
 msgstr "Не удалось создать ключ WooCommerce API."
 
-#: includes/class-setup-wizard.php:451
-#: includes/class-setup-wizard.php:640
+#: includes/class-setup-wizard.php:451 includes/class-setup-wizard.php:640
 msgid "You are not allowed to do this."
 msgstr "У вас нет прав для выполнения этого действия."
 
-#: includes/class-setup-wizard.php:478
-#: includes/class-setup-wizard.php:527
+#: includes/class-setup-wizard.php:478 includes/class-setup-wizard.php:527
 msgid "Your store is not connected yet."
 msgstr "Ваш магазин ещё не подключён."
 
@@ -206,11 +250,21 @@ msgstr "Ваш тариф ArtInAR %s заполнен."
 #. translators: %1$d: number of products skipped. %2$d: product limit of the current plan.
 #: includes/class-setup-wizard.php:617
 #, php-format
-msgid "%1$d artwork was not given an AR preview because your plan holds %2$d products."
-msgid_plural "%1$d artworks were not given an AR preview because your plan holds %2$d products."
-msgstr[0] "%1$d работа не получила AR-предпросмотр, так как ваш тариф вмещает %2$d товаров."
-msgstr[1] "%1$d работы не получили AR-предпросмотр, так как ваш тариф вмещает %2$d товаров."
-msgstr[2] "%1$d работ не получили AR-предпросмотр, так как ваш тариф вмещает %2$d товаров."
+msgid ""
+"%1$d artwork was not given an AR preview because your plan holds %2$d "
+"products."
+msgid_plural ""
+"%1$d artworks were not given an AR preview because your plan holds %2$d "
+"products."
+msgstr[0] ""
+"%1$d работа не получила AR-предпросмотр, так как ваш тариф вмещает %2$d "
+"товаров."
+msgstr[1] ""
+"%1$d работы не получили AR-предпросмотр, так как ваш тариф вмещает %2$d "
+"товаров."
+msgstr[2] ""
+"%1$d работ не получили AR-предпросмотр, так как ваш тариф вмещает %2$d "
+"товаров."
 
 #: includes/class-setup-wizard.php:628
 msgid "Upgrade your plan"
@@ -241,8 +295,15 @@ msgid "Show your art on your customers’ walls"
 msgstr "Покажите свои работы на стенах ваших покупателей"
 
 #: includes/class-setup-wizard.php:776
-msgid "ArtInAR turns your product images into realistic 3D canvases that customers can preview at true scale in their own room — straight from their phone, no app required. This wizard connects your store and gets the AR button live."
-msgstr "ArtInAR превращает изображения ваших товаров в реалистичные 3D-холсты, которые покупатели могут увидеть в натуральную величину в своей комнате — прямо с телефона, без установки приложения. Этот мастер подключит ваш магазин и активирует кнопку AR."
+msgid ""
+"ArtInAR turns your product images into realistic 3D canvases that customers "
+"can preview at true scale in their own room — straight from their phone, no "
+"app required. This wizard connects your store and gets the AR button live."
+msgstr ""
+"ArtInAR превращает изображения ваших товаров в реалистичные 3D-холсты, "
+"которые покупатели могут увидеть в натуральную величину в своей комнате — "
+"прямо с телефона, без установки приложения. Этот мастер подключит ваш "
+"магазин и активирует кнопку AR."
 
 #: includes/class-setup-wizard.php:777
 msgid "Start with a free demo — no payment and no credit card required."
@@ -272,7 +333,9 @@ msgstr "Ваш магазин подключён"
 #: includes/class-setup-wizard.php:796
 #, php-format
 msgid "Connected as %s. You can continue, or reconnect with a different email."
-msgstr "Подключено как %s. Вы можете продолжить или переподключиться с другой электронной почтой."
+msgstr ""
+"Подключено как %s. Вы можете продолжить или переподключиться с другой "
+"электронной почтой."
 
 #: includes/class-setup-wizard.php:799
 msgid "Continue"
@@ -283,11 +346,19 @@ msgid "Connect your store"
 msgstr "Подключите ваш магазин"
 
 #: includes/class-setup-wizard.php:813
-msgid "Enter your email to start your free ArtInAR demo and link this store. We’ll automatically set up the secure connection so ArtInAR can sync your products — you don’t need to copy any keys, and no payment is required to start."
-msgstr "Введите электронную почту, чтобы запустить бесплатную демоверсию ArtInAR и привязать этот магазин. Мы автоматически настроим безопасное подключение, чтобы ArtInAR мог синхронизировать ваши товары — вам не нужно копировать какие-либо ключи, а для старта оплата не требуется."
+msgid ""
+"Enter your email to start your free ArtInAR demo and link this store. We’ll "
+"automatically set up the secure connection so ArtInAR can sync your products "
+"— you don’t need to copy any keys, and no payment is required to start."
+msgstr ""
+"Введите электронную почту, чтобы запустить бесплатную демоверсию ArtInAR и "
+"привязать этот магазин. Мы автоматически настроим безопасное подключение, "
+"чтобы ArtInAR мог синхронизировать ваши товары — вам не нужно копировать "
+"какие-либо ключи, а для старта оплата не требуется."
 
 #: includes/class-setup-wizard.php:816
-msgid "WooCommerce is not active. Please activate WooCommerce before connecting."
+msgid ""
+"WooCommerce is not active. Please activate WooCommerce before connecting."
 msgstr "WooCommerce не активен. Активируйте WooCommerce перед подключением."
 
 #: includes/class-setup-wizard.php:822
@@ -307,8 +378,12 @@ msgid "Skip for now"
 msgstr "Пропустить пока"
 
 #: includes/class-setup-wizard.php:829
-msgid "Both options connect your store the same way. The demo is free and needs no card; you can pick a plan whenever you like."
-msgstr "Оба варианта подключают магазин одинаково. Демоверсия бесплатна и не требует карты; вы можете выбрать тариф в любой момент."
+msgid ""
+"Both options connect your store the same way. The demo is free and needs no "
+"card; you can pick a plan whenever you like."
+msgstr ""
+"Оба варианта подключают магазин одинаково. Демоверсия бесплатна и не требует "
+"карты; вы можете выбрать тариф в любой момент."
 
 #: includes/class-setup-wizard.php:850
 msgid "How the button appears"
@@ -332,7 +407,8 @@ msgstr "QR-код для десктопа"
 
 #: includes/class-setup-wizard.php:872
 msgid "Show a QR code on desktop so visitors can open AR on their phone"
-msgstr "Показывать QR-код на десктопе, чтобы посетители могли открыть AR на телефоне"
+msgstr ""
+"Показывать QR-код на десктопе, чтобы посетители могли открыть AR на телефоне"
 
 #: includes/class-setup-wizard.php:877
 msgid "Save and continue"
@@ -348,7 +424,9 @@ msgstr "Магазин подключён к ArtInAR."
 
 #: includes/class-setup-wizard.php:895
 msgid "Store not connected yet — you can connect later from the wizard."
-msgstr "Магазин ещё не подключён — вы можете подключить его позже из мастера настройки."
+msgstr ""
+"Магазин ещё не подключён — вы можете подключить его позже из мастера "
+"настройки."
 
 #. translators: %d: number of products.
 #: includes/class-setup-wizard.php:901
@@ -360,8 +438,12 @@ msgstr[1] "%d товара уже имеют AR-предпросмотр."
 msgstr[2] "%d товаров уже имеют AR-предпросмотр."
 
 #: includes/class-setup-wizard.php:906
-msgid "No products have AR yet. Upload artwork in your ArtInAR dashboard to generate previews."
-msgstr "Пока ни у одного товара нет AR. Загрузите работы в панели управления ArtInAR, чтобы создать предпросмотры."
+msgid ""
+"No products have AR yet. Upload artwork in your ArtInAR dashboard to "
+"generate previews."
+msgstr ""
+"Пока ни у одного товара нет AR. Загрузите работы в панели управления "
+"ArtInAR, чтобы создать предпросмотры."
 
 #. translators: %1$s: plan name. %2$d: products in use. %3$d: product limit.
 #: includes/class-setup-wizard.php:916
@@ -372,18 +454,27 @@ msgstr "Тариф %1$s — используется %2$d из %3$d товаро
 #. translators: %d: number of products skipped.
 #: includes/class-setup-wizard.php:929
 #, php-format
-msgid "%d artwork could not be added because your plan is full. Upgrade to give it an AR preview too."
-msgid_plural "%d artworks could not be added because your plan is full. Upgrade to give them an AR preview too."
-msgstr[0] "%d работу не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, чтобы дать ей AR-предпросмотр."
-msgstr[1] "%d работы не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, чтобы дать им AR-предпросмотр."
-msgstr[2] "%d работ не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, чтобы дать им AR-предпросмотр."
+msgid ""
+"%d artwork could not be added because your plan is full. Upgrade to give it "
+"an AR preview too."
+msgid_plural ""
+"%d artworks could not be added because your plan is full. Upgrade to give "
+"them an AR preview too."
+msgstr[0] ""
+"%d работу не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, "
+"чтобы дать ей AR-предпросмотр."
+msgstr[1] ""
+"%d работы не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, "
+"чтобы дать им AR-предпросмотр."
+msgstr[2] ""
+"%d работ не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, "
+"чтобы дать им AR-предпросмотр."
 
 #: includes/class-setup-wizard.php:950
 msgid "Choose your plan"
 msgstr "Выберите тариф"
 
-#: includes/class-setup-wizard.php:951
-#: includes/class-setup-wizard.php:953
+#: includes/class-setup-wizard.php:951 includes/class-setup-wizard.php:953
 msgid "Open ArtInAR dashboard"
 msgstr "Открыть панель управления ArtInAR"
 
