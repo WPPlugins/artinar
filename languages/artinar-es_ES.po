@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ArtInAR 1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
-"POT-Creation-Date: 2026-07-26T12:36:58+00:00\n"
+"POT-Creation-Date: 2026-07-26T13:16:04+00:00\n"
 "PO-Revision-Date: 2026-06-30 17:23+0200\n"
 "Last-Translator: ArtInAR\n"
 "Language-Team: Spanish\n"
@@ -40,25 +40,25 @@ msgstr ""
 msgid "https://roesware.nl"
 msgstr ""
 
-#: artinar.php:104 includes/class-plugin.php:149 includes/class-plugin.php:335
+#: artinar.php:106 includes/class-plugin.php:149 includes/class-plugin.php:335
 #: includes/class-setup-wizard.php:841
 msgid "View on your wall"
 msgstr "Verlo en tu pared"
 
-#: artinar.php:105 includes/class-plugin.php:150 includes/class-plugin.php:346
+#: artinar.php:107 includes/class-plugin.php:150 includes/class-plugin.php:346
 msgid "For the best experience, view this product in 3D on your phone."
 msgstr ""
 "Para una mejor experiencia, mira este producto en 3D desde tu teléfono."
 
-#: artinar.php:110 includes/class-plugin.php:152 includes/class-plugin.php:362
+#: artinar.php:112 includes/class-plugin.php:152 includes/class-plugin.php:362
 msgid "See this artwork on your own wall"
 msgstr "Mira esta obra en tu propia pared"
 
-#: artinar.php:111 includes/class-plugin.php:153 includes/class-plugin.php:373
+#: artinar.php:113 includes/class-plugin.php:153 includes/class-plugin.php:373
 msgid "Scan the code with your phone to view it in your room."
 msgstr "Escanea el código con tu teléfono para verlo en tu habitación."
 
-#: artinar.php:128
+#: artinar.php:130
 msgid "Setup"
 msgstr "Configuración"
 
@@ -143,7 +143,9 @@ msgstr "ArtInAR"
 #: includes/class-product-status.php:199
 msgid ""
 "This product has an AR preview and shows the “View on your wall” button."
-msgstr "Este producto tiene una vista previa en AR y muestra el botón “Verlo en tu pared”."
+msgstr ""
+"Este producto tiene una vista previa en AR y muestra el botón “Verlo en tu "
+"pared”."
 
 #: includes/class-product-status.php:200
 msgid "The platform is generating the 3D model for this product."
@@ -157,12 +159,16 @@ msgstr "Este producto está en cola para la generación 3D en la plataforma."
 msgid ""
 "3D generation failed for this product. Please retry from your ArtInAR "
 "dashboard."
-msgstr "La generación 3D ha fallado para este producto. Vuelve a intentarlo desde tu panel de ArtInAR."
+msgstr ""
+"La generación 3D ha fallado para este producto. Vuelve a intentarlo desde tu "
+"panel de ArtInAR."
 
 #: includes/class-product-status.php:203
 msgid ""
 "No AR preview yet. Upload artwork in your ArtInAR dashboard to generate one."
-msgstr "Aún no hay vista previa en AR. Sube obras en tu panel de ArtInAR para generar una."
+msgstr ""
+"Aún no hay vista previa en AR. Sube obras en tu panel de ArtInAR para "
+"generar una."
 
 #: includes/class-product-status.php:224
 msgid "AR ready"
@@ -183,6 +189,33 @@ msgstr "Error"
 #: includes/class-product-status.php:244
 msgid "No AR yet"
 msgstr "Sin AR todavía"
+
+#: includes/class-review-request.php:127
+msgid "Enjoying ArtInAR?"
+msgstr "¿Te gusta ArtInAR?"
+
+#: includes/class-review-request.php:128
+msgid ""
+"If ArtInAR helps sell your art, a quick review helps other galleries and "
+"artists discover it. It only takes a minute."
+msgstr "Si ArtInAR te ayuda a vender tu arte, una breve reseña ayuda a otras galerías y artistas a descubrirlo. Solo te llevará un minuto."
+
+#: includes/class-review-request.php:130
+msgid "Leave a review"
+msgstr "Dejar una reseña"
+
+#: includes/class-review-request.php:131
+msgid "I’ve already left one"
+msgstr "Ya he dejado una"
+
+#: includes/class-review-request.php:132
+msgid "Maybe later"
+msgstr "Quizás más tarde"
+
+#: includes/class-review-request.php:143 includes/class-setup-wizard.php:451
+#: includes/class-setup-wizard.php:640
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
 
 #: includes/class-setup-wizard.php:88 includes/class-setup-wizard.php:89
 #: includes/class-setup-wizard.php:735
@@ -224,10 +257,6 @@ msgstr "El servidor devolvió un error (HTTP %d)."
 #: includes/class-setup-wizard.php:399
 msgid "Could not create a WooCommerce API key."
 msgstr "No se pudo crear una clave de API de WooCommerce."
-
-#: includes/class-setup-wizard.php:451 includes/class-setup-wizard.php:640
-msgid "You are not allowed to do this."
-msgstr "No tienes permiso para hacer esto."
 
 #: includes/class-setup-wizard.php:478 includes/class-setup-wizard.php:527
 msgid "Your store is not connected yet."

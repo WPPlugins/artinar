@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ArtInAR 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
-"POT-Creation-Date: 2026-07-26T12:36:58+00:00\n"
+"POT-Creation-Date: 2026-07-26T13:16:04+00:00\n"
 "PO-Revision-Date: 2026-07-26 12:00+0000\n"
 "Last-Translator: ArtInAR\n"
 "Language-Team: Japanese\n"
@@ -40,24 +40,24 @@ msgstr ""
 msgid "https://roesware.nl"
 msgstr ""
 
-#: artinar.php:104 includes/class-plugin.php:149 includes/class-plugin.php:335
+#: artinar.php:106 includes/class-plugin.php:149 includes/class-plugin.php:335
 #: includes/class-setup-wizard.php:841
 msgid "View on your wall"
 msgstr "壁に飾って見る"
 
-#: artinar.php:105 includes/class-plugin.php:150 includes/class-plugin.php:346
+#: artinar.php:107 includes/class-plugin.php:150 includes/class-plugin.php:346
 msgid "For the best experience, view this product in 3D on your phone."
 msgstr "最適な体験のため、この商品はスマートフォンで3D表示してご覧ください。"
 
-#: artinar.php:110 includes/class-plugin.php:152 includes/class-plugin.php:362
+#: artinar.php:112 includes/class-plugin.php:152 includes/class-plugin.php:362
 msgid "See this artwork on your own wall"
 msgstr "この作品をご自宅の壁に飾って見る"
 
-#: artinar.php:111 includes/class-plugin.php:153 includes/class-plugin.php:373
+#: artinar.php:113 includes/class-plugin.php:153 includes/class-plugin.php:373
 msgid "Scan the code with your phone to view it in your room."
 msgstr "スマートフォンでコードをスキャンして、お部屋で表示してください。"
 
-#: artinar.php:128
+#: artinar.php:130
 msgid "Setup"
 msgstr "セットアップ"
 
@@ -142,7 +142,8 @@ msgstr "ArtInAR"
 #: includes/class-product-status.php:199
 msgid ""
 "This product has an AR preview and shows the “View on your wall” button."
-msgstr "この商品にはARプレビューがあり、「壁に飾って見る」ボタンが表示されます。"
+msgstr ""
+"この商品にはARプレビューがあり、「壁に飾って見る」ボタンが表示されます。"
 
 #: includes/class-product-status.php:200
 msgid "The platform is generating the 3D model for this product."
@@ -156,12 +157,16 @@ msgstr "この商品はプラットフォームでの3D生成を待機してい�
 msgid ""
 "3D generation failed for this product. Please retry from your ArtInAR "
 "dashboard."
-msgstr "この商品の3D生成に失敗しました。ArtInAR ダッシュボードから再試行してください。"
+msgstr ""
+"この商品の3D生成に失敗しました。ArtInAR ダッシュボードから再試行してくださ"
+"い。"
 
 #: includes/class-product-status.php:203
 msgid ""
 "No AR preview yet. Upload artwork in your ArtInAR dashboard to generate one."
-msgstr "ARプレビューはまだありません。ArtInAR ダッシュボードで作品をアップロードして生成してください。"
+msgstr ""
+"ARプレビューはまだありません。ArtInAR ダッシュボードで作品をアップロードして"
+"生成してください。"
 
 #: includes/class-product-status.php:224
 msgid "AR ready"
@@ -182,6 +187,33 @@ msgstr "失敗"
 #: includes/class-product-status.php:244
 msgid "No AR yet"
 msgstr "AR未設定"
+
+#: includes/class-review-request.php:127
+msgid "Enjoying ArtInAR?"
+msgstr "ArtInAR はお役に立っていますか？"
+
+#: includes/class-review-request.php:128
+msgid ""
+"If ArtInAR helps sell your art, a quick review helps other galleries and "
+"artists discover it. It only takes a minute."
+msgstr "ArtInAR が作品の販売にお役立ていただけているなら、短いレビューを書いていただくことで、ほかのギャラリーやアーティストが ArtInAR を見つけやすくなります。ほんの1分で完了します。"
+
+#: includes/class-review-request.php:130
+msgid "Leave a review"
+msgstr "レビューを書く"
+
+#: includes/class-review-request.php:131
+msgid "I’ve already left one"
+msgstr "すでに投稿しました"
+
+#: includes/class-review-request.php:132
+msgid "Maybe later"
+msgstr "後で行う"
+
+#: includes/class-review-request.php:143 includes/class-setup-wizard.php:451
+#: includes/class-setup-wizard.php:640
+msgid "You are not allowed to do this."
+msgstr "この操作を行う権限がありません。"
 
 #: includes/class-setup-wizard.php:88 includes/class-setup-wizard.php:89
 #: includes/class-setup-wizard.php:735
@@ -222,10 +254,6 @@ msgstr "サーバーがエラーを返しました（HTTP %d）。"
 #: includes/class-setup-wizard.php:399
 msgid "Could not create a WooCommerce API key."
 msgstr "WooCommerce API キーを作成できませんでした。"
-
-#: includes/class-setup-wizard.php:451 includes/class-setup-wizard.php:640
-msgid "You are not allowed to do this."
-msgstr "この操作を行う権限がありません。"
 
 #: includes/class-setup-wizard.php:478 includes/class-setup-wizard.php:527
 msgid "Your store is not connected yet."

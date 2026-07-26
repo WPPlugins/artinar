@@ -4,7 +4,7 @@ Tags: woocommerce, augmented reality, 3d, ar, art
 Requires at least: 5.8
 Tested up to: 7.0.2
 Requires PHP: 7.4
-Stable tag: 1.8
+Stable tag: 1.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,8 @@ Show artwork at true scale on your customer's own wall in Augmented Reality. Add
 ArtInAR adds a "View in your room" button to your WooCommerce product pages. On a phone the button opens the AR preview page, which guides the visitor and then launches native Augmented Reality (AR Quick Look on iOS, Scene Viewer on Android) — straight in the mobile browser, with no app to install. On desktop an optional QR code lets visitors scan and open the same preview on their phone.
 
 Built specifically for art: your 2D image is automatically turned into a realistic 3D canvas with proper depth and shadow (not a generic furniture/product viewer), shown at 100% scale accuracy.
+
+In short, ArtInAR is augmented reality for WooCommerce, made for art — a mobile 3D product viewer and "view in your room" AR try-before-you-buy experience for paintings, prints and photography, running straight in the browser with no app.
 
 = How it works =
 1. Upload your artwork image.
@@ -64,6 +66,12 @@ Start with a free demo — no payment and no credit card required. The setup wiz
 
 == Frequently Asked Questions ==
 
+= Does ArtInAR work with WooCommerce? =
+Yes. ArtInAR is built for WooCommerce and adds the AR "View in your room" button to your product pages automatically, or wherever you place the `[art_in_ar_buttons]` shortcode. Both simple and variable products are supported (AR per variation).
+
+= Do my customers need to install an app? =
+No. The augmented reality experience runs in the mobile browser using native AR — AR Quick Look on iOS and Scene Viewer on Android. Customers simply tap "View in your room" and the artwork appears on their wall at true scale.
+
 = Where do I store the AR preview URL? =
 Use the standard post meta field `art_in_ar_preview_url` (configurable via Settings → Art In AR). This is usually pushed automatically by your AR back-end. The value is read with `get_post_meta()`, so it is also compatible with an ACF field that uses the same key.
 
@@ -77,12 +85,16 @@ Yes, via Settings → Art In AR you can adjust the WooCommerce hook or disable a
 No tracking is performed by the plugin itself. The native AR experience (AR Quick Look / Scene Viewer) and the 3D models are served by the AR preview page you link to, not by this plugin. The QR-code styling library is bundled locally for better privacy. See the Privacy section for more details.
 
 == Screenshots ==
-1. The "View in your room" button (and desktop QR code) added to a WooCommerce product page.
-2. The customer's phone showing the artwork on their own wall at true scale, in Augmented Reality.
-3. The hosted preview page: a guided image preview that reveals the realistic 3D canvas.
-4. One-click setup wizard in WordPress — connect your store with just your email.
+1. The "View in your room" AR button on a WooCommerce product page, with an optional desktop QR code so shoppers can jump to AR on their phone.
+2. A customer previewing the artwork at true scale on their own wall in augmented reality — no app required.
+3. The guided AR preview page that turns your 2D artwork into a realistic 3D canvas with real depth and shadow.
+4. One-click setup wizard — connect your WooCommerce store with just your email, then see each product's AR status right in WordPress.
 
 == Changelog ==
+= 1.9 =
+* Added a one-time, dismissible review request that appears only after your store is connected and already has an AR-ready product — a gentle nudge at a good moment, never incentivised.
+* Sharpened the description and FAQ for discoverability, and translated the new texts into all 13 bundled locales.
+
 = 1.8 =
 * You can now see each product's AR status directly in WordPress: a new "AR" column in the Products list and a status indicator in the product editor (AR ready / processing / queued / failed / no AR yet), so you no longer need to open the ArtInAR dashboard to check where a product stands.
 * Translated the new admin texts into all 13 bundled locales.
