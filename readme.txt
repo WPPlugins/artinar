@@ -2,9 +2,9 @@
 Contributors: roesware
 Tags: woocommerce, 3d, augmented reality, product, shortcode
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 7.0.2
 Requires PHP: 7.4
-Stable tag: 1.6
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,15 +76,21 @@ Yes, via Settings → Art In AR you can adjust the WooCommerce hook or disable a
 No tracking is performed by the plugin itself. The native AR experience (AR Quick Look / Scene Viewer) and the 3D models are served by the AR preview page you link to, not by this plugin. The QR-code styling library is bundled locally for better privacy. See the Privacy section for more details.
 
 == Screenshots ==
-1. Example of the AR/3D button on the product page.
-2. Settings page with meta key and text options.
+1. The "View in your room" button (and desktop QR code) added to a WooCommerce product page.
+2. The customer's phone showing the artwork on their own wall at true scale, in Augmented Reality.
+3. The hosted preview page: a guided image preview that reveals the realistic 3D canvas.
+4. One-click setup wizard in WordPress — connect your store with just your email.
 
 == Changelog ==
+= 1.6.1 =
+* Confirmed compatibility with the latest WordPress (7.0.2) and updated the WooCommerce compatibility to the current 10.9 release line.
+
 = 1.6 =
 * The desktop QR code is now enabled by default, so visitors on desktop can immediately scan to view artwork in AR on their phone. You can still turn it off under Settings → Art In AR.
 * When connecting your store, your WordPress site title is now sent as the shop name in ArtInAR.
 * The setup wizard now shows which ArtInAR plan your store is on and how many of its products are in use.
 * Added a notice for when your plan is full. ArtInAR only converts as many products as your plan holds; until now the artwork that didn't fit was skipped without WordPress telling you. The notice reports how many were left out and links straight to the plan picker.
+* Tested for compatibility up to WordPress 7.0.2.
 
 = 1.5 =
 * Added a setup wizard that opens on activation: start a free demo and connect your store to ArtInAR (one-click, email only — it provisions the account and creates the WooCommerce REST key automatically), choose how the button is displayed, and see a final readiness check.
