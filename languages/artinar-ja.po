@@ -1,0 +1,390 @@
+# ArtInAR Japanese translation.
+# Copyright (C) 2026 Roesware.
+# This file is distributed under the same license as the ArtInAR package.
+msgid ""
+msgstr ""
+"Project-Id-Version: ArtInAR 1.6.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trunk\n"
+"POT-Creation-Date: 2026-07-17T14:13:36+00:00\n"
+"PO-Revision-Date: 2026-07-26 12:00+0000\n"
+"Last-Translator: ArtInAR\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: artinar\n"
+
+
+#. Plugin Name of the plugin
+#: artinar.php
+msgid "ArtInAR – 2D to 3D Art"
+msgstr ""
+
+#. Description of the plugin
+#: artinar.php
+msgid "Convert 2D paintings into realistic 3D canvas models that customers can preview on their wall in Augmented Reality."
+msgstr "2Dの絵画を写実的な3Dキャンバスモデルに変換し、お客様が拡張現実（AR）で自分の壁に飾った様子をプレビューできます。"
+
+#. Author of the plugin
+#: artinar.php
+msgid "Roesware"
+msgstr ""
+
+#. Author URI of the plugin
+#: artinar.php
+msgid "https://roesware.nl"
+msgstr ""
+
+#: artinar.php:102
+#: includes/class-plugin.php:149
+#: includes/class-plugin.php:335
+#: includes/class-setup-wizard.php:841
+msgid "View on your wall"
+msgstr "壁に飾って見る"
+
+#: artinar.php:103
+#: includes/class-plugin.php:150
+#: includes/class-plugin.php:346
+msgid "For the best experience, view this product in 3D on your phone."
+msgstr "最適な体験のため、この商品はスマートフォンで3D表示してご覧ください。"
+
+#: artinar.php:108
+#: includes/class-plugin.php:152
+#: includes/class-plugin.php:362
+msgid "See this artwork on your own wall"
+msgstr "この作品をご自宅の壁に飾って見る"
+
+#: artinar.php:109
+#: includes/class-plugin.php:153
+#: includes/class-plugin.php:373
+msgid "Scan the code with your phone to view it in your room."
+msgstr "スマートフォンでコードをスキャンして、お部屋で表示してください。"
+
+#: artinar.php:126
+msgid "Setup"
+msgstr "セットアップ"
+
+#: includes/class-plugin.php:309
+#: includes/class-plugin.php:397
+msgid "Art In AR settings"
+msgstr "Art In AR 設定"
+
+#: includes/class-plugin.php:311
+msgid "Configure the meta keys and UI texts."
+msgstr "meta key とUIテキストを設定します。"
+
+#: includes/class-plugin.php:318
+msgid "Preview URL meta key"
+msgstr "プレビューURLの meta key"
+
+#: includes/class-plugin.php:329
+#: includes/class-setup-wizard.php:868
+msgid "Button text"
+msgstr "ボタンのテキスト"
+
+#: includes/class-plugin.php:340
+msgid "Fallback text"
+msgstr "フォールバックテキスト"
+
+#: includes/class-plugin.php:350
+msgid "Automatically display via hook"
+msgstr "フックで自動的に表示する"
+
+#: includes/class-plugin.php:351
+msgid "Hook position"
+msgstr "フックの位置"
+
+#: includes/class-plugin.php:353
+msgid "Show QR on desktop/unsupported"
+msgstr "デスクトップ／非対応環境でQRを表示"
+
+#: includes/class-plugin.php:356
+msgid "QR title"
+msgstr "QRのタイトル"
+
+#: includes/class-plugin.php:367
+msgid "QR note"
+msgstr "QRの注記"
+
+#: includes/class-plugin.php:384
+msgid "Art In AR"
+msgstr "Art In AR"
+
+#: includes/class-plugin.php:398
+msgid "Run setup wizard"
+msgstr "セットアップウィザードを実行"
+
+#. translators: %s: the shortcode tag users can place to render the AR buttons.
+#: includes/class-plugin.php:405
+#, php-format
+msgid "Use the %s shortcode to place the buttons manually."
+msgstr "ボタンを手動で配置するには %s ショートコードを使用します。"
+
+#: includes/class-plugin.php:431
+msgid "Enable"
+msgstr "有効化"
+
+#: includes/class-plugin.php:444
+#: includes/class-setup-wizard.php:845
+msgid "Before the Add to cart button"
+msgstr "「カートに追加」ボタンの前"
+
+#: includes/class-plugin.php:445
+#: includes/class-setup-wizard.php:846
+msgid "After the Add to cart button"
+msgstr "「カートに追加」ボタンの後"
+
+#: includes/class-plugin.php:446
+#: includes/class-setup-wizard.php:847
+msgid "Product summary (below title)"
+msgstr "商品概要（タイトルの下）"
+
+#: includes/class-setup-wizard.php:88
+#: includes/class-setup-wizard.php:89
+#: includes/class-setup-wizard.php:735
+msgid "ArtInAR setup"
+msgstr "ArtInAR セットアップ"
+
+#. translators: %s: link to start the setup wizard.
+#: includes/class-setup-wizard.php:152
+#, php-format
+msgid "ArtInAR is almost ready. %s to connect your store and start showing artwork in AR."
+msgstr "ArtInAR の準備はほぼ完了です。ストアを接続してARで作品の表示を始めるには %s。"
+
+#: includes/class-setup-wizard.php:153
+msgid "Run the setup wizard"
+msgstr "セットアップウィザードを実行する"
+
+#: includes/class-setup-wizard.php:188
+msgid "Please enter a valid email address."
+msgstr "有効なメールアドレスを入力してください。"
+
+#: includes/class-setup-wizard.php:198
+msgid "WooCommerce must be active to connect."
+msgstr "接続するには WooCommerce が有効になっている必要があります。"
+
+#: includes/class-setup-wizard.php:224
+msgid "Connection failed: the server did not return an access token."
+msgstr "接続に失敗しました。サーバーからアクセストークンが返されませんでした。"
+
+#. translators: %d: HTTP status code.
+#: includes/class-setup-wizard.php:365
+#, php-format
+msgid "The server returned an error (HTTP %d)."
+msgstr "サーバーがエラーを返しました（HTTP %d）。"
+
+#: includes/class-setup-wizard.php:399
+msgid "Could not create a WooCommerce API key."
+msgstr "WooCommerce API キーを作成できませんでした。"
+
+#: includes/class-setup-wizard.php:451
+#: includes/class-setup-wizard.php:640
+msgid "You are not allowed to do this."
+msgstr "この操作を行う権限がありません。"
+
+#: includes/class-setup-wizard.php:478
+#: includes/class-setup-wizard.php:527
+msgid "Your store is not connected yet."
+msgstr "ストアはまだ接続されていません。"
+
+#: includes/class-setup-wizard.php:498
+msgid "The dashboard login link could not be created."
+msgstr "ダッシュボードのログインリンクを作成できませんでした。"
+
+#: includes/class-setup-wizard.php:521
+msgid "The ArtInAR status could not be retrieved."
+msgstr "ArtInAR のステータスを取得できませんでした。"
+
+#. translators: %s: plan name, e.g. Demo.
+#: includes/class-setup-wizard.php:609
+#, php-format
+msgid "Your ArtInAR %s plan is full."
+msgstr "ご利用中の ArtInAR %s プランは上限に達しています。"
+
+#. translators: %1$d: number of products skipped. %2$d: product limit of the current plan.
+#: includes/class-setup-wizard.php:617
+#, php-format
+msgid "%1$d artwork was not given an AR preview because your plan holds %2$d products."
+msgid_plural "%1$d artworks were not given an AR preview because your plan holds %2$d products."
+msgstr[0] "%1$d 件の作品にARプレビューを付与できませんでした。ご利用中のプランは %2$d 件までの商品に対応しています。"
+
+#: includes/class-setup-wizard.php:628
+msgid "Upgrade your plan"
+msgstr "プランをアップグレード"
+
+#: includes/class-setup-wizard.php:629
+msgid "Dismiss"
+msgstr "閉じる"
+
+#: includes/class-setup-wizard.php:724
+msgid "Welcome"
+msgstr "ようこそ"
+
+#: includes/class-setup-wizard.php:725
+msgid "Connect"
+msgstr "接続"
+
+#: includes/class-setup-wizard.php:726
+msgid "Display"
+msgstr "表示"
+
+#: includes/class-setup-wizard.php:727
+msgid "Done"
+msgstr "完了"
+
+#: includes/class-setup-wizard.php:775
+msgid "Show your art on your customers’ walls"
+msgstr "お客様の壁にあなたの作品を飾りましょう"
+
+#: includes/class-setup-wizard.php:776
+msgid "ArtInAR turns your product images into realistic 3D canvases that customers can preview at true scale in their own room — straight from their phone, no app required. This wizard connects your store and gets the AR button live."
+msgstr "ArtInAR は商品画像を写実的な3Dキャンバスに変換し、お客様がスマートフォンから、アプリ不要で、実寸大でお部屋にプレビューできるようにします。このウィザードでストアを接続し、ARボタンを公開します。"
+
+#: includes/class-setup-wizard.php:777
+msgid "Start with a free demo — no payment and no credit card required."
+msgstr "まずは無料のデモから。お支払いもクレジットカードも不要です。"
+
+#: includes/class-setup-wizard.php:779
+msgid "Connect your store to ArtInAR (just your email)."
+msgstr "ストアを ArtInAR に接続します（メールアドレスのみ）。"
+
+#: includes/class-setup-wizard.php:780
+msgid "Choose where the AR button appears."
+msgstr "ARボタンを表示する場所を選択します。"
+
+#: includes/class-setup-wizard.php:781
+msgid "Start uploading artwork in your ArtInAR dashboard."
+msgstr "ArtInAR ダッシュボードで作品のアップロードを始めましょう。"
+
+#: includes/class-setup-wizard.php:783
+msgid "Get started"
+msgstr "始める"
+
+#: includes/class-setup-wizard.php:793
+msgid "Your store is connected"
+msgstr "ストアが接続されました"
+
+#. translators: %s: connected email address.
+#: includes/class-setup-wizard.php:796
+#, php-format
+msgid "Connected as %s. You can continue, or reconnect with a different email."
+msgstr "%s として接続されています。続行するか、別のメールアドレスで再接続できます。"
+
+#: includes/class-setup-wizard.php:799
+msgid "Continue"
+msgstr "続行"
+
+#: includes/class-setup-wizard.php:812
+msgid "Connect your store"
+msgstr "ストアを接続"
+
+#: includes/class-setup-wizard.php:813
+msgid "Enter your email to start your free ArtInAR demo and link this store. We’ll automatically set up the secure connection so ArtInAR can sync your products — you don’t need to copy any keys, and no payment is required to start."
+msgstr "メールアドレスを入力して、無料の ArtInAR デモを開始し、このストアを連携してください。安全な接続は自動的に設定され、ArtInAR が商品を同期できるようになります。キーをコピーする必要はなく、開始にお支払いは不要です。"
+
+#: includes/class-setup-wizard.php:816
+msgid "WooCommerce is not active. Please activate WooCommerce before connecting."
+msgstr "WooCommerce が有効になっていません。接続する前に WooCommerce を有効化してください。"
+
+#: includes/class-setup-wizard.php:822
+msgid "Email address"
+msgstr "メールアドレス"
+
+#: includes/class-setup-wizard.php:825
+msgid "Start free demo"
+msgstr "無料デモを開始"
+
+#: includes/class-setup-wizard.php:826
+msgid "Connect and choose a plan"
+msgstr "接続してプランを選択"
+
+#: includes/class-setup-wizard.php:827
+msgid "Skip for now"
+msgstr "後で行う"
+
+#: includes/class-setup-wizard.php:829
+msgid "Both options connect your store the same way. The demo is free and needs no card; you can pick a plan whenever you like."
+msgstr "どちらの方法でも同じ手順でストアを接続します。デモは無料でカードは不要です。プランはいつでもお選びいただけます。"
+
+#: includes/class-setup-wizard.php:850
+msgid "How the button appears"
+msgstr "ボタンの表示方法"
+
+#: includes/class-setup-wizard.php:857
+msgid "Automatic display"
+msgstr "自動表示"
+
+#: includes/class-setup-wizard.php:858
+msgid "Show the button automatically on product pages"
+msgstr "商品ページにボタンを自動的に表示する"
+
+#: includes/class-setup-wizard.php:861
+msgid "Button position"
+msgstr "ボタンの位置"
+
+#: includes/class-setup-wizard.php:871
+msgid "Desktop QR code"
+msgstr "デスクトップ用QRコード"
+
+#: includes/class-setup-wizard.php:872
+msgid "Show a QR code on desktop so visitors can open AR on their phone"
+msgstr "デスクトップにQRコードを表示し、訪問者がスマートフォンでARを開けるようにします"
+
+#: includes/class-setup-wizard.php:877
+msgid "Save and continue"
+msgstr "保存して続行"
+
+#: includes/class-setup-wizard.php:890
+msgid "You’re all set"
+msgstr "準備が整いました"
+
+#: includes/class-setup-wizard.php:894
+msgid "Store connected to ArtInAR."
+msgstr "ストアが ArtInAR に接続されました。"
+
+#: includes/class-setup-wizard.php:895
+msgid "Store not connected yet — you can connect later from the wizard."
+msgstr "ストアはまだ接続されていません。後でウィザードから接続できます。"
+
+#. translators: %d: number of products.
+#: includes/class-setup-wizard.php:901
+#, php-format
+msgid "%d product already has an AR preview."
+msgid_plural "%d products already have an AR preview."
+msgstr[0] "%d 件の商品にはすでにARプレビューがあります。"
+
+#: includes/class-setup-wizard.php:906
+msgid "No products have AR yet. Upload artwork in your ArtInAR dashboard to generate previews."
+msgstr "ARが設定された商品はまだありません。ArtInAR ダッシュボードで作品をアップロードしてプレビューを生成してください。"
+
+#. translators: %1$s: plan name. %2$d: products in use. %3$d: product limit.
+#: includes/class-setup-wizard.php:916
+#, php-format
+msgid "%1$s plan — %2$d of %3$d products in use."
+msgstr "%1$s プラン — %2$d／%3$d 件の商品を使用中。"
+
+#. translators: %d: number of products skipped.
+#: includes/class-setup-wizard.php:929
+#, php-format
+msgid "%d artwork could not be added because your plan is full. Upgrade to give it an AR preview too."
+msgid_plural "%d artworks could not be added because your plan is full. Upgrade to give them an AR preview too."
+msgstr[0] "プランが上限に達しているため、%d 件の作品を追加できませんでした。ARプレビューを付与するにはアップグレードしてください。"
+
+#: includes/class-setup-wizard.php:950
+msgid "Choose your plan"
+msgstr "プランを選択"
+
+#: includes/class-setup-wizard.php:951
+#: includes/class-setup-wizard.php:953
+msgid "Open ArtInAR dashboard"
+msgstr "ArtInAR ダッシュボードを開く"
+
+#: includes/class-setup-wizard.php:955
+msgid "View plans"
+msgstr "プランを見る"
+
+#: includes/class-setup-wizard.php:959
+msgid "Go to settings"
+msgstr "設定へ移動"

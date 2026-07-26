@@ -4,7 +4,7 @@ Tags: woocommerce, 3d, augmented reality, product, shortcode
 Requires at least: 5.8
 Tested up to: 7.0.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,7 +45,7 @@ Start with a free demo — no payment and no credit card required. The setup wiz
 
 = Translations =
 - Base language: English (`artinar`).
-- Included locales: Dutch (Netherlands `nl_NL`), Dutch (Belgium `nl_BE`), German (`de_DE`), French (`fr_FR`), Spanish (`es_ES`), Italian (`it_IT`), Portuguese (`pt_PT`).
+- Included locales: Dutch (Netherlands `nl_NL`), Dutch (Belgium `nl_BE`), German (`de_DE`), French (`fr_FR`), Spanish (`es_ES`), Italian (`it_IT`), Portuguese (`pt_PT`), Portuguese (Brazil `pt_BR`), Japanese (`ja`), Polish (`pl_PL`), Swedish (`sv_SE`), Danish (`da_DK`), Russian (`ru_RU`).
 - Community translations are managed via translate.wordpress.org. When this plugin is hosted on WordPress.org, translations are delivered automatically.
 
 = Requirements =
@@ -82,6 +82,9 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 4. One-click setup wizard in WordPress — connect your store with just your email.
 
 == Changelog ==
+= 1.7 =
+* Added six new bundled translations: Brazilian Portuguese (pt_BR), Japanese (ja), Polish (pl_PL), Swedish (sv_SE), Danish (da_DK) and Russian (ru_RU). ArtInAR now ships in 13 locales.
+
 = 1.6.1 =
 * Confirmed compatibility with the latest WordPress (7.0.2) and updated the WooCommerce compatibility to the current 10.9 release line.
 
