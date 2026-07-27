@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ArtInAR – 2D to 3D Art
  * Description: Convert 2D paintings into realistic 3D canvas models that customers can preview on their wall in Augmented Reality.
- * Version: 1.9
+ * Version: 1.10
  * Author: Roesware
  * Author URI: https://roesware.nl
  * License: GPL-2.0-or-later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARTINAR_VERSION', '1.9' );
+define( 'ARTINAR_VERSION', '1.10' );
 define( 'ARTINAR_FILE', __FILE__ );
 define( 'ARTINAR_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -101,16 +101,19 @@ register_activation_hook(
 	__FILE__,
 	static function () {
 		// Set default options if they do not exist yet.
+		//
+		// The merchant-facing texts are deliberately absent here. Activation runs
+		// before this plugin's own text domain is loaded, so a translated default
+		// would be stored in English; and any stored string keeps the language it
+		// was saved in, leaving a shop that switches its site language with the old
+		// wording. Those texts fall back to their translation on every read instead
+		// (see Plugin::text_option), and the settings screen shows that default as
+		// the field's placeholder.
 		$defaults = array(
 			'preview_meta_key' => 'art_in_ar_preview_url',
-			'button_text'      => __( 'View on your wall', 'artinar' ),
-			'fallback_text'    => __( 'For the best experience, view this product in 3D on your phone.', 'artinar' ),
 			'enable_hook'      => 1,
 			'hook_position'    => 'woocommerce_before_add_to_cart_button',
-			// QR fallback defaults.
 			'enable_qr'        => 1,
-			'qr_title'         => __( 'See this artwork on your own wall', 'artinar' ),
-			'qr_note'          => __( 'Scan the code with your phone to view it in your room.', 'artinar' ),
 		);
 		foreach ( $defaults as $k => $v ) {
 			if ( get_option( 'artinar_' . $k, null ) === null ) {

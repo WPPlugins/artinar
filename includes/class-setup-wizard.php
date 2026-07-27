@@ -287,8 +287,14 @@ class Setup_Wizard {
 			update_option( 'artinar_hook_position', $hook );
 		}
 
+		// An empty value is stored as empty on purpose: the button text then falls
+		// back to its translation on every read, so it follows the site language
+		// instead of freezing whatever language the wizard happened to run in.
 		if ( isset( $_POST['artinar_button_text'] ) ) {
-			update_option( 'artinar_button_text', sanitize_text_field( wp_unslash( $_POST['artinar_button_text'] ) ) );
+			update_option(
+				'artinar_button_text',
+				trim( sanitize_text_field( wp_unslash( $_POST['artinar_button_text'] ) ) )
+			);
 		}
 
 		update_option( 'artinar_enable_qr', empty( $_POST['artinar_enable_qr'] ) ? 0 : 1 );
@@ -838,7 +844,11 @@ class Setup_Wizard {
 	private function render_settings(): void {
 		$enable_hook = 1 === (int) get_option( 'artinar_enable_hook', 1 );
 		$hook        = (string) get_option( 'artinar_hook_position', 'woocommerce_before_add_to_cart_button' );
-		$button_text = (string) get_option( 'artinar_button_text', __( 'View on your wall', 'artinar' ) );
+		// Leave the field empty when nothing is set and show the translated default
+		// as a placeholder, so saving the wizard does not freeze that text in the
+		// language the wizard happened to run in.
+		$button_text        = trim( (string) get_option( 'artinar_button_text', '' ) );
+		$button_placeholder = __( 'View on your wall', 'artinar' );
 		$enable_qr   = 1 === (int) get_option( 'artinar_enable_qr', 1 );
 
 		$hooks = array(
@@ -866,7 +876,7 @@ class Setup_Wizard {
 		echo '</select></td></tr>';
 
 		echo '<tr><th scope="row"><label for="artinar_button_text">' . esc_html__( 'Button text', 'artinar' ) . '</label></th><td>';
-		echo '<input type="text" id="artinar_button_text" name="artinar_button_text" class="regular-text" value="' . esc_attr( $button_text ) . '" /></td></tr>';
+		echo '<input type="text" id="artinar_button_text" name="artinar_button_text" class="regular-text" value="' . esc_attr( $button_text ) . '" placeholder="' . esc_attr( $button_placeholder ) . '" /></td></tr>';
 
 		echo '<tr><th scope="row">' . esc_html__( 'Desktop QR code', 'artinar' ) . '</th><td>';
 		echo '<label><input type="checkbox" name="artinar_enable_qr" value="1" ' . checked( $enable_qr, true, false ) . ' /> ' . esc_html__( 'Show a QR code on desktop so visitors can open AR on their phone', 'artinar' ) . '</label>';

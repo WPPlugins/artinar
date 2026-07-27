@@ -146,11 +146,11 @@ class Plugin {
 		);
 
 		$localize_data = array(
-			'buttonText'   => (string) get_option( 'artinar_button_text', __( 'View on your wall', 'artinar' ) ),
-			'fallbackText' => (string) get_option( 'artinar_fallback_text', __( 'For the best experience, view this product in 3D on your phone.', 'artinar' ) ),
+			'buttonText'   => self::text_option( 'artinar_button_text', __( 'View on your wall', 'artinar' ) ),
+			'fallbackText' => self::text_option( 'artinar_fallback_text', __( 'For the best experience, view this product in 3D on your phone.', 'artinar' ) ),
 			'enableQR'     => $enable_qr,
-			'qrTitle'      => (string) get_option( 'artinar_qr_title', __( 'See this artwork on your own wall', 'artinar' ) ),
-			'qrNote'       => (string) get_option( 'artinar_qr_note', __( 'Scan the code with your phone to view it in your room.', 'artinar' ) ),
+			'qrTitle'      => self::text_option( 'artinar_qr_title', __( 'See this artwork on your own wall', 'artinar' ) ),
+			'qrNote'       => self::text_option( 'artinar_qr_note', __( 'Scan the code with your phone to view it in your room.', 'artinar' ) ),
 		);
 
 		if ( ! empty( $variations_data ) ) {
@@ -404,6 +404,25 @@ class Plugin {
 		/* translators: %s: the shortcode tag users can place to render the AR buttons. */
 		echo '<p>' . sprintf( esc_html__( 'Use the %s shortcode to place the buttons manually.', 'artinar' ), '<code>[art_in_ar_buttons]</code>' ) . '</p>';
 		echo '</div>';
+	}
+
+	/**
+	 * A merchant-editable text with its translated default.
+	 *
+	 * The default is deliberately resolved on every read instead of being stored
+	 * on activation: a stored string keeps the language it was saved in, so a shop
+	 * that switches its site language would be stuck with the old wording. An
+	 * empty value counts as "not set" — clearing the field in the settings stores
+	 * an empty string, and that must fall back to the default, not to no text.
+	 *
+	 * @param string $option  Option name.
+	 * @param string $default Translated default.
+	 * @return string
+	 */
+	private static function text_option( string $option, string $default ): string {
+		$value = trim( (string) get_option( $option, '' ) );
+
+		return '' === $value ? $default : $value;
 	}
 
 	/**

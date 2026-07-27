@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the ArtInAR package.
 msgid ""
 msgstr ""
-"Project-Id-Version: ArtInAR 1.5\n"
+"Project-Id-Version: ArtInAR – 2D to 3D Art 1.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
 "POT-Creation-Date: 2026-07-26T13:16:04+00:00\n"
 "PO-Revision-Date: 2026-06-30 17:23+0200\n"

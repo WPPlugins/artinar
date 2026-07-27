@@ -4,13 +4,15 @@ Tags: woocommerce, augmented reality, 3d, ar, art
 Requires at least: 5.8
 Tested up to: 7.0.2
 Requires PHP: 7.4
-Stable tag: 1.9
+Stable tag: 1.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show artwork at true scale on your customer's own wall in Augmented Reality. Adds a "View in your room" button to WooCommerce — no app needed.
+Show art at true scale on your customer's wall in augmented reality. Free for 10 artworks — WooCommerce, no app, no credit card.
 
 == Description ==
+**Free for your first 10 artworks — no time limit and no credit card.** Install the plugin, enter your email, and your store shows artwork in augmented reality. Paid plans only start when your catalogue outgrows the free plan.
+
 **Sell more art without more marketing.** ArtInAR lets art galleries and individual artists show their work at true scale on the customer's own wall, right before they buy. While competitors show static photos, you offer a real, in-room experience — removing doubt about dimensions and atmosphere, and reducing returns.
 
 ArtInAR adds a "View in your room" button to your WooCommerce product pages. On a phone the button opens the AR preview page, which guides the visitor and then launches native Augmented Reality (AR Quick Look on iOS, Scene Viewer on Android) — straight in the mobile browser, with no app to install. On desktop an optional QR code lets visitors scan and open the same preview on their phone.
@@ -44,7 +46,8 @@ The preview page (interstitial) is hosted by the ArtInAR back-end; the plugin li
 - See each product's AR status right inside WordPress — a column in the Products list and an indicator in the product editor — without logging in to the dashboard
 - Lightweight and privacy-friendly: no tracking, no external ads on the product page
 
-Start with a free demo — no payment and no credit card required. The setup wizard creates your demo account in one step (just your email). ArtInAR is then offered as a subscription for catalogues ranging from around 100 to 5,000+ works; see https://artinar.app/ for current plans and details.
+= Pricing =
+The **Free plan covers 10 artworks**, has no end date and needs no credit card — the AR previews stay live in your shop. The setup wizard creates the account in one step (just your email). Paid plans exist for larger catalogues, up to 5,000+ works; see https://artinar.app/ for current plans and details.
 
 = Translations =
 - Base language: English (`artinar`).
@@ -58,13 +61,16 @@ Start with a free demo — no payment and no credit card required. The setup wiz
 
 == Installation ==
 1. Upload the plugin folder to `/wp-content/plugins/` or install via the WordPress dashboard.
-2. Activate the plugin. The setup wizard opens automatically — enter your email to start a free demo (no payment required); it connects your store automatically.
+2. Activate the plugin. The setup wizard opens automatically — enter your email to start on the free plan (no payment required); it connects your store automatically.
 3. Configure the meta key and texts via Settings → Art In AR.
    - Default preview URL meta key: `art_in_ar_preview_url`.
 4. Store the AR preview URL on your product in that meta key (typically pushed automatically by your AR back-end).
 5. Optional: use the `[art_in_ar_buttons]` shortcode to place the button manually.
 
 == Frequently Asked Questions ==
+
+= Is ArtInAR free? =
+Yes, for up to 10 artworks. The free plan has no end date and needs no credit card, and the AR previews it generates stay live on your product pages. The plugin itself is free and open source (GPL). Larger catalogues need a paid plan on the ArtInAR service, because generating and hosting the 3D models happens there; see https://artinar.app/ for the current plans.
 
 = Does ArtInAR work with WooCommerce? =
 Yes. ArtInAR is built for WooCommerce and adds the AR "View in your room" button to your product pages automatically, or wherever you place the `[art_in_ar_buttons]` shortcode. Both simple and variable products are supported (AR per variation).
@@ -91,6 +97,11 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 4. One-click setup wizard — connect your WooCommerce store with just your email, then see each product's AR status right in WordPress.
 
 == Changelog ==
+= 1.10 =
+* Fixed: the button text, fallback text and QR texts now follow your site language. They were saved in English when the plugin was activated — before the plugin's own translations were loaded — so shops in the other twelve bundled languages saw English texts even though the translation was there. Already have those texts saved? Clear the field under Settings → Art In AR to get the translated default back.
+* The setup wizard and the settings screen now show the default text as a greyed-out placeholder instead of filling it in. That keeps the text following your site language, so it stays correct if you ever switch languages.
+* Clearer about pricing: the description and a new FAQ entry now state up front that the free plan covers 10 artworks, has no end date and needs no credit card.
+
 = 1.9 =
 * Added a one-time, dismissible review request that appears only after your store is connected and already has an AR-ready product — a gentle nudge at a good moment, never incentivised.
 * Sharpened the description and FAQ for discoverability, and translated the new texts into all 13 bundled locales.
@@ -136,6 +147,9 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 Initial release.
 
 == Upgrade Notice ==
+= 1.10 =
+Fixes the button and QR texts showing in English on non-English shops. If yours are already saved in English, clear the fields under Settings → Art In AR to pick up the translation.
+
 = 1.1 =
 Adds per-variation AR/3D model support for WooCommerce variable products.
 
