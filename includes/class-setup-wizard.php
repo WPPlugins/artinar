@@ -45,6 +45,20 @@ class Setup_Wizard {
 	private const NOTICE_DISMISSED_META = 'artinar_limit_notice_dismissed';
 
 	/**
+	 * Upper bound on the product categories offered and accepted.
+	 *
+	 * @var int
+	 */
+	private const MAX_CATEGORIES = 200;
+
+	/**
+	 * How long after a sync we keep telling the merchant that conversion is running.
+	 *
+	 * @var int
+	 */
+	private const CONVERSION_WINDOW = 2 * HOUR_IN_SECONDS;
+
+	/**
 	 * Singleton instance.
 	 *
 	 * @var self
@@ -173,9 +187,112 @@ class Setup_Wizard {
 			$this->process_connect();
 		} elseif ( 'claim' === $action ) {
 			$this->process_claim();
+		} elseif ( 'save_products' === $action ) {
+			$this->process_products();
 		} elseif ( 'save_settings' === $action ) {
 			$this->process_settings();
 		}
+	}
+
+	/**
+	 * The product categories to convert, as stored.
+	 *
+	 * An empty array means "no filter": every product in the shop is picked up.
+	 *
+	 * @return int[]
+	 */
+	private function selected_category_ids(): array {
+		$stored = get_option( 'artinar_category_ids', array() );
+
+		return is_array( $stored ) ? array_values( array_filter( array_map( 'absint', $stored ) ) ) : array();
+	}
+
+	/**
+	 * WooCommerce product categories that actually hold products.
+	 *
+	 * @return \WP_Term[]
+	 */
+	private function product_categories(): array {
+		if ( ! taxonomy_exists( 'product_cat' ) ) {
+			return array();
+		}
+
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'product_cat',
+				'hide_empty' => true,
+				'orderby'    => 'name',
+				'order'      => 'ASC',
+				'number'     => self::MAX_CATEGORIES,
+			)
+		);
+
+		return is_wp_error( $terms ) ? array() : $terms;
+	}
+
+	/**
+	 * Read the posted category choice.
+	 *
+	 * Nothing ticked means "all products": that keeps the picker free of a
+	 * second control whose state could contradict the checkboxes. A form that
+	 * did not carry the picker at all is something else entirely — it must not
+	 * silently widen the selection — and returns null for "unchanged".
+	 * Term IDs are validated against the taxonomy rather than trusted.
+	 *
+	 * @return int[]|null
+	 */
+	private function posted_category_ids(): ?array {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the caller verifies the wizard nonce.
+		if ( empty( $_POST['artinar_has_category_picker'] ) ) {
+			return null;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the caller verifies the wizard nonce; every value is cast with absint and checked against the taxonomy below.
+		$posted = isset( $_POST['artinar_categories'] ) ? (array) wp_unslash( $_POST['artinar_categories'] ) : array();
+		$raw    = array_map( 'absint', array_filter( $posted, 'is_scalar' ) );
+
+		$ids = array();
+		foreach ( array_slice( $raw, 0, self::MAX_CATEGORIES ) as $id ) {
+			if ( $id > 0 && term_exists( $id, 'product_cat' ) ) {
+				$ids[] = $id;
+			}
+		}
+
+		return array_values( array_unique( $ids ) );
+	}
+
+	/**
+	 * Change which categories are converted on a store that is already connected,
+	 * and ask Wall to pick up the new selection right away.
+	 *
+	 * @return void
+	 */
+	private function process_products(): void {
+		if ( ! $this->is_connected() ) {
+			$this->fail( 'connect', __( 'Connect your store first.', 'artinar' ) );
+		}
+
+		$category_ids = $this->posted_category_ids() ?? $this->selected_category_ids();
+		update_option( 'artinar_category_ids', $category_ids );
+
+		$response = $this->api_post(
+			'api/v1/sync',
+			array( 'Authorization' => 'Bearer ' . (string) get_option( 'artinar_api_token', '' ) ),
+			array( 'category_ids' => $category_ids )
+		);
+
+		if ( is_wp_error( $response ) ) {
+			$this->fail( 'connect', $response->get_error_message() );
+		}
+
+		// The plan counts change as the new selection is taken in, so anything we
+		// cached about the old one is stale.
+		delete_transient( self::STATUS_TRANSIENT );
+		delete_transient( self::STATUS_TRANSIENT . '_backoff' );
+		update_option( 'artinar_conversion_started', time(), false );
+
+		wp_safe_redirect( $this->step_url( 'ready' ) );
+		exit;
 	}
 
 	/**
@@ -237,7 +354,14 @@ class Setup_Wizard {
 			$this->fail( 'connect', $keys->get_error_message() );
 		}
 
-		// 3. Hand the credentials to Wall.
+		// 3. Hand the credentials to Wall. This is what starts the first sync, and a
+		// synced product is converted automatically — so the chosen categories have to
+		// travel with it. Send them even when empty, so connecting with "all products"
+		// clears a narrower selection from a previous run. Reconnecting from the form
+		// that carries no picker keeps whatever was already chosen.
+		$category_ids = $this->posted_category_ids() ?? $this->selected_category_ids();
+		update_option( 'artinar_category_ids', $category_ids );
+
 		$sent = $this->api_post(
 			'api/v1/woocommerce-credentials',
 			array( 'Authorization' => 'Bearer ' . $provision['api_token'] ),
@@ -246,6 +370,7 @@ class Setup_Wizard {
 				'consumer_secret' => $keys['consumer_secret'],
 				// REST base (where /wp-json lives); differs from home_url() on sub-dir installs.
 				'base_url'        => get_site_url(),
+				'category_ids'    => $category_ids,
 			)
 		);
 		if ( is_wp_error( $sent ) ) {
@@ -275,6 +400,9 @@ class Setup_Wizard {
 		delete_transient( self::STATUS_TRANSIENT );
 		delete_transient( self::STATUS_TRANSIENT . '_backoff' );
 		delete_user_meta( get_current_user_id(), self::NOTICE_DISMISSED_META );
+		// Conversion of the selected products is now running on the back-end; the
+		// final step uses this to say so instead of asking for a manual upload.
+		update_option( 'artinar_conversion_started', time(), false );
 
 		wp_safe_redirect( $this->step_url( 'settings' ) );
 		exit;
@@ -864,6 +992,17 @@ class Setup_Wizard {
 				echo '<p>' . esc_html__( 'Connected without an account. You can continue, or add an email address below to get access to your dashboard.', 'artinar' ) . '</p>';
 			}
 
+			// Changing the selection on a connected store is a sync, not a reconnect:
+			// re-sending the credentials would leave a second, unused REST key behind.
+			if ( $this->product_categories() ) {
+				echo '<form method="post" action="' . esc_url( $this->step_url( 'connect' ) ) . '">';
+				wp_nonce_field( 'artinar_wizard' );
+				echo '<input type="hidden" name="artinar_wizard_action" value="save_products" />';
+				$this->render_category_picker();
+				echo '<p class="artinar-actions"><button type="submit" class="button">' . esc_html__( 'Save and convert these products', 'artinar' ) . '</button></p>';
+				echo '</form>';
+			}
+
 			echo '<p class="artinar-actions"><a class="button button-primary" href="' . esc_url( $this->step_url( 'settings' ) ) . '">' . esc_html__( 'Continue', 'artinar' ) . '</a></p>';
 			echo '<hr />';
 		}
@@ -889,6 +1028,16 @@ class Setup_Wizard {
 		echo '<form method="post" action="' . esc_url( $this->step_url( 'connect' ) ) . '">';
 		wp_nonce_field( 'artinar_wizard' );
 		echo '<input type="hidden" name="artinar_wizard_action" value="connect" />';
+
+		// Asked before connecting on purpose: connecting is what starts the first
+		// sync, and every synced product is converted straight away. Choosing after
+		// the fact would spend a free plan's ten conversions on the wrong products.
+		// A connected store already has the picker above, in the form that re-syncs
+		// instead of reconnecting, so it is not asked the same question twice.
+		if ( ! $this->is_connected() ) {
+			$this->render_category_picker();
+		}
+
 		echo '<p class="artinar-actions">';
 		echo '<button type="submit" name="artinar_intent" value="demo" class="button button-primary button-hero"' . disabled( $can_connect, false, false ) . '>' . esc_html__( 'Connect my store', 'artinar' ) . '</button> ';
 		echo '<a class="button-link" href="' . esc_url( $this->step_url( 'settings' ) ) . '">' . esc_html__( 'Skip for now', 'artinar' ) . '</a>';
@@ -905,6 +1054,53 @@ class Setup_Wizard {
 		echo '<p><button type="submit" name="artinar_intent" value="subscribe" class="button"' . disabled( $can_connect, false, false ) . '>' . esc_html__( 'Connect and open my dashboard', 'artinar' ) . '</button></p>';
 		echo '</details>';
 		echo '</form>';
+	}
+
+	/**
+	 * Category picker, shared by the connect step and the re-sync form.
+	 *
+	 * @return void
+	 */
+	private function render_category_picker(): void {
+		$categories = $this->product_categories();
+		if ( ! $categories ) {
+			return;
+		}
+
+		$selected = $this->selected_category_ids();
+
+		echo '<div class="artinar-products">';
+		// Marks the picker as present, so a form without it never widens the selection
+		// by looking like "nothing ticked".
+		echo '<input type="hidden" name="artinar_has_category_picker" value="1" />';
+		echo '<h3>' . esc_html__( 'Which products should get AR?', 'artinar' ) . '</h3>';
+		echo '<p class="description">' . esc_html__( 'Only the products you pick here are sent to ArtInAR and turned into 3D — automatically, as soon as your store is connected. The free plan covers 10 artworks, so choosing the right category makes sure those go to the work you actually want to show in AR.', 'artinar' ) . '</p>';
+
+		echo '<ul class="artinar-categories">';
+		foreach ( $categories as $category ) {
+			$label = sprintf(
+				/* translators: %1$s: product category name. %2$d: number of products in that category. */
+				__( '%1$s (%2$d products)', 'artinar' ),
+				$category->name,
+				(int) $category->count
+			);
+
+			echo '<li><label><input type="checkbox" name="artinar_categories[]" value="' . esc_attr( (string) $category->term_id ) . '" ' . checked( in_array( (int) $category->term_id, $selected, true ), true, false ) . ' /> ' . esc_html( $label ) . '</label></li>';
+		}
+		echo '</ul>';
+
+		if ( count( $categories ) >= self::MAX_CATEGORIES ) {
+			echo '<p class="description">' . esc_html(
+				sprintf(
+					/* translators: %d: maximum number of categories listed. */
+					__( 'Showing the first %d categories.', 'artinar' ),
+					self::MAX_CATEGORIES
+				)
+			) . '</p>';
+		}
+
+		echo '<p class="description">' . esc_html__( 'Tick nothing to convert every product in your store.', 'artinar' ) . '</p>';
+		echo '</div>';
 	}
 
 	/**
@@ -967,6 +1163,16 @@ class Setup_Wizard {
 	private function render_ready(): void {
 		$connected = $this->is_connected();
 		$ar_count  = $this->count_ar_products();
+		$status    = $connected ? $this->get_status() : null;
+
+		// Connecting starts the conversion by itself, so "no previews yet" usually
+		// means "still working", not "nothing happened". Saying the wrong one here
+		// sends the merchant off to upload artwork by hand that is already on its way.
+		$started    = (int) get_option( 'artinar_conversion_started', 0 );
+		$converting = $connected && (
+			( $started > 0 && ( time() - $started ) < self::CONVERSION_WINDOW )
+			|| ( is_array( $status ) && $status['products_used'] > 0 )
+		);
 
 		echo '<h2>' . esc_html__( 'You’re all set', 'artinar' ) . '</h2>';
 
@@ -983,12 +1189,13 @@ class Setup_Wizard {
 					$ar_count
 				)
 			) . '</li>';
+		} elseif ( $converting ) {
+			echo '<li class="busy">' . esc_html__( 'Your artwork is being converted to 3D right now. This usually takes a few minutes; the AR button appears on each product as its model is ready.', 'artinar' ) . '</li>';
 		} else {
 			echo '<li class="todo">' . esc_html__( 'No products have AR yet. Upload artwork in your ArtInAR dashboard to generate previews.', 'artinar' ) . '</li>';
 		}
 
-		$status = $connected ? $this->get_status() : null;
-		$full   = is_array( $status ) && ! empty( $status['limit_reached'] );
+		$full = is_array( $status ) && ! empty( $status['limit_reached'] );
 
 		if ( is_array( $status ) && null !== $status['product_limit'] ) {
 			echo '<li class="' . ( $full ? 'todo' : 'ok' ) . '">' . esc_html(
@@ -1002,6 +1209,12 @@ class Setup_Wizard {
 			) . '</li>';
 		}
 		echo '</ul>';
+
+		// The preview URLs land in WordPress by themselves as each model finishes, so
+		// reloading this page is enough to watch them arrive — no dashboard needed.
+		if ( $converting && 0 === $ar_count ) {
+			echo '<p><a class="button" href="' . esc_url( $this->step_url( 'ready' ) ) . '">' . esc_html__( 'Check again', 'artinar' ) . '</a></p>';
+		}
 
 		if ( $full ) {
 			echo '<p class="artinar-warning">' . esc_html(
@@ -1088,6 +1301,14 @@ class Setup_Wizard {
 			.artinar-claim p{margin:0 0 8px;}
 			.artinar-claim form{margin-top:10px;}
 			.artinar-checklist li.todo:before{content:"!";position:absolute;left:4px;top:6px;color:#bd8600;font-weight:700;}
+			.artinar-checklist li.busy:before{content:"";position:absolute;left:2px;top:9px;width:12px;height:12px;border:2px solid #2271b1;border-right-color:transparent;border-radius:50%;animation:artinar-spin 0.9s linear infinite;}
+			@keyframes artinar-spin{to{transform:rotate(360deg);}}
+			@media (prefers-reduced-motion: reduce){.artinar-checklist li.busy:before{animation:none;}}
+			.artinar-products{margin:22px 0 0;border-top:1px solid #f0f0f1;padding-top:16px;}
+			.artinar-products h3{margin:0 0 6px;}
+			.artinar-categories{margin:12px 0;padding:10px 12px;max-height:220px;overflow-y:auto;border:1px solid #dcdcde;border-radius:6px;background:#fbfbfc;}
+			.artinar-categories li{margin:0 0 4px;}
+			.artinar-categories li:last-child{margin-bottom:0;}
 		</style>';
 	}
 }

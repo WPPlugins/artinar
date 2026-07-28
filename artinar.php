@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ArtInAR – 2D to 3D Art
  * Description: Convert 2D paintings into realistic 3D canvas models that customers can preview on their wall in Augmented Reality.
- * Version: 1.11
+ * Version: 1.12
  * Author: Roesware
  * Author URI: https://roesware.nl
  * License: GPL-2.0-or-later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARTINAR_VERSION', '1.11' );
+define( 'ARTINAR_VERSION', '1.12' );
 define( 'ARTINAR_FILE', __FILE__ );
 define( 'ARTINAR_DIR', plugin_dir_path( __FILE__ ) );
 

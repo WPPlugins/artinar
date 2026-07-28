@@ -9,11 +9,70 @@
   gap:10px;
   width:100%;
   position: relative;
+  /* Overridden per placement from the accent colour setting. */
+  --artinar-accent:#111111;
 }
 .art-in-ar-message{
   font-size:0.9em;
   opacity:0.8;
   margin:0;
+}
+
+/* AR button — the theme style adds nothing but the icon and the width. */
+.art-in-ar-container a.art-in-ar-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.5em;
+  text-align:center;
+}
+.art-in-ar-container a.art-in-ar-button--full{
+  width:100%;
+}
+.art-in-ar-container a.art-in-ar-button--auto{
+  width:auto;
+  /* The container is a column flexbox, so children stretch unless told not to. */
+  align-self:flex-start;
+}
+.art-in-ar-button-icon{
+  width:1.15em;
+  height:1.15em;
+  flex:0 0 auto;
+}
+
+.art-in-ar-container a.art-in-ar-button--filled,
+.art-in-ar-container a.art-in-ar-button--outline{
+  border:1px solid var(--artinar-accent);
+  border-radius:6px;
+  padding:0.8em 1.4em;
+  font-size:1em;
+  font-weight:600;
+  line-height:1.2;
+  text-decoration:none;
+  cursor:pointer;
+  transition:filter .15s ease, background-color .15s ease, color .15s ease;
+}
+.art-in-ar-container a.art-in-ar-button--filled{
+  background:var(--artinar-accent);
+  color:#fff;
+}
+.art-in-ar-container a.art-in-ar-button--filled:hover,
+.art-in-ar-container a.art-in-ar-button--filled:focus{
+  color:#fff;
+  filter:brightness(1.1);
+}
+.art-in-ar-container a.art-in-ar-button--outline{
+  background:transparent;
+  color:var(--artinar-accent);
+}
+.art-in-ar-container a.art-in-ar-button--outline:hover,
+.art-in-ar-container a.art-in-ar-button--outline:focus{
+  background:var(--artinar-accent);
+  color:#fff;
+}
+.art-in-ar-container a.art-in-ar-button:focus-visible{
+  outline:2px solid var(--artinar-accent);
+  outline-offset:2px;
 }
 
 /* QR card — designed to draw the eye and sell the AR reward */

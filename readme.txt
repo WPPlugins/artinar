@@ -4,7 +4,7 @@ Tags: woocommerce, augmented reality, 3d, ar, art
 Requires at least: 5.8
 Tested up to: 7.0.2
 Requires PHP: 7.4
-Stable tag: 1.11
+Stable tag: 1.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,7 +40,9 @@ The preview page (interstitial) is hosted by the ArtInAR back-end; the plugin li
 
 = Plugin features =
 - "View in your room" button, auto-displayed via a configurable WooCommerce hook
-- Shortcode: `[art_in_ar_buttons]` for manual placement
+- Shortcode: `[art_in_ar_buttons]` for manual placement, anywhere on your site
+- Match your shop: button style (theme, filled or outlined), accent colour, width and an optional AR icon — site-wide or per placement
+- Pick the product categories that hold your artwork; those products are converted to 3D automatically as soon as your store is connected
 - Per-product AR preview URL via a meta key (supports variable products per variation)
 - Optional QR-code fallback for desktop/unsupported devices
 - See each product's AR status right inside WordPress — a column in the Products list and an indicator in the product editor — without logging in to the dashboard
@@ -61,7 +63,7 @@ The **Free plan covers 10 artworks**, has no end date and needs no credit card �
 
 == Installation ==
 1. Upload the plugin folder to `/wp-content/plugins/` or install via the WordPress dashboard.
-2. Activate the plugin. The setup wizard opens automatically — one click connects your store on the free plan. No account, no email address and no payment needed.
+2. Activate the plugin. The setup wizard opens automatically. Tick the product categories that hold your artwork, then connect: one click links your store on the free plan and starts converting those products to 3D. No account, no email address and no payment needed.
 3. Configure the meta key and texts via Settings → Art In AR.
    - Default preview URL meta key: `art_in_ar_preview_url`.
 4. Store the AR preview URL on your product in that meta key (typically pushed automatically by your AR back-end).
@@ -81,6 +83,12 @@ Yes. ArtInAR is built for WooCommerce and adds the AR "View in your room" button
 = Do my customers need to install an app? =
 No. The augmented reality experience runs in the mobile browser using native AR — AR Quick Look on iOS and Scene Viewer on Android. Customers simply tap "View in your room" and the artwork appears on their wall at true scale.
 
+= Which of my products are converted to 3D? =
+The ones in the product categories you tick in the setup wizard. Conversion starts by itself the moment you connect — you do not have to upload anything by hand. Tick nothing and every product in your store is picked up. Because the free plan covers 10 artworks, choosing the category that holds your work makes sure those ten go to the right products.
+
+= How do I change which products get AR? =
+Open Settings → Art In AR → Run setup wizard and adjust the categories on the Connect step. Saving sends the new selection to ArtInAR and starts converting straight away; nothing that was already converted is lost.
+
 = Where do I store the AR preview URL? =
 Use the standard post meta field `art_in_ar_preview_url` (configurable via Settings → Art In AR). This is usually pushed automatically by your AR back-end. The value is read with `get_post_meta()`, so it is also compatible with an ACF field that uses the same key.
 
@@ -89,6 +97,30 @@ The button/QR only appears when the product (or, for variable products, the sele
 
 = Can I change the button position? =
 Yes, via Settings → Art In AR you can adjust the WooCommerce hook or disable automatic display and use the shortcode.
+
+= Can I change how the button looks? =
+Yes. Under Settings → Art In AR → Appearance you choose the button style (follow your theme, filled, or outlined), an accent colour, the width, and whether an AR icon is shown. The accent colour is used for the button and for the QR code. Every one of these can be overridden for a single placement with a shortcode attribute.
+
+= Which shortcode attributes are available? =
+`[art_in_ar_buttons]` accepts:
+
+* `product_id` — which product to show, so you can place the button on a page, post or template instead of only on the product page. Defaults to the current product.
+* `text` — the button label for this placement.
+* `style` — `theme`, `filled` or `outline`.
+* `color` — accent colour as a hex code, for example `#4f39f6`.
+* `width` — `full` or `auto`.
+* `icon` — `yes` or `no`, to show the AR icon on the button.
+* `qr` — `yes` or `no`, to show the QR code on desktop.
+* `qr_title` and `qr_note` — the texts around the QR code.
+* `fallback` — the text shown when neither AR nor the QR code is available.
+* `class` — extra CSS classes on the wrapper.
+
+Example: `[art_in_ar_buttons product_id="123" style="filled" color="#4f39f6" width="auto"]`
+
+Anything you leave out follows your site-wide settings, so several placements can each look different on the same page.
+
+= Can I customise the output in code? =
+Yes. The plugin exposes five filters: `artinar_should_display` (render this placement at all), `artinar_preview_url` (the AR URL for a product), `artinar_button_text` (the label, per product), `artinar_settings` (all resolved settings for one placement) and `artinar_markup` (the final HTML).
 
 = Does the plugin load external scripts or track users? =
 No tracking is performed by the plugin itself. The native AR experience (AR Quick Look / Scene Viewer) and the 3D models are served by the AR preview page you link to, not by this plugin. The QR-code styling library is bundled locally for better privacy. See the Privacy section for more details.
@@ -102,6 +134,14 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 6. Settings: where the button appears, what it says, and whether desktop visitors get a QR code to open AR on their phone.
 
 == Changelog ==
+= 1.12 =
+* **The AR button now matches your shop.** New appearance settings under Settings → Art In AR: pick a button style (follow your theme, filled, or outlined), a width, an accent colour, and whether the AR icon shows. Leave the colour empty and the button keeps using your theme's own colours.
+* Every one of those settings can be overridden per placement with a shortcode attribute, so a button in a sidebar can look different from the one on the product page.
+* The `[art_in_ar_buttons]` shortcode now takes a product, so you can place the AR button on pages, posts and templates instead of only on the product page itself.
+* **Choose which products get AR.** The setup wizard now asks which product categories to convert. Only those are sent to ArtInAR — handy because the free plan covers 10 artworks, and this makes sure they go to the work you actually want to show in AR. Tick nothing to convert everything.
+* While conversion is running the wizard says so, instead of showing an empty result: the AR button appears on each product as its model becomes ready.
+* All 36 new texts are translated into the 13 bundled languages.
+
 = 1.11 =
 * **No account needed to get started.** The setup wizard used to ask for an email address before it would do anything, which is exactly where most people stopped. One click now connects your store, converts your first artworks and puts the AR button live. Nothing to sign up for, nothing to copy.
 * An email address is now optional and asked for later — once you have seen AR working on your own shop — because that is all it is for: signing in to the dashboard from elsewhere, uploading artwork by hand, or moving to a paid plan. Adding it later keeps everything you already have.
@@ -157,6 +197,9 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 Initial release.
 
 == Upgrade Notice ==
+= 1.12 =
+Adds appearance settings for the AR button, per-placement shortcode attributes, and a category picker so you choose which products get AR. Existing settings and buttons keep working unchanged.
+
 = 1.11 =
 Getting started no longer needs an account or an email address: one click in the setup wizard connects your store. Existing stores keep working exactly as they are.
 
