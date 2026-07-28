@@ -171,6 +171,8 @@ class Setup_Wizard {
 
 		if ( 'connect' === $action ) {
 			$this->process_connect();
+		} elseif ( 'claim' === $action ) {
+			$this->process_claim();
 		} elseif ( 'save_settings' === $action ) {
 			$this->process_settings();
 		}
@@ -182,10 +184,13 @@ class Setup_Wizard {
 	 * @return void
 	 */
 	private function process_connect(): void {
+		// An email address is optional: installing the plugin is enough to get AR
+		// running. Only validate what was actually filled in — an empty field means
+		// "connect without an account", and the address can be added later.
 		$email = isset( $_POST['artinar_email'] ) ? sanitize_email( wp_unslash( $_POST['artinar_email'] ) ) : '';
 
-		if ( ! is_email( $email ) ) {
-			$this->fail( 'connect', __( 'Please enter a valid email address.', 'artinar' ) );
+		if ( '' !== $email && ! is_email( $email ) ) {
+			$this->fail( 'connect', __( 'That email address does not look valid. Leave it empty to connect without an account.', 'artinar' ) );
 		}
 
 		// Both buttons on the connect step provision the same free account; the
@@ -206,17 +211,19 @@ class Setup_Wizard {
 			$shop_secret = $this->generate_secret();
 		}
 
-		// 1. Provision a Wall account/shop, exchanging the shared secret.
-		$provision = $this->api_post(
-			'api/v1/provision',
-			array(),
-			array(
-				'email'      => $email,
-				'store_url'  => home_url(),
-				'store_name' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-				'secret'     => $shop_secret,
-			)
+		// 1. Provision a Wall account/shop, exchanging the shared secret. The email
+		// key is omitted entirely when empty, so the back-end provisions an account
+		// keyed on this store instead of on an address.
+		$body = array(
+			'store_url'  => home_url(),
+			'store_name' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+			'secret'     => $shop_secret,
 		);
+		if ( '' !== $email ) {
+			$body['email'] = $email;
+		}
+
+		$provision = $this->api_post( 'api/v1/provision', array(), $body );
 		if ( is_wp_error( $provision ) ) {
 			$this->fail( 'connect', $provision->get_error_message() );
 		}
@@ -247,6 +254,10 @@ class Setup_Wizard {
 
 		update_option( 'artinar_connected', 1 );
 		update_option( 'artinar_connected_email', $email );
+		// Whether the store has an email address on file. Without one everything works,
+		// but there is no way in to the dashboard and no way to upgrade, so the plugin
+		// asks for it later — once the merchant has seen AR working on their own shop.
+		update_option( 'artinar_claimed', ! empty( $provision['claimed'] ) ? 1 : 0 );
 		// Remember whether they came here to buy, so the final step can offer the
 		// plan picker as the obvious next step instead of burying it.
 		update_option( 'artinar_signup_intent', $intent );
@@ -266,6 +277,49 @@ class Setup_Wizard {
 		delete_user_meta( get_current_user_id(), self::NOTICE_DISMISSED_META );
 
 		wp_safe_redirect( $this->step_url( 'settings' ) );
+		exit;
+	}
+
+	/**
+	 * Add an email address to a store that connected without one.
+	 *
+	 * Deliberately lighter than the connect step: the store is already linked and the
+	 * WooCommerce credentials are already on the other side, so re-running that would
+	 * only leave a second, unused REST key behind. Provisioning is idempotent per
+	 * store, so sending the address is enough to claim the account.
+	 *
+	 * @return void
+	 */
+	private function process_claim(): void {
+		$email = isset( $_POST['artinar_email'] ) ? sanitize_email( wp_unslash( $_POST['artinar_email'] ) ) : '';
+
+		if ( ! is_email( $email ) ) {
+			$this->fail( 'ready', __( 'Please enter a valid email address.', 'artinar' ) );
+		}
+
+		if ( ! $this->is_connected() ) {
+			$this->fail( 'connect', __( 'Connect your store first.', 'artinar' ) );
+		}
+
+		$response = $this->api_post(
+			'api/v1/provision',
+			array(),
+			array(
+				'email'      => $email,
+				'store_url'  => home_url(),
+				'store_name' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
+				'secret'     => (string) get_option( 'artinar_shop_secret', '' ),
+			)
+		);
+
+		if ( is_wp_error( $response ) ) {
+			$this->fail( 'ready', $response->get_error_message() );
+		}
+
+		update_option( 'artinar_connected_email', $email );
+		update_option( 'artinar_claimed', ! empty( $response['claimed'] ) ? 1 : 0 );
+
+		wp_safe_redirect( $this->step_url( 'ready' ) );
 		exit;
 	}
 
@@ -780,11 +834,11 @@ class Setup_Wizard {
 	private function render_welcome(): void {
 		echo '<h2>' . esc_html__( 'Show your art on your customers’ walls', 'artinar' ) . '</h2>';
 		echo '<p>' . esc_html__( 'ArtInAR turns your product images into realistic 3D canvases that customers can preview at true scale in their own room — straight from their phone, no app required. This wizard connects your store and gets the AR button live.', 'artinar' ) . '</p>';
-		echo '<p class="artinar-highlight">' . esc_html__( 'Start with a free demo — no payment and no credit card required.', 'artinar' ) . '</p>';
+		echo '<p class="artinar-highlight">' . esc_html__( 'Your first 10 artworks are free — no account, no credit card.', 'artinar' ) . '</p>';
 		echo '<ul class="artinar-list">';
-		echo '<li>' . esc_html__( 'Connect your store to ArtInAR (just your email).', 'artinar' ) . '</li>';
+		echo '<li>' . esc_html__( 'Connect this store with one click.', 'artinar' ) . '</li>';
 		echo '<li>' . esc_html__( 'Choose where the AR button appears.', 'artinar' ) . '</li>';
-		echo '<li>' . esc_html__( 'Start uploading artwork in your ArtInAR dashboard.', 'artinar' ) . '</li>';
+		echo '<li>' . esc_html__( 'Your products are picked up automatically and turned into 3D.', 'artinar' ) . '</li>';
 		echo '</ul>';
 		echo '<p class="artinar-actions"><a class="button button-primary button-hero" href="' . esc_url( $this->step_url( 'connect' ) ) . '">' . esc_html__( 'Get started', 'artinar' ) . '</a></p>';
 	}
@@ -796,16 +850,26 @@ class Setup_Wizard {
 	 */
 	private function render_connect(): void {
 		if ( $this->is_connected() ) {
+			$connected_email = (string) get_option( 'artinar_connected_email', '' );
+
 			echo '<h2>' . esc_html__( 'Your store is connected', 'artinar' ) . '</h2>';
-			echo '<p>' . sprintf(
-				/* translators: %s: connected email address. */
-				esc_html__( 'Connected as %s. You can continue, or reconnect with a different email.', 'artinar' ),
-				'<strong>' . esc_html( (string) get_option( 'artinar_connected_email', '' ) ) . '</strong>'
-			) . '</p>';
+
+			if ( '' !== $connected_email ) {
+				echo '<p>' . sprintf(
+					/* translators: %s: connected email address. */
+					esc_html__( 'Connected as %s. You can continue, or reconnect with a different email.', 'artinar' ),
+					'<strong>' . esc_html( $connected_email ) . '</strong>'
+				) . '</p>';
+			} else {
+				echo '<p>' . esc_html__( 'Connected without an account. You can continue, or add an email address below to get access to your dashboard.', 'artinar' ) . '</p>';
+			}
+
 			echo '<p class="artinar-actions"><a class="button button-primary" href="' . esc_url( $this->step_url( 'settings' ) ) . '">' . esc_html__( 'Continue', 'artinar' ) . '</a></p>';
 			echo '<hr />';
 		}
 
+		// Pre-fill with the WordPress admin address as a suggestion only; the field is
+		// optional, so nothing depends on it being right.
 		$email = (string) get_option( 'artinar_connected_email', '' );
 		if ( '' === $email ) {
 			$user  = wp_get_current_user();
@@ -816,7 +880,7 @@ class Setup_Wizard {
 		$can_connect = $wc_active;
 
 		echo '<h2>' . esc_html__( 'Connect your store', 'artinar' ) . '</h2>';
-		echo '<p>' . esc_html__( 'Enter your email to start your free ArtInAR demo and link this store. We’ll automatically set up the secure connection so ArtInAR can sync your products — you don’t need to copy any keys, and no payment is required to start.', 'artinar' ) . '</p>';
+		echo '<p>' . esc_html__( 'One click and this store is linked to ArtInAR. We set up the secure connection for you — no keys to copy, no account to create and no payment. Your first 10 artworks are free.', 'artinar' ) . '</p>';
 
 		if ( ! $wc_active ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'WooCommerce is not active. Please activate WooCommerce before connecting.', 'artinar' ) . '</p></div>';
@@ -825,14 +889,21 @@ class Setup_Wizard {
 		echo '<form method="post" action="' . esc_url( $this->step_url( 'connect' ) ) . '">';
 		wp_nonce_field( 'artinar_wizard' );
 		echo '<input type="hidden" name="artinar_wizard_action" value="connect" />';
-		echo '<p><label for="artinar_email"><strong>' . esc_html__( 'Email address', 'artinar' ) . '</strong></label><br />';
-		echo '<input type="email" id="artinar_email" name="artinar_email" class="regular-text" required value="' . esc_attr( $email ) . '" /></p>';
 		echo '<p class="artinar-actions">';
-		echo '<button type="submit" name="artinar_intent" value="demo" class="button button-primary button-hero"' . disabled( $can_connect, false, false ) . '>' . esc_html__( 'Start free demo', 'artinar' ) . '</button> ';
-		echo '<button type="submit" name="artinar_intent" value="subscribe" class="button button-hero"' . disabled( $can_connect, false, false ) . '>' . esc_html__( 'Connect and choose a plan', 'artinar' ) . '</button> ';
+		echo '<button type="submit" name="artinar_intent" value="demo" class="button button-primary button-hero"' . disabled( $can_connect, false, false ) . '>' . esc_html__( 'Connect my store', 'artinar' ) . '</button> ';
 		echo '<a class="button-link" href="' . esc_url( $this->step_url( 'settings' ) ) . '">' . esc_html__( 'Skip for now', 'artinar' ) . '</a>';
 		echo '</p>';
-		echo '<p class="description">' . esc_html__( 'Both options connect your store the same way. The demo is free and needs no card; you can pick a plan whenever you like.', 'artinar' ) . '</p>';
+
+		// The address is genuinely optional. It is what gives access to the dashboard
+		// and to paid plans, so it is offered rather than demanded — asking for it up
+		// front is what makes people abandon the setup.
+		echo '<details class="artinar-optional">';
+		echo '<summary>' . esc_html__( 'Optional: add an email address', 'artinar' ) . '</summary>';
+		echo '<p class="description">' . esc_html__( 'You only need this to open the ArtInAR dashboard, upload artwork by hand or move to a paid plan. You can add it whenever you like — nothing is lost by leaving it empty now.', 'artinar' ) . '</p>';
+		echo '<p><label for="artinar_email"><strong>' . esc_html__( 'Email address', 'artinar' ) . '</strong></label><br />';
+		echo '<input type="email" id="artinar_email" name="artinar_email" class="regular-text" value="' . esc_attr( $email ) . '" /></p>';
+		echo '<p><button type="submit" name="artinar_intent" value="subscribe" class="button"' . disabled( $can_connect, false, false ) . '>' . esc_html__( 'Connect and open my dashboard', 'artinar' ) . '</button></p>';
+		echo '</details>';
 		echo '</form>';
 	}
 
@@ -947,6 +1018,23 @@ class Setup_Wizard {
 			) . '</p>';
 		}
 
+		// The store works without an email address, but there is no way to sign in
+		// elsewhere and no way to upgrade. This is the moment to offer it: the merchant
+		// has just seen the setup succeed, which is a far better moment than the
+		// blank form they started with.
+		if ( $connected && ! (int) get_option( 'artinar_claimed', 1 ) ) {
+			echo '<div class="artinar-claim">';
+			echo '<p><strong>' . esc_html__( 'Want to reach your artwork from anywhere?', 'artinar' ) . '</strong></p>';
+			echo '<p>' . esc_html__( 'Add an email address and you can sign in to the ArtInAR dashboard from any device, upload artwork by hand and move to a bigger plan. Everything you have now stays as it is.', 'artinar' ) . '</p>';
+			echo '<form method="post" action="' . esc_url( $this->step_url( 'connect' ) ) . '">';
+			wp_nonce_field( 'artinar_wizard' );
+			echo '<input type="hidden" name="artinar_wizard_action" value="claim" />';
+			echo '<input type="email" name="artinar_email" class="regular-text" placeholder="' . esc_attr__( 'you@yourgallery.com', 'artinar' ) . '" /> ';
+			echo '<button type="submit" class="button">' . esc_html__( 'Add email address', 'artinar' ) . '</button>';
+			echo '</form>';
+			echo '</div>';
+		}
+
 		// When connected, log the owner straight into the dashboard; otherwise link plainly.
 		$dashboard_url = $connected ? $this->dashboard_login_url() : ARTINAR_API_BASE;
 		// Lead with the plan picker when they came here to buy, or when their plan
@@ -993,6 +1081,12 @@ class Setup_Wizard {
 			.artinar-list,.artinar-checklist{margin:12px 0 0;padding:0;list-style:none;}
 			.artinar-list li,.artinar-checklist li{padding:6px 0 6px 26px;position:relative;}
 			.artinar-list li:before,.artinar-checklist li.ok:before{content:"";position:absolute;left:2px;top:11px;width:12px;height:7px;border-left:2px solid #2271b1;border-bottom:2px solid #2271b1;transform:rotate(-45deg);}
+			.artinar-optional{margin-top:18px;border-top:1px solid #f0f0f1;padding-top:14px;}
+			.artinar-optional summary{cursor:pointer;color:#2271b1;font-weight:600;}
+			.artinar-optional[open] summary{margin-bottom:8px;}
+			.artinar-claim{background:#f6f7f7;border:1px solid #dcdcde;border-radius:6px;padding:14px 16px;margin:20px 0 0;}
+			.artinar-claim p{margin:0 0 8px;}
+			.artinar-claim form{margin-top:10px;}
 			.artinar-checklist li.todo:before{content:"!";position:absolute;left:4px;top:6px;color:#bd8600;font-weight:700;}
 		</style>';
 	}
