@@ -4,14 +4,14 @@ Tags: woocommerce, augmented reality, 3d, ar, art
 Requires at least: 5.8
 Tested up to: 7.0.2
 Requires PHP: 7.4
-Stable tag: 1.12
+Stable tag: 1.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AR for WooCommerce art: show work at true scale on your customer's wall. Free for 10 artworks — no account, no app, no card.
+AR for WooCommerce art: show work at true scale on your customer's wall. Free for 5 artworks — no account, no app, no card.
 
 == Description ==
-**Free for your first 10 artworks — no account, no credit card, no time limit.** Install the plugin, click once, and your store shows artwork in augmented reality. No sign-up, nothing to copy. Paid plans only start when your catalogue outgrows the free plan.
+**Free for your first 5 artworks — no account, no credit card, no time limit.** Install the plugin, click once, and your store shows artwork in augmented reality. No sign-up, nothing to copy. Paid plans only start when your catalogue outgrows the free plan.
 
 **Sell more art without more marketing.** ArtInAR lets art galleries and individual artists show their work at true scale on the customer's own wall, right before they buy. While competitors show static photos, you offer a real, in-room experience — removing doubt about dimensions and atmosphere, and reducing returns.
 
@@ -49,7 +49,7 @@ The preview page (interstitial) is hosted by the ArtInAR back-end; the plugin li
 - Lightweight and privacy-friendly: no tracking, no external ads on the product page
 
 = Pricing =
-The **Free plan covers 10 artworks**, has no end date and needs no credit card — the AR previews stay live in your shop. The setup wizard connects your store in one click; no account and no email address are required to start. An email address is optional and only needed to sign in to the ArtInAR dashboard from elsewhere or to move to a paid plan. Paid plans exist for larger catalogues, up to 5,000+ works; see https://artinar.app/ for current plans and details.
+The **Free plan covers 5 artworks**, has no end date and needs no credit card — the AR previews stay live in your shop. The setup wizard connects your store in one click; no account and no email address are required to start. An email address is optional and only needed to sign in to the ArtInAR dashboard from elsewhere or to move to a paid plan. Paid plans exist for larger catalogues, from 25 up to 1,000 works; see https://artinar.app/ for current plans and details.
 
 = Translations =
 - Base language: English (`artinar`).
@@ -72,10 +72,10 @@ The **Free plan covers 10 artworks**, has no end date and needs no credit card �
 == Frequently Asked Questions ==
 
 = Do I need an account? =
-No. Activate the plugin, click once in the setup wizard and your store is connected — no sign-up, no email address and no keys to copy. Your first 10 artworks are converted and shown in AR straight away. An email address is optional and only needed if you want to sign in to the ArtInAR dashboard from another device, upload artwork by hand, or move to a paid plan; you can add it at any time and nothing you already have is affected.
+No. Activate the plugin, click once in the setup wizard and your store is connected — no sign-up, no email address and no keys to copy. Your first 5 artworks are converted and shown in AR straight away. An email address is optional and only needed if you want to sign in to the ArtInAR dashboard from another device, upload artwork by hand, or move to a paid plan; you can add it at any time and nothing you already have is affected.
 
 = Is ArtInAR free? =
-Yes, for up to 10 artworks. The free plan has no end date and needs no credit card, and the AR previews it generates stay live on your product pages. The plugin itself is free and open source (GPL). Larger catalogues need a paid plan on the ArtInAR service, because generating and hosting the 3D models happens there; see https://artinar.app/ for the current plans.
+Yes, for up to 5 artworks. The free plan has no end date and needs no credit card, and the AR previews it generates stay live on your product pages. The plugin itself is free and open source (GPL). Larger catalogues need a paid plan on the ArtInAR service, because generating and hosting the 3D models happens there; see https://artinar.app/ for the current plans.
 
 = Does ArtInAR work with WooCommerce? =
 Yes. ArtInAR is built for WooCommerce and adds the AR "View in your room" button to your product pages automatically, or wherever you place the `[art_in_ar_buttons]` shortcode. Both simple and variable products are supported (AR per variation).
@@ -84,7 +84,7 @@ Yes. ArtInAR is built for WooCommerce and adds the AR "View in your room" button
 No. The augmented reality experience runs in the mobile browser using native AR — AR Quick Look on iOS and Scene Viewer on Android. Customers simply tap "View in your room" and the artwork appears on their wall at true scale.
 
 = Which of my products are converted to 3D? =
-The ones in the product categories you tick in the setup wizard. Conversion starts by itself the moment you connect — you do not have to upload anything by hand. Tick nothing and every product in your store is picked up. Because the free plan covers 10 artworks, choosing the category that holds your work makes sure those ten go to the right products.
+The ones in the product categories you tick in the setup wizard. Conversion starts by itself the moment you connect — you do not have to upload anything by hand. Tick nothing and every product in your store is picked up. Because the free plan covers 5 artworks, choosing the category that holds your work makes sure those five go to the right products.
 
 = How do I change which products get AR? =
 Open Settings → Art In AR → Run setup wizard and adjust the categories on the Connect step. Saving sends the new selection to ArtInAR and starts converting straight away; nothing that was already converted is lost.
@@ -134,6 +134,17 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 6. Settings: where the button appears, what it says, and whether desktop visitors get a QR code to open AR on their phone.
 
 == Changelog ==
+= 1.13 =
+* **The setup wizard now picks up where you left off.** Reopening it dropped you back at step one, even on a store that was set up months ago. It resumes at the step you reached, and the step bar is clickable so you can go back.
+* **The final step tells you what is actually happening.** It used to guess: two hours after connecting it flipped to "no products have AR yet" and told you to upload artwork by hand, even while conversion was still queued. It now shows real progress ("3 of 12 done"), and says so plainly when something is stuck, when a product has no usable image, or when your keys were refused.
+* Fixed: the heading said "You're all set" while the line right below it warned that nothing had AR yet. The heading now matches the actual state.
+* Fixed: "Check again" showed the same cached numbers for up to twelve hours. It now fetches fresh status.
+* **Every step explains what it does and why.** The difference between connecting your store and choosing which products get AR was easy to miss — they are one step, and the wizard now says so.
+* Products without a SKU are no longer skipped. A SKU is optional in WooCommerce and art shops often leave it empty, which silently kept whole catalogues out of AR.
+* The free plan now covers 5 artworks instead of 10.
+* At the end of setup, a short note on what a paid plan adds — with a "Keep it simple" link for anyone who would rather not see it again.
+* All new and changed texts are translated into the 13 bundled languages.
+
 = 1.12 =
 * **The AR button now matches your shop.** New appearance settings under Settings → Art In AR: pick a button style (follow your theme, filled, or outlined), a width, an accent colour, and whether the AR icon shows. Leave the colour empty and the button keeps using your theme's own colours.
 * Every one of those settings can be overridden per placement with a shortcode attribute, so a button in a sidebar can look different from the one on the product page.
@@ -197,6 +208,9 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 Initial release.
 
 == Upgrade Notice ==
+= 1.13 =
+The setup wizard resumes where you left off and reports real conversion progress instead of guessing. Products without a SKU are now included. The free plan covers 5 artworks; stores already above that keep everything they have.
+
 = 1.12 =
 Adds appearance settings for the AR button, per-placement shortcode attributes, and a category picker so you choose which products get AR. Existing settings and buttons keep working unchanged.
 

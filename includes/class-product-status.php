@@ -200,7 +200,10 @@ class Product_Status {
 			'processing' => __( 'The platform is generating the 3D model for this product.', 'artinar' ),
 			'queued'     => __( 'This product is queued for 3D generation on the platform.', 'artinar' ),
 			'failed'     => __( '3D generation failed for this product. Please retry from your ArtInAR dashboard.', 'artinar' ),
-			'none'       => __( 'No AR preview yet. Upload artwork in your ArtInAR dashboard to generate one.', 'artinar' ),
+			// Conversion runs by itself once the store is connected, so this is not a
+			// "go upload it yourself" state: the usual causes are a product without
+			// an image or one that hasn't been synced yet.
+			'none'       => __( 'No AR preview yet. Products are converted automatically once your store is connected — check that this product has an image.', 'artinar' ),
 		);
 		$state        = $status['state'];
 		if ( isset( $descriptions[ $state ] ) ) {

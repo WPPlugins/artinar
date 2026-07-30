@@ -3,9 +3,9 @@
 # This file is distributed under the same license as the ArtInAR package.
 msgid ""
 msgstr ""
-"Project-Id-Version: ArtInAR – 2D to 3D Art 1.12\n"
+"Project-Id-Version: ArtInAR – 2D to 3D Art 1.13\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
-"POT-Creation-Date: 2026-07-28T16:17:22+00:00\n"
+"POT-Creation-Date: 2026-07-30T09:46:26+00:00\n"
 "PO-Revision-Date: 2026-06-30 17:23+0200\n"
 "Last-Translator: ArtInAR\n"
 "Language-Team: Dutch (Belgium)\n"
@@ -40,12 +40,12 @@ msgstr ""
 msgid "https://roesware.nl"
 msgstr ""
 
-#: artinar.php:133
+#: artinar.php:145
 msgid "Setup"
 msgstr "Configuratie"
 
 #: includes/class-plugin.php:206 includes/class-plugin.php:634
-#: includes/class-setup-wizard.php:1118
+#: includes/class-setup-wizard.php:1438
 msgid "View on your wall"
 msgstr "Bekijk aan je muur"
 
@@ -73,7 +73,7 @@ msgstr "Configureer de metasleutels en de interfaceteksten."
 msgid "Preview URL meta key"
 msgstr "Metasleutel voor voorbeeld-URL"
 
-#: includes/class-plugin.php:628 includes/class-setup-wizard.php:1145
+#: includes/class-plugin.php:628 includes/class-setup-wizard.php:1466
 msgid "Button text"
 msgstr "Knoptekst"
 
@@ -109,7 +109,9 @@ msgstr "Vormgeving"
 msgid ""
 "How the AR button looks in your shop. Every setting here can be overridden "
 "per placement with a shortcode attribute."
-msgstr "Hoe de AR-knop eruitziet in je winkel. Elke instelling hier is per plaatsing te overschrijven met een shortcode-attribuut."
+msgstr ""
+"Hoe de AR-knop eruitziet in je winkel. Elke instelling hier is per plaatsing "
+"te overschrijven met een shortcode-attribuut."
 
 #: includes/class-plugin.php:687
 msgid "Button style"
@@ -145,13 +147,17 @@ msgstr "Shortcode"
 msgid ""
 "Use the %s shortcode to place the buttons manually — on a product page, or "
 "anywhere else if you name a product."
-msgstr "Gebruik de shortcode %s om de knoppen zelf te plaatsen — op een productpagina, of overal elders als je een product benoemt."
+msgstr ""
+"Gebruik de shortcode %s om de knoppen zelf te plaatsen — op een "
+"productpagina, of overal elders als je een product benoemt."
 
 #: includes/class-plugin.php:765
 msgid ""
 "Product to show, so the shortcode also works on pages, posts and templates. "
 "Defaults to the current product."
-msgstr "Het product dat je wil tonen, zodat de shortcode ook op pagina's, berichten en templates werkt. Standaard het huidige product."
+msgstr ""
+"Het product dat je wil tonen, zodat de shortcode ook op pagina's, berichten "
+"en templates werkt. Standaard het huidige product."
 
 #: includes/class-plugin.php:766
 msgid "Button label for this placement."
@@ -213,15 +219,15 @@ msgstr "Inschakelen"
 msgid "Leave empty to use your theme's own colours."
 msgstr "Laat leeg om de kleuren van je thema te gebruiken."
 
-#: includes/class-plugin.php:870 includes/class-setup-wizard.php:1122
+#: includes/class-plugin.php:870 includes/class-setup-wizard.php:1442
 msgid "Before the Add to cart button"
 msgstr "Vóór de knop Toevoegen aan winkelmand"
 
-#: includes/class-plugin.php:871 includes/class-setup-wizard.php:1123
+#: includes/class-plugin.php:871 includes/class-setup-wizard.php:1443
 msgid "After the Add to cart button"
 msgstr "Na de knop Toevoegen aan winkelmand"
 
-#: includes/class-plugin.php:872 includes/class-setup-wizard.php:1124
+#: includes/class-plugin.php:872 includes/class-setup-wizard.php:1444
 msgid "Product summary (below title)"
 msgstr "Productsamenvatting (onder de titel)"
 
@@ -275,30 +281,31 @@ msgstr ""
 "3D-generatie is mislukt voor dit product. Probeer het opnieuw vanuit je "
 "ArtInAR-dashboard."
 
-#: includes/class-product-status.php:203
+#: includes/class-product-status.php:206
 msgid ""
-"No AR preview yet. Upload artwork in your ArtInAR dashboard to generate one."
+"No AR preview yet. Products are converted automatically once your store is "
+"connected — check that this product has an image."
 msgstr ""
-"Nog geen AR-voorbeeld. Upload kunstwerken in je ArtInAR-dashboard om er een "
-"te genereren."
+"Nog geen AR-voorbeeld. Producten worden automatisch omgezet zodra je winkel "
+"verbonden is — kijk na of dit product een afbeelding heeft."
 
-#: includes/class-product-status.php:224
+#: includes/class-product-status.php:227
 msgid "AR ready"
 msgstr "AR klaar"
 
-#: includes/class-product-status.php:229
+#: includes/class-product-status.php:232
 msgid "Processing…"
 msgstr "Bezig…"
 
-#: includes/class-product-status.php:234
+#: includes/class-product-status.php:237
 msgid "Queued"
 msgstr "In wachtrij"
 
-#: includes/class-product-status.php:239
+#: includes/class-product-status.php:242
 msgid "Failed"
 msgstr "Mislukt"
 
-#: includes/class-product-status.php:244
+#: includes/class-product-status.php:247
 msgid "No AR yet"
 msgstr "Nog geen AR"
 
@@ -326,18 +333,18 @@ msgstr "Ik heb er al een achtergelaten"
 msgid "Maybe later"
 msgstr "Misschien later"
 
-#: includes/class-review-request.php:143 includes/class-setup-wizard.php:639
-#: includes/class-setup-wizard.php:828
+#: includes/class-review-request.php:143 includes/class-setup-wizard.php:660
+#: includes/class-setup-wizard.php:1052 includes/class-setup-wizard.php:1674
 msgid "You are not allowed to do this."
 msgstr "Je hebt geen toestemming om dit te doen."
 
-#: includes/class-setup-wizard.php:102 includes/class-setup-wizard.php:103
-#: includes/class-setup-wizard.php:923
+#: includes/class-setup-wizard.php:123 includes/class-setup-wizard.php:124
+#: includes/class-setup-wizard.php:1206
 msgid "ArtInAR setup"
 msgstr "ArtInAR-configuratie"
 
 #. translators: %s: link to start the setup wizard.
-#: includes/class-setup-wizard.php:166
+#: includes/class-setup-wizard.php:187
 #, php-format
 msgid ""
 "ArtInAR is almost ready. %s to connect your store and start showing artwork "
@@ -346,15 +353,15 @@ msgstr ""
 "ArtInAR is bijna klaar. %s om je winkel te verbinden en kunstwerken in AR te "
 "tonen."
 
-#: includes/class-setup-wizard.php:167
+#: includes/class-setup-wizard.php:188
 msgid "Run the setup wizard"
 msgstr "Start de configuratiewizard"
 
-#: includes/class-setup-wizard.php:272 includes/class-setup-wizard.php:429
+#: includes/class-setup-wizard.php:293 includes/class-setup-wizard.php:450
 msgid "Connect your store first."
 msgstr "Verbind eerst je winkel."
 
-#: includes/class-setup-wizard.php:310
+#: includes/class-setup-wizard.php:331
 msgid ""
 "That email address does not look valid. Leave it empty to connect without an "
 "account."
@@ -362,48 +369,157 @@ msgstr ""
 "Dat e-mailadres lijkt niet geldig. Laat het leeg om zonder account te "
 "verbinden."
 
-#: includes/class-setup-wizard.php:320
+#: includes/class-setup-wizard.php:341
 msgid "WooCommerce must be active to connect."
 msgstr "WooCommerce moet actief zijn om te verbinden."
 
-#: includes/class-setup-wizard.php:348
+#: includes/class-setup-wizard.php:369
 msgid "Connection failed: the server did not return an access token."
 msgstr "Verbinding mislukt: de server heeft geen toegangstoken teruggestuurd."
 
-#: includes/class-setup-wizard.php:425
+#: includes/class-setup-wizard.php:446
 msgid "Please enter a valid email address."
 msgstr "Voer een geldig e-mailadres in."
 
 #. translators: %d: HTTP status code.
-#: includes/class-setup-wizard.php:553
+#: includes/class-setup-wizard.php:574
 #, php-format
 msgid "The server returned an error (HTTP %d)."
 msgstr "De server gaf een foutmelding terug (HTTP %d)."
 
-#: includes/class-setup-wizard.php:587
+#: includes/class-setup-wizard.php:608
 msgid "Could not create a WooCommerce API key."
 msgstr "Kon geen WooCommerce-API-sleutel aanmaken."
 
-#: includes/class-setup-wizard.php:666 includes/class-setup-wizard.php:715
+#: includes/class-setup-wizard.php:687 includes/class-setup-wizard.php:736
 msgid "Your store is not connected yet."
 msgstr "Je winkel is nog niet verbonden."
 
-#: includes/class-setup-wizard.php:686
+#: includes/class-setup-wizard.php:707
 msgid "The dashboard login link could not be created."
 msgstr "De inloglink voor het dashboard kon niet worden aangemaakt."
 
-#: includes/class-setup-wizard.php:709
+#: includes/class-setup-wizard.php:730
 msgid "The ArtInAR status could not be retrieved."
 msgstr "De ArtInAR-status kon niet worden opgehaald."
 
+#: includes/class-setup-wizard.php:821
+msgid "No products have AR yet — connect your store to start converting."
+msgstr ""
+"Nog geen enkel product heeft AR — verbind je winkel om het omzetten te "
+"starten."
+
+#: includes/class-setup-wizard.php:833
+msgid ""
+"Reading your products is taking longer than expected. If this doesn’t clear "
+"up, reconnect your store from the wizard."
+msgstr ""
+"Je producten inlezen duurt langer dan verwacht. Raakt dit niet vanzelf "
+"opgelost, verbind je winkel dan opnieuw via de wizard."
+
+#: includes/class-setup-wizard.php:834
+msgid "Your products could not be read."
+msgstr "Je producten konden niet gelezen worden."
+
+#. translators: %d: number of artworks waiting.
+#: includes/class-setup-wizard.php:856
+#, php-format
+msgid ""
+"%d artwork has been waiting to be converted for a while now. Get in touch so "
+"we can look into it."
+msgid_plural ""
+"%d artworks have been waiting to be converted for a while now. Get in touch "
+"so we can look into it."
+msgstr[0] ""
+"%d werk wacht al een tijd op omzetting. Neem contact op, dan bekijken we het."
+msgstr[1] ""
+"%d werken wachten al een tijd op omzetting. Neem contact op, dan bekijken we "
+"het."
+
+#. translators: %1$d: artworks converted so far. %2$d: total artworks.
+#: includes/class-setup-wizard.php:873
+#, php-format
+msgid ""
+"Converting your artwork to 3D: %1$d of %2$d done. The AR button appears on "
+"each product as its model is ready."
+msgstr ""
+"Je kunstwerken worden omgezet naar 3D: %1$d van %2$d klaar. De AR-knop "
+"verschijnt bij elk product zodra het model klaar is."
+
+#. translators: %d: number of products.
+#: includes/class-setup-wizard.php:886 includes/class-setup-wizard.php:951
+#, php-format
+msgid "%d product already has an AR preview."
+msgid_plural "%d products already have an AR preview."
+msgstr[0] "%d product heeft al een AR-voorbeeld."
+msgstr[1] "%d producten hebben al een AR-voorbeeld."
+
+#. translators: %d: number of products.
+#: includes/class-setup-wizard.php:900
+#, php-format
+msgid ""
+"%d product has no usable image, so no 3D model could be made. Add a product "
+"image and it is converted automatically."
+msgid_plural ""
+"%d products have no usable image, so no 3D models could be made. Add product "
+"images and they are converted automatically."
+msgstr[0] ""
+"%d product heeft geen bruikbare afbeelding, dus er kon geen 3D-model gemaakt "
+"worden. Voeg een productafbeelding toe en het wordt automatisch omgezet."
+msgstr[1] ""
+"%d producten hebben geen bruikbare afbeelding, dus er konden geen 3D-"
+"modellen gemaakt worden. Voeg productafbeeldingen toe en ze worden "
+"automatisch omgezet."
+
+#. translators: %d: number of products.
+#: includes/class-setup-wizard.php:917
+#, php-format
+msgid ""
+"Converting %d product to 3D did not succeed. Get in touch and we’ll look "
+"into it."
+msgid_plural ""
+"Converting %d products to 3D did not succeed. Get in touch and we’ll look "
+"into it."
+msgstr[0] ""
+"Het omzetten van %d product naar 3D is niet gelukt. Neem contact op, dan "
+"bekijken we het."
+msgstr[1] ""
+"Het omzetten van %d producten naar 3D is niet gelukt. Neem contact op, dan "
+"bekijken we het."
+
+#: includes/class-setup-wizard.php:935
+msgid ""
+"No products came through from your shop. Check the category selection in the "
+"wizard — with none ticked, every product is included."
+msgstr ""
+"Er kwamen geen producten door vanuit je winkel. Controleer de categoriekeuze "
+"in de wizard — als je niets aanvinkt, worden alle producten meegenomen."
+
+#: includes/class-setup-wizard.php:961
+msgid ""
+"Your artwork is being converted to 3D right now. This usually takes a few "
+"minutes; the AR button appears on each product as its model is ready."
+msgstr ""
+"Je kunstwerken worden nu omgezet naar 3D. Dat duurt meestal een paar "
+"minuten; de AR-knop verschijnt bij elk product zodra het model klaar is."
+
+#: includes/class-setup-wizard.php:968
+msgid ""
+"No products have AR yet. If you just connected your store, conversion may "
+"still be starting — check again in a few minutes."
+msgstr ""
+"Nog geen enkel product heeft AR. Heb je je winkel net verbonden, dan moet "
+"het omzetten misschien nog op gang komen — kijk over een paar minuten "
+"opnieuw."
+
 #. translators: %s: plan name, e.g. Demo.
-#: includes/class-setup-wizard.php:797
+#: includes/class-setup-wizard.php:1021
 #, php-format
 msgid "Your ArtInAR %s plan is full."
 msgstr "Je ArtInAR %s-plan is vol."
 
 #. translators: %1$d: number of products skipped. %2$d: product limit of the current plan.
-#: includes/class-setup-wizard.php:805
+#: includes/class-setup-wizard.php:1029
 #, php-format
 msgid ""
 "%1$d artwork was not given an AR preview because your plan holds %2$d "
@@ -418,35 +534,35 @@ msgstr[1] ""
 "%1$d kunstwerken hebben geen AR-preview gekregen omdat je plan %2$d "
 "producten bevat."
 
-#: includes/class-setup-wizard.php:816
+#: includes/class-setup-wizard.php:1040
 msgid "Upgrade your plan"
 msgstr "Upgrade je plan"
 
-#: includes/class-setup-wizard.php:817
+#: includes/class-setup-wizard.php:1041
 msgid "Dismiss"
 msgstr "Verbergen"
 
-#: includes/class-setup-wizard.php:912
+#: includes/class-setup-wizard.php:1194
 msgid "Welcome"
 msgstr "Welkom"
 
-#: includes/class-setup-wizard.php:913
+#: includes/class-setup-wizard.php:1195
 msgid "Connect"
 msgstr "Verbinden"
 
-#: includes/class-setup-wizard.php:914
+#: includes/class-setup-wizard.php:1196
 msgid "Display"
 msgstr "Weergave"
 
-#: includes/class-setup-wizard.php:915
+#: includes/class-setup-wizard.php:1197
 msgid "Done"
 msgstr "Klaar"
 
-#: includes/class-setup-wizard.php:963
+#: includes/class-setup-wizard.php:1256
 msgid "Show your art on your customers’ walls"
 msgstr "Toon je kunst aan de muren van je klanten"
 
-#: includes/class-setup-wizard.php:964
+#: includes/class-setup-wizard.php:1257
 msgid ""
 "ArtInAR turns your product images into realistic 3D canvases that customers "
 "can preview at true scale in their own room — straight from their phone, no "
@@ -456,40 +572,44 @@ msgstr ""
 "op ware grootte in hun eigen kamer kunnen bekijken — rechtstreeks vanaf hun "
 "telefoon, zonder app. Deze wizard verbindt je winkel en zet de AR-knop live."
 
-#: includes/class-setup-wizard.php:965
-msgid "Your first 10 artworks are free — no account, no credit card."
+#. translators: %d: number of artworks the free plan covers.
+#: includes/class-setup-wizard.php:1261
+#, php-format
+msgid "Your first %d artworks are free — no account, no credit card."
 msgstr ""
-"Je eerste 10 kunstwerken zijn gratis — geen account, geen kredietkaart."
+"Je eerste %d kunstwerken zijn gratis — geen account, geen kredietkaart."
 
-#: includes/class-setup-wizard.php:967
-msgid "Connect this store with one click."
-msgstr "Verbind deze winkel met één klik."
+#: includes/class-setup-wizard.php:1269
+msgid "Connect — link this store in one click and pick which products get AR."
+msgstr ""
+"Verbinden — koppel deze winkel met één klik en kies welke producten AR "
+"krijgen."
 
-#: includes/class-setup-wizard.php:968
-msgid "Choose where the AR button appears."
-msgstr "Kies waar de AR-knop verschijnt."
+#: includes/class-setup-wizard.php:1270
+msgid "Display — choose where the AR button appears and what it says."
+msgstr "Weergave — kies waar de AR-knop verschijnt en wat erop staat."
 
-#: includes/class-setup-wizard.php:969
-msgid "Your products are picked up automatically and turned into 3D."
-msgstr "Je producten worden automatisch opgehaald en omgezet naar 3D."
+#: includes/class-setup-wizard.php:1271
+msgid "Done — watch your artwork turn into 3D; the button goes live by itself."
+msgstr "Klaar — zie je kunstwerken 3D worden; de knop verschijnt vanzelf."
 
-#: includes/class-setup-wizard.php:971
+#: includes/class-setup-wizard.php:1273
 msgid "Get started"
 msgstr "Aan de slag"
 
-#: includes/class-setup-wizard.php:983
+#: includes/class-setup-wizard.php:1285
 msgid "Your store is connected"
 msgstr "Je winkel is verbonden"
 
 #. translators: %s: connected email address.
-#: includes/class-setup-wizard.php:988
+#: includes/class-setup-wizard.php:1290
 #, php-format
 msgid "Connected as %s. You can continue, or reconnect with a different email."
 msgstr ""
 "Verbonden als %s. Je kan verdergaan of opnieuw verbinden met een ander e-"
 "mailadres."
 
-#: includes/class-setup-wizard.php:992
+#: includes/class-setup-wizard.php:1294
 msgid ""
 "Connected without an account. You can continue, or add an email address "
 "below to get access to your dashboard."
@@ -497,46 +617,51 @@ msgstr ""
 "Verbonden zonder account. Je kunt verder, of hieronder een e-mailadres "
 "toevoegen om bij je dashboard te komen."
 
-#: includes/class-setup-wizard.php:1002
+#: includes/class-setup-wizard.php:1304
 msgid "Save and convert these products"
 msgstr "Opslaan en deze producten omzetten"
 
-#: includes/class-setup-wizard.php:1006
+#: includes/class-setup-wizard.php:1308
 msgid "Continue"
 msgstr "Verdergaan"
 
-#: includes/class-setup-wizard.php:1021
+#: includes/class-setup-wizard.php:1323
 msgid "Connect your store"
 msgstr "Verbind je winkel"
 
-#: includes/class-setup-wizard.php:1022
+#. translators: %d: number of artworks the free plan covers.
+#: includes/class-setup-wizard.php:1327
+#, php-format
 msgid ""
-"One click and this store is linked to ArtInAR. We set up the secure "
-"connection for you — no keys to copy, no account to create and no payment. "
-"Your first 10 artworks are free."
+"This gives ArtInAR permission to read your product images and write the "
+"finished 3D models back to WooCommerce. Without it there is nothing to "
+"convert. One click sets up the secure connection — no keys to copy, no "
+"account to create and no payment. Your first %d artworks are free."
 msgstr ""
-"Eén klik en deze winkel is gekoppeld aan ArtInAR. Wij zetten de beveiligde "
-"verbinding voor je op — geen sleutels om te kopiëren, geen account om aan te "
-"maken en geen betaling. Je eerste 10 kunstwerken zijn gratis."
+"Dit geeft ArtInAR toestemming om je productafbeeldingen te lezen en de "
+"afgewerkte 3D-modellen terug te schrijven naar WooCommerce. Zonder dat valt "
+"er niets om te zetten. Eén klik zet de beveiligde verbinding op — geen "
+"sleutels om te kopiëren, geen account om aan te maken en geen betaling. Je "
+"eerste %d kunstwerken zijn gratis."
 
-#: includes/class-setup-wizard.php:1025
+#: includes/class-setup-wizard.php:1333
 msgid ""
 "WooCommerce is not active. Please activate WooCommerce before connecting."
 msgstr "WooCommerce is niet actief. Activeer WooCommerce voordat je verbindt."
 
-#: includes/class-setup-wizard.php:1042
+#: includes/class-setup-wizard.php:1350
 msgid "Connect my store"
 msgstr "Verbind mijn winkel"
 
-#: includes/class-setup-wizard.php:1043
+#: includes/class-setup-wizard.php:1351
 msgid "Skip for now"
 msgstr "Voorlopig overslaan"
 
-#: includes/class-setup-wizard.php:1050
+#: includes/class-setup-wizard.php:1358
 msgid "Optional: add an email address"
 msgstr "Optioneel: een e-mailadres toevoegen"
 
-#: includes/class-setup-wizard.php:1051
+#: includes/class-setup-wizard.php:1359
 msgid ""
 "You only need this to open the ArtInAR dashboard, upload artwork by hand or "
 "move to a paid plan. You can add it whenever you like — nothing is lost by "
@@ -546,117 +671,146 @@ msgstr ""
 "te uploaden of naar een betaald plan te gaan. Je kunt het later altijd "
 "toevoegen — je verliest niets door het nu leeg te laten."
 
-#: includes/class-setup-wizard.php:1052
+#: includes/class-setup-wizard.php:1360
 msgid "Email address"
 msgstr "E-mailadres"
 
-#: includes/class-setup-wizard.php:1054
+#: includes/class-setup-wizard.php:1362
 msgid "Connect and open my dashboard"
 msgstr "Verbinden en mijn dashboard openen"
 
-#: includes/class-setup-wizard.php:1076
+#: includes/class-setup-wizard.php:1384
 msgid "Which products should get AR?"
 msgstr "Welke producten krijgen AR?"
 
-#: includes/class-setup-wizard.php:1077
+#: includes/class-setup-wizard.php:1391
 msgid ""
-"Only the products you pick here are sent to ArtInAR and turned into 3D — "
-"automatically, as soon as your store is connected. The free plan covers 10 "
-"artworks, so choosing the right category makes sure those go to the work you "
-"actually want to show in AR."
-msgstr "Alleen de producten die je hier kiest gaan naar ArtInAR en worden omgezet naar 3D — automatisch, zodra je winkel verbonden is. Het gratis plan dekt 10 kunstwerken, dus met de juiste categorie zorg je dat die naar het werk gaan dat je écht in AR wil laten zien."
+"Part of your connection, not a separate step. Save this and the products you "
+"tick are sent to ArtInAR and converted; anything already converted stays as "
+"it is."
+msgstr ""
+"Hoort bij je verbinding, geen aparte stap. Sla dit op en de aangevinkte "
+"producten gaan naar ArtInAR en worden omgezet; wat al omgezet is, blijft "
+"zoals het is."
+
+#. translators: %d: number of artworks the free plan covers.
+#: includes/class-setup-wizard.php:1394
+#, php-format
+msgid ""
+"Part of connecting, not a separate step. The moment your store is linked we "
+"start converting, so this decides what goes first — only the products you "
+"tick are sent to ArtInAR. The free plan covers %d artworks, so this is where "
+"you make sure those go to the work you actually want to show."
+msgstr ""
+"Hoort bij het verbinden, geen aparte stap. Zodra je winkel gekoppeld is, "
+"begint het omzetten, dus hier bepaal je wat er als eerste aan de beurt is — "
+"alleen de aangevinkte producten gaan naar ArtInAR. Het gratis plan dekt %d "
+"kunstwerken, dus hier zorg je dat die naar het werk gaan dat je echt wil "
+"tonen."
 
 #. translators: %1$s: product category name. %2$d: number of products in that category.
-#: includes/class-setup-wizard.php:1083
+#: includes/class-setup-wizard.php:1403
 #, php-format
 msgid "%1$s (%2$d products)"
 msgstr "%1$s (%2$d producten)"
 
 #. translators: %d: maximum number of categories listed.
-#: includes/class-setup-wizard.php:1096
+#: includes/class-setup-wizard.php:1416
 #, php-format
 msgid "Showing the first %d categories."
 msgstr "De eerste %d categorieën worden getoond."
 
-#: includes/class-setup-wizard.php:1102
+#: includes/class-setup-wizard.php:1422
 msgid "Tick nothing to convert every product in your store."
 msgstr "Vink niets aan om elk product in je winkel om te zetten."
 
-#: includes/class-setup-wizard.php:1127
+#: includes/class-setup-wizard.php:1447
 msgid "How the button appears"
 msgstr "Hoe de knop verschijnt"
 
-#: includes/class-setup-wizard.php:1134
+#: includes/class-setup-wizard.php:1448
+msgid ""
+"This is about the “View on your wall” button on your product pages: where it "
+"sits and what it says. It has no effect on which artwork gets converted, and "
+"you can change all of it later from the settings page."
+msgstr ""
+"Dit gaat over de knop “Bekijk aan je muur” op je productpagina’s: waar hij "
+"staat en wat erop staat. Het heeft geen invloed op welke kunstwerken worden "
+"omgezet, en je kan alles later aanpassen op de instellingenpagina."
+
+#: includes/class-setup-wizard.php:1455
 msgid "Automatic display"
 msgstr "Automatische weergave"
 
-#: includes/class-setup-wizard.php:1135
+#: includes/class-setup-wizard.php:1456
 msgid "Show the button automatically on product pages"
 msgstr "De knop automatisch tonen op productpagina's"
 
-#: includes/class-setup-wizard.php:1138
+#: includes/class-setup-wizard.php:1459
 msgid "Button position"
 msgstr "Knoppositie"
 
-#: includes/class-setup-wizard.php:1148
+#: includes/class-setup-wizard.php:1469
 msgid "Desktop QR code"
 msgstr "QR-code op desktop"
 
-#: includes/class-setup-wizard.php:1149
+#: includes/class-setup-wizard.php:1470
 msgid "Show a QR code on desktop so visitors can open AR on their phone"
 msgstr ""
 "Toon een QR-code op desktop zodat bezoekers AR op hun telefoon kunnen openen"
 
-#: includes/class-setup-wizard.php:1154
+#: includes/class-setup-wizard.php:1475
 msgid "Save and continue"
 msgstr "Opslaan en verdergaan"
 
-#: includes/class-setup-wizard.php:1177
+#: includes/class-setup-wizard.php:1492
+msgid "One step to go"
+msgstr "Nog één stap"
+
+#: includes/class-setup-wizard.php:1496
+msgid "Almost there"
+msgstr "Bijna klaar"
+
+#: includes/class-setup-wizard.php:1500
+msgid "Nearly set up"
+msgstr "Bijna ingesteld"
+
+#: includes/class-setup-wizard.php:1506
+msgid "Set up — with artwork left over"
+msgstr "Ingesteld — met werk dat niet meekon"
+
+#: includes/class-setup-wizard.php:1509
 msgid "You’re all set"
 msgstr "Alles is in orde"
 
-#: includes/class-setup-wizard.php:1181
+#: includes/class-setup-wizard.php:1528
+msgid ""
+"This page shows where your store stands. You can reopen it any time from "
+"Settings → Art In AR."
+msgstr ""
+"Deze pagina laat zien hoe je winkel ervoor staat. Je kan hem altijd opnieuw "
+"openen via Instellingen → Art In AR."
+
+#: includes/class-setup-wizard.php:1532
 msgid "Store connected to ArtInAR."
 msgstr "Winkel verbonden met ArtInAR."
 
-#: includes/class-setup-wizard.php:1182
+#: includes/class-setup-wizard.php:1533
 msgid "Store not connected yet — you can connect later from the wizard."
 msgstr "Winkel nog niet verbonden — je kan later verbinden via de wizard."
 
-#. translators: %d: number of products.
-#: includes/class-setup-wizard.php:1188
-#, php-format
-msgid "%d product already has an AR preview."
-msgid_plural "%d products already have an AR preview."
-msgstr[0] "%d product heeft al een AR-voorbeeld."
-msgstr[1] "%d producten hebben al een AR-voorbeeld."
-
-#: includes/class-setup-wizard.php:1193
-msgid ""
-"Your artwork is being converted to 3D right now. This usually takes a few "
-"minutes; the AR button appears on each product as its model is ready."
-msgstr "Je kunstwerken worden nu omgezet naar 3D. Dat duurt meestal een paar minuten; de AR-knop verschijnt bij elk product zodra het model klaar is."
-
-#: includes/class-setup-wizard.php:1195
-msgid ""
-"No products have AR yet. Upload artwork in your ArtInAR dashboard to "
-"generate previews."
-msgstr ""
-"Nog geen producten hebben AR. Upload kunstwerken in je ArtInAR-dashboard om "
-"voorbeelden te genereren."
-
 #. translators: %1$s: plan name. %2$d: products in use. %3$d: product limit.
-#: includes/class-setup-wizard.php:1204
+#: includes/class-setup-wizard.php:1541
 #, php-format
 msgid "%1$s plan — %2$d of %3$d products in use."
 msgstr "%1$s-plan — %2$d van %3$d producten in gebruik."
 
-#: includes/class-setup-wizard.php:1216
+#: includes/class-setup-wizard.php:1553
 msgid "Check again"
 msgstr "Opnieuw controleren"
 
 #. translators: %d: number of products skipped.
-#: includes/class-setup-wizard.php:1223
+#: includes/class-setup-wizard.php:1560
 #, php-format
 msgid ""
 "%d artwork could not be added because your plan is full. Upgrade to give it "
@@ -671,11 +825,11 @@ msgstr[1] ""
 "%d kunstwerken konden niet worden toegevoegd omdat je plan vol is. Upgrade "
 "om ook deze werken een AR-preview te geven."
 
-#: includes/class-setup-wizard.php:1240
+#: includes/class-setup-wizard.php:1579
 msgid "Want to reach your artwork from anywhere?"
 msgstr "Wil je overal bij je kunstwerken kunnen?"
 
-#: includes/class-setup-wizard.php:1241
+#: includes/class-setup-wizard.php:1580
 msgid ""
 "Add an email address and you can sign in to the ArtInAR dashboard from any "
 "device, upload artwork by hand and move to a bigger plan. Everything you "
@@ -685,64 +839,52 @@ msgstr ""
 "ArtInAR-dashboard, zelf kunstwerken uploaden en naar een groter plan gaan. "
 "Alles wat je nu hebt blijft zoals het is."
 
-#: includes/class-setup-wizard.php:1245
+#: includes/class-setup-wizard.php:1584
 msgid "you@yourgallery.com"
 msgstr "jij@jouwgalerie.be"
 
-#: includes/class-setup-wizard.php:1246
+#: includes/class-setup-wizard.php:1585
 msgid "Add email address"
 msgstr "E-mailadres toevoegen"
 
-#: includes/class-setup-wizard.php:1261
+#: includes/class-setup-wizard.php:1600
 msgid "Choose your plan"
 msgstr "Kies je plan"
 
-#: includes/class-setup-wizard.php:1262 includes/class-setup-wizard.php:1264
+#: includes/class-setup-wizard.php:1601 includes/class-setup-wizard.php:1603
 msgid "Open ArtInAR dashboard"
 msgstr "ArtInAR-dashboard openen"
 
-#: includes/class-setup-wizard.php:1266
+#: includes/class-setup-wizard.php:1605
 msgid "View plans"
 msgstr "Bekijk de plannen"
 
-#: includes/class-setup-wizard.php:1270
+#: includes/class-setup-wizard.php:1609
 msgid "Go to settings"
 msgstr "Naar instellingen"
 
+#: includes/class-setup-wizard.php:1645
+msgid "What a paid plan adds"
+msgstr "Wat een betaald plan toevoegt"
+
+#. translators: %d: number of artworks the current plan covers.
+#: includes/class-setup-wizard.php:1651
 #, php-format
-#~ msgid "Use the %s shortcode to place the buttons manually."
-#~ msgstr "Gebruik de %s-shortcode om de knoppen manueel te plaatsen."
+msgid "Room for your whole collection instead of the first %d works."
+msgstr "Plaats voor je hele collectie in plaats van de eerste %d werken."
 
-#~ msgid "Start with a free demo — no payment and no credit card required."
-#~ msgstr ""
-#~ "Begin met een gratis demo — geen betaling en geen kredietkaart nodig."
+#: includes/class-setup-wizard.php:1655
+msgid ""
+"From the Starter plan up, the ArtInAR credit disappears from the AR preview "
+"page — it becomes entirely yours."
+msgstr ""
+"Vanaf het Starter-plan verdwijnt de ArtInAR-vermelding van de AR-"
+"previewpagina — die wordt helemaal van jou."
 
-#~ msgid "Connect your store to ArtInAR (just your email)."
-#~ msgstr "Verbind je winkel met ArtInAR (enkel je e-mailadres)."
+#: includes/class-setup-wizard.php:1659
+msgid "Compare the plans"
+msgstr "Vergelijk de plannen"
 
-#~ msgid "Start uploading artwork in your ArtInAR dashboard."
-#~ msgstr "Begin met het uploaden van kunstwerken in je ArtInAR-dashboard."
-
-#~ msgid ""
-#~ "Enter your email to start your free ArtInAR demo and link this store. "
-#~ "We’ll automatically set up the secure connection so ArtInAR can sync your "
-#~ "products — you don’t need to copy any keys, and no payment is required to "
-#~ "start."
-#~ msgstr ""
-#~ "Voer je e-mailadres in om je gratis ArtInAR-demo te starten en deze "
-#~ "winkel te koppelen. We zetten automatisch de beveiligde verbinding op "
-#~ "zodat ArtInAR je producten kan synchroniseren — je hoeft geen sleutels te "
-#~ "kopiëren en er is geen betaling nodig om te starten."
-
-#~ msgid "Start free demo"
-#~ msgstr "Start gratis demo"
-
-#~ msgid "Connect and choose a plan"
-#~ msgstr "Verbinden en een plan kiezen"
-
-#~ msgid ""
-#~ "Both options connect your store the same way. The demo is free and needs "
-#~ "no card; you can pick a plan whenever you like."
-#~ msgstr ""
-#~ "Beide opties verbinden je winkel op dezelfde manier. De demo is gratis en "
-#~ "vraagt geen kaartgegevens; je kunt op elk moment een plan kiezen."
+#: includes/class-setup-wizard.php:1662
+msgid "Keep it simple"
+msgstr "Hou het simpel"

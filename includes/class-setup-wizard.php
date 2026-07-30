@@ -40,6 +40,26 @@ class Setup_Wizard {
 	private const STATUS_TTL = 12 * HOUR_IN_SECONDS;
 
 	/**
+	 * Rate limit for the live progress view, which refreshes past the cache above.
+	 */
+	private const PROGRESS_POLL_TRANSIENT = 'artinar_status_poll';
+
+	/**
+	 * How long the progress view keeps a freshly fetched status before asking again.
+	 */
+	private const PROGRESS_POLL_TTL = 30;
+
+	/**
+	 * Option holding the furthest wizard step the merchant reached.
+	 */
+	private const PROGRESS_OPTION = 'artinar_wizard_step';
+
+	/**
+	 * Option set once the merchant has waved away the upgrade suggestion.
+	 */
+	private const UPSELL_DISMISSED_OPTION = 'artinar_upsell_dismissed';
+
+	/**
 	 * User meta storing the plan the limit notice was dismissed for.
 	 */
 	private const NOTICE_DISMISSED_META = 'artinar_limit_notice_dismissed';
@@ -89,6 +109,7 @@ class Setup_Wizard {
 		add_action( 'admin_notices', array( $this, 'plan_limit_notice' ) );
 		add_action( 'admin_post_artinar_dashboard_login', array( $this, 'handle_dashboard_login' ) );
 		add_action( 'admin_post_artinar_dismiss_limit_notice', array( $this, 'handle_dismiss_limit_notice' ) );
+		add_action( 'admin_post_artinar_dismiss_upsell', array( $this, 'handle_dismiss_upsell' ) );
 	}
 
 	/**
@@ -738,12 +759,215 @@ class Setup_Wizard {
 			'products_skipped' => isset( $status['products_skipped'] ) ? (int) $status['products_skipped'] : 0,
 			'limit_reached'    => ! empty( $status['limit_reached'] ),
 			'is_active'        => ! empty( $status['is_active'] ),
+			// Conversion progress and sync state are newer additions; an older
+			// back-end simply doesn't send them, and the zeroes below then keep
+			// the wizard on its previous, time-based wording.
+			'conversion'       => array(
+				'total'      => isset( $status['conversion']['total'] ) ? (int) $status['conversion']['total'] : 0,
+				'ready'      => isset( $status['conversion']['ready'] ) ? (int) $status['conversion']['ready'] : 0,
+				'processing' => isset( $status['conversion']['processing'] ) ? (int) $status['conversion']['processing'] : 0,
+				'failed'     => isset( $status['conversion']['failed'] ) ? (int) $status['conversion']['failed'] : 0,
+				'incomplete' => isset( $status['conversion']['incomplete'] ) ? (int) $status['conversion']['incomplete'] : 0,
+				'stalled'    => isset( $status['conversion']['stalled'] ) ? (int) $status['conversion']['stalled'] : 0,
+			),
+			'sync'             => array(
+				'state'          => isset( $status['sync']['state'] ) ? sanitize_key( (string) $status['sync']['state'] ) : '',
+				'error'          => isset( $status['sync']['error'] ) ? sanitize_text_field( (string) $status['sync']['error'] ) : '',
+				'products_found' => isset( $status['sync']['products_found'] ) ? (int) $status['sync']['products_found'] : null,
+			),
 		);
 
 		set_transient( self::STATUS_TRANSIENT, $status, self::STATUS_TTL );
 		delete_transient( self::STATUS_TRANSIENT . '_backoff' );
 
 		return $status;
+	}
+
+	/**
+	 * Status for the progress view. The normal cache lasts twelve hours, which is
+	 * fine for the plan notice but useless while the merchant is watching the
+	 * conversion run: "Check again" would keep showing the same stale numbers for
+	 * half a day. Refresh past the cache, at most once every half minute so a
+	 * merchant clicking repeatedly doesn't hammer the back-end.
+	 *
+	 * @return array|\WP_Error Status array, or WP_Error on failure.
+	 */
+	private function get_progress_status() {
+		if ( get_transient( self::PROGRESS_POLL_TRANSIENT ) ) {
+			return $this->get_status();
+		}
+
+		set_transient( self::PROGRESS_POLL_TRANSIENT, 1, self::PROGRESS_POLL_TTL );
+
+		return $this->get_status( true );
+	}
+
+	/**
+	 * One line saying where the conversion stands, and whether anything is still
+	 * moving. The back-end reports real counts now, so this no longer has to guess
+	 * from a time window — the old guess turned into "no products have AR yet" two
+	 * hours in, which read as failure even while work was queued, and sent the
+	 * merchant off to upload artwork by hand that the platform already had.
+	 *
+	 * @param bool            $connected Whether the store is connected.
+	 * @param array|\WP_Error $status    Status from the platform, or a WP_Error.
+	 * @param int             $ar_count  Products with a preview URL in WordPress.
+	 * @return array{class: string, text: string, busy: bool}
+	 */
+	private function conversion_progress_line( bool $connected, $status, int $ar_count ): array {
+		if ( ! $connected ) {
+			return array(
+				'class' => 'todo',
+				'text'  => __( 'No products have AR yet — connect your store to start converting.', 'artinar' ),
+				'busy'  => false,
+			);
+		}
+
+		$conversion = is_array( $status ) ? $status['conversion'] : null;
+		$sync       = is_array( $status ) ? $status['sync'] : null;
+
+		// A sync that failed or was never picked up is the one case where nothing is
+		// on its way at all, so report that before anything about conversion.
+		if ( is_array( $sync ) && in_array( $sync['state'], array( 'failed', 'stuck' ), true ) ) {
+			$text = 'stuck' === $sync['state']
+				? __( 'Reading your products is taking longer than expected. If this doesn’t clear up, reconnect your store from the wizard.', 'artinar' )
+				: __( 'Your products could not be read.', 'artinar' );
+
+			if ( 'failed' === $sync['state'] && '' !== $sync['error'] ) {
+				$text .= ' ' . $sync['error'];
+			}
+
+			return array(
+				'class' => 'todo',
+				'text'  => $text,
+				'busy'  => false,
+			);
+		}
+
+		if ( is_array( $conversion ) && $conversion['total'] > 0 ) {
+			// Niets beweegt meer: alles wat nog wacht, wacht al veel te lang. Dat
+			// hardop zeggen is het verschil tussen geduld en aan de bel trekken —
+			// een teller die stil blijft staan zegt dat niet uit zichzelf.
+			if ( $conversion['processing'] > 0 && $conversion['stalled'] >= $conversion['processing'] ) {
+				return array(
+					'class' => 'todo',
+					'text'  => sprintf(
+						/* translators: %d: number of artworks waiting. */
+						_n(
+							'%d artwork has been waiting to be converted for a while now. Get in touch so we can look into it.',
+							'%d artworks have been waiting to be converted for a while now. Get in touch so we can look into it.',
+							(int) $conversion['stalled'],
+							'artinar'
+						),
+						(int) $conversion['stalled']
+					),
+					'busy'  => false,
+				);
+			}
+
+			if ( $conversion['processing'] > 0 ) {
+				return array(
+					'class' => 'busy',
+					'text'  => sprintf(
+						/* translators: %1$d: artworks converted so far. %2$d: total artworks. */
+						__( 'Converting your artwork to 3D: %1$d of %2$d done. The AR button appears on each product as its model is ready.', 'artinar' ),
+						(int) $conversion['ready'],
+						(int) $conversion['total']
+					),
+					'busy'  => true,
+				);
+			}
+
+			if ( $conversion['ready'] > 0 ) {
+				return array(
+					'class' => 'ok',
+					'text'  => sprintf(
+						/* translators: %d: number of products. */
+						_n( '%d product already has an AR preview.', '%d products already have an AR preview.', (int) $conversion['ready'], 'artinar' ),
+						(int) $conversion['ready']
+					),
+					'busy'  => false,
+				);
+			}
+
+			// Nothing is running and nothing is ready. Missing images are the merchant's
+			// to fix, so name that separately from a conversion that went wrong.
+			if ( $conversion['incomplete'] > 0 ) {
+				return array(
+					'class' => 'todo',
+					'text'  => sprintf(
+						/* translators: %d: number of products. */
+						_n(
+							'%d product has no usable image, so no 3D model could be made. Add a product image and it is converted automatically.',
+							'%d products have no usable image, so no 3D models could be made. Add product images and they are converted automatically.',
+							(int) $conversion['incomplete'],
+							'artinar'
+						),
+						(int) $conversion['incomplete']
+					),
+					'busy'  => false,
+				);
+			}
+
+			if ( $conversion['failed'] > 0 ) {
+				return array(
+					'class' => 'todo',
+					'text'  => sprintf(
+						/* translators: %d: number of products. */
+						_n(
+							'Converting %d product to 3D did not succeed. Get in touch and we’ll look into it.',
+							'Converting %d products to 3D did not succeed. Get in touch and we’ll look into it.',
+							(int) $conversion['failed'],
+							'artinar'
+						),
+						(int) $conversion['failed']
+					),
+					'busy'  => false,
+				);
+			}
+		}
+
+		// A finished sync that found nothing is a different problem from one still
+		// running, and the category picker is the usual reason.
+		if ( is_array( $sync ) && 'completed' === $sync['state'] && 0 === $sync['products_found'] ) {
+			return array(
+				'class' => 'todo',
+				'text'  => __( 'No products came through from your shop. Check the category selection in the wizard — with none ticked, every product is included.', 'artinar' ),
+				'busy'  => false,
+			);
+		}
+
+		// Back-ends that don't report counts yet: fall back to the time window.
+		$started    = (int) get_option( 'artinar_conversion_started', 0 );
+		$converting = ( $started > 0 && ( time() - $started ) < self::CONVERSION_WINDOW )
+			|| ( is_array( $status ) && $status['products_used'] > 0 )
+			|| ( is_array( $sync ) && 'running' === $sync['state'] );
+
+		if ( $ar_count > 0 ) {
+			return array(
+				'class' => 'ok',
+				'text'  => sprintf(
+					/* translators: %d: number of products. */
+					_n( '%d product already has an AR preview.', '%d products already have an AR preview.', $ar_count, 'artinar' ),
+					$ar_count
+				),
+				'busy'  => false,
+			);
+		}
+
+		if ( $converting ) {
+			return array(
+				'class' => 'busy',
+				'text'  => __( 'Your artwork is being converted to 3D right now. This usually takes a few minutes; the AR button appears on each product as its model is ready.', 'artinar' ),
+				'busy'  => true,
+			);
+		}
+
+		return array(
+			'class' => 'todo',
+			'text'  => __( 'No products have AR yet. If you just connected your store, conversion may still be starting — check again in a few minutes.', 'artinar' ),
+			'busy'  => false,
+		);
 	}
 
 	/**
@@ -884,15 +1108,71 @@ class Setup_Wizard {
 	}
 
 	/**
-	 * Current step key.
+	 * The wizard steps, in order.
+	 *
+	 * @return string[]
+	 */
+	private function steps(): array {
+		return array( 'welcome', 'connect', 'settings', 'ready' );
+	}
+
+	/**
+	 * The furthest step the merchant has reached, remembered across visits.
+	 *
+	 * @return string
+	 */
+	private function furthest_step(): string {
+		$stored = (string) get_option( self::PROGRESS_OPTION, '' );
+
+		if ( in_array( $stored, $this->steps(), true ) ) {
+			return $stored;
+		}
+
+		// Stores connected by an earlier version have nothing recorded. Their setup
+		// is demonstrably finished, so derive it rather than walking them through
+		// the welcome pitch once more to learn something we already know.
+		return $this->is_connected() ? 'ready' : 'welcome';
+	}
+
+	/**
+	 * Remember how far the merchant got. Only ever moves forward: stepping back to
+	 * change a setting must not throw away the fact that setup was finished.
+	 *
+	 * @param string $step Step just reached.
+	 * @return void
+	 */
+	private function record_progress( string $step ): void {
+		$order = $this->steps();
+		$index = array_search( $step, $order, true );
+
+		if ( false === $index ) {
+			return;
+		}
+
+		if ( $index > (int) array_search( $this->furthest_step(), $order, true ) ) {
+			update_option( self::PROGRESS_OPTION, $step, false );
+		}
+	}
+
+	/**
+	 * Current step key. Without an explicit step in the URL, pick up where the
+	 * merchant left off: every link into the wizard (the plugin action link, the
+	 * settings page, the activation notice) is that bare URL, and starting them
+	 * over at the welcome pitch each time hides that their store is long since set
+	 * up. An explicit ?step= always wins, so going back stays possible.
 	 *
 	 * @return string
 	 */
 	private function current_step(): string {
-		$steps = array( 'welcome', 'connect', 'settings', 'ready' );
+		$steps = $this->steps();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$step = isset( $_GET['step'] ) ? sanitize_key( wp_unslash( $_GET['step'] ) ) : 'welcome';
-		return in_array( $step, $steps, true ) ? $step : 'welcome';
+		$requested = isset( $_GET['step'] ) ? sanitize_key( wp_unslash( $_GET['step'] ) ) : '';
+
+		if ( in_array( $requested, $steps, true ) ) {
+			return $requested;
+		}
+
+		return $this->furthest_step();
 	}
 
 	/**
@@ -908,25 +1188,38 @@ class Setup_Wizard {
 		$step  = $this->current_step();
 		$error = $this->take_error();
 
-		$labels = array(
+		$this->record_progress( $step );
+
+		$labels   = array(
 			'welcome'  => __( 'Welcome', 'artinar' ),
 			'connect'  => __( 'Connect', 'artinar' ),
 			'settings' => __( 'Display', 'artinar' ),
 			'ready'    => __( 'Done', 'artinar' ),
 		);
-		$order = array_keys( $labels );
-		$index = array_search( $step, $order, true );
+		$order    = array_keys( $labels );
+		$index    = array_search( $step, $order, true );
+		$furthest = (int) array_search( $this->furthest_step(), $order, true );
 
 		echo '<div class="wrap artinar-wizard">';
 		$this->styles();
 
 		echo '<h1 class="artinar-wizard__title">' . esc_html__( 'ArtInAR setup', 'artinar' ) . '</h1>';
 
-		// Steps indicator.
+		// Steps indicator. Everything already visited is a link: resuming halfway
+		// would otherwise be a one-way street, with no way back to a step that was
+		// filled in earlier.
 		echo '<ol class="artinar-steps">';
 		foreach ( $order as $i => $key ) {
 			$state = $i < $index ? 'done' : ( $i === $index ? 'current' : '' );
-			echo '<li class="artinar-step ' . esc_attr( $state ) . '"><span class="artinar-step__num">' . esc_html( (string) ( $i + 1 ) ) . '</span>' . esc_html( $labels[ $key ] ) . '</li>';
+			$body  = '<span class="artinar-step__num">' . esc_html( (string) ( $i + 1 ) ) . '</span>' . esc_html( $labels[ $key ] );
+
+			echo '<li class="artinar-step ' . esc_attr( $state ) . '">';
+			if ( $i <= $furthest && $i !== $index ) {
+				echo '<a href="' . esc_url( $this->step_url( $key ) ) . '">' . $body . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			} else {
+				echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			echo '</li>';
 		}
 		echo '</ol>';
 
@@ -962,11 +1255,20 @@ class Setup_Wizard {
 	private function render_welcome(): void {
 		echo '<h2>' . esc_html__( 'Show your art on your customers’ walls', 'artinar' ) . '</h2>';
 		echo '<p>' . esc_html__( 'ArtInAR turns your product images into realistic 3D canvases that customers can preview at true scale in their own room — straight from their phone, no app required. This wizard connects your store and gets the AR button live.', 'artinar' ) . '</p>';
-		echo '<p class="artinar-highlight">' . esc_html__( 'Your first 10 artworks are free — no account, no credit card.', 'artinar' ) . '</p>';
+		echo '<p class="artinar-highlight">' . esc_html(
+			sprintf(
+				/* translators: %d: number of artworks the free plan covers. */
+				__( 'Your first %d artworks are free — no account, no credit card.', 'artinar' ),
+				ARTINAR_FREE_LIMIT
+			)
+		) . '</p>';
+		// Noem de stappen bij dezelfde naam als de balk bovenaan en zeg per stap wat
+		// hij doet: zonder dat leest "Connect" als een losse handeling en is niet te
+		// zien waar de vraag over producten thuishoort.
 		echo '<ul class="artinar-list">';
-		echo '<li>' . esc_html__( 'Connect this store with one click.', 'artinar' ) . '</li>';
-		echo '<li>' . esc_html__( 'Choose where the AR button appears.', 'artinar' ) . '</li>';
-		echo '<li>' . esc_html__( 'Your products are picked up automatically and turned into 3D.', 'artinar' ) . '</li>';
+		echo '<li>' . esc_html__( 'Connect — link this store in one click and pick which products get AR.', 'artinar' ) . '</li>';
+		echo '<li>' . esc_html__( 'Display — choose where the AR button appears and what it says.', 'artinar' ) . '</li>';
+		echo '<li>' . esc_html__( 'Done — watch your artwork turn into 3D; the button goes live by itself.', 'artinar' ) . '</li>';
 		echo '</ul>';
 		echo '<p class="artinar-actions"><a class="button button-primary button-hero" href="' . esc_url( $this->step_url( 'connect' ) ) . '">' . esc_html__( 'Get started', 'artinar' ) . '</a></p>';
 	}
@@ -1019,7 +1321,13 @@ class Setup_Wizard {
 		$can_connect = $wc_active;
 
 		echo '<h2>' . esc_html__( 'Connect your store', 'artinar' ) . '</h2>';
-		echo '<p>' . esc_html__( 'One click and this store is linked to ArtInAR. We set up the secure connection for you — no keys to copy, no account to create and no payment. Your first 10 artworks are free.', 'artinar' ) . '</p>';
+		echo '<p>' . esc_html(
+			sprintf(
+				/* translators: %d: number of artworks the free plan covers. */
+				__( 'This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. One click sets up the secure connection — no keys to copy, no account to create and no payment. Your first %d artworks are free.', 'artinar' ),
+				ARTINAR_FREE_LIMIT
+			)
+		) . '</p>';
 
 		if ( ! $wc_active ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'WooCommerce is not active. Please activate WooCommerce before connecting.', 'artinar' ) . '</p></div>';
@@ -1074,7 +1382,19 @@ class Setup_Wizard {
 		// by looking like "nothing ticked".
 		echo '<input type="hidden" name="artinar_has_category_picker" value="1" />';
 		echo '<h3>' . esc_html__( 'Which products should get AR?', 'artinar' ) . '</h3>';
-		echo '<p class="description">' . esc_html__( 'Only the products you pick here are sent to ArtInAR and turned into 3D — automatically, as soon as your store is connected. The free plan covers 10 artworks, so choosing the right category makes sure those go to the work you actually want to show in AR.', 'artinar' ) . '</p>';
+
+		// Twee verschillende "waarom": vóór het verbinden bepaalt de keuze waar de
+		// eerste conversie naartoe gaat, daarna is het een nieuwe sync. Zonder dat
+		// onderscheid leest deze vraag als een losse stap naast het verbinden.
+		echo '<p class="description">' . esc_html(
+			$this->is_connected()
+				? __( 'Part of your connection, not a separate step. Save this and the products you tick are sent to ArtInAR and converted; anything already converted stays as it is.', 'artinar' )
+				: sprintf(
+					/* translators: %d: number of artworks the free plan covers. */
+					__( 'Part of connecting, not a separate step. The moment your store is linked we start converting, so this decides what goes first — only the products you tick are sent to ArtInAR. The free plan covers %d artworks, so this is where you make sure those go to the work you actually want to show.', 'artinar' ),
+					ARTINAR_FREE_LIMIT
+				)
+		) . '</p>';
 
 		echo '<ul class="artinar-categories">';
 		foreach ( $categories as $category ) {
@@ -1125,6 +1445,7 @@ class Setup_Wizard {
 		);
 
 		echo '<h2>' . esc_html__( 'How the button appears', 'artinar' ) . '</h2>';
+		echo '<p>' . esc_html__( 'This is about the “View on your wall” button on your product pages: where it sits and what it says. It has no effect on which artwork gets converted, and you can change all of it later from the settings page.', 'artinar' ) . '</p>';
 		echo '<form method="post" action="' . esc_url( $this->step_url( 'settings' ) ) . '">';
 		wp_nonce_field( 'artinar_wizard' );
 		echo '<input type="hidden" name="artinar_wizard_action" value="save_settings" />';
@@ -1156,6 +1477,39 @@ class Setup_Wizard {
 	}
 
 	/**
+	 * Heading for the final step. It used to read "You’re all set" no matter what,
+	 * which sat right on top of a line saying no product has AR yet — a green tick
+	 * and a warning about the same thing. The heading now says whichever of the two
+	 * is actually true.
+	 *
+	 * @param bool  $connected Whether the store is connected.
+	 * @param array $progress  Outcome of conversion_progress_line().
+	 * @param bool  $full      Whether the plan is turning artwork away.
+	 * @return string
+	 */
+	private function ready_heading( bool $connected, array $progress, bool $full ): string {
+		if ( ! $connected ) {
+			return __( 'One step to go', 'artinar' );
+		}
+
+		if ( $progress['busy'] ) {
+			return __( 'Almost there', 'artinar' );
+		}
+
+		if ( 'ok' !== $progress['class'] ) {
+			return __( 'Nearly set up', 'artinar' );
+		}
+
+		// Alles staat klaar, maar het plan laat een deel van de werken buiten. Dat
+		// is geen "helemaal klaar".
+		if ( $full ) {
+			return __( 'Set up — with artwork left over', 'artinar' );
+		}
+
+		return __( 'You’re all set', 'artinar' );
+	}
+
+	/**
 	 * Final step.
 	 *
 	 * @return void
@@ -1163,39 +1517,22 @@ class Setup_Wizard {
 	private function render_ready(): void {
 		$connected = $this->is_connected();
 		$ar_count  = $this->count_ar_products();
-		$status    = $connected ? $this->get_status() : null;
+		$status    = $connected ? $this->get_progress_status() : null;
 
-		// Connecting starts the conversion by itself, so "no previews yet" usually
-		// means "still working", not "nothing happened". Saying the wrong one here
-		// sends the merchant off to upload artwork by hand that is already on its way.
-		$started    = (int) get_option( 'artinar_conversion_started', 0 );
-		$converting = $connected && (
-			( $started > 0 && ( time() - $started ) < self::CONVERSION_WINDOW )
-			|| ( is_array( $status ) && $status['products_used'] > 0 )
-		);
+		$progress = $this->conversion_progress_line( $connected, $status, $ar_count );
+		$full     = is_array( $status ) && ! empty( $status['limit_reached'] );
 
-		echo '<h2>' . esc_html__( 'You’re all set', 'artinar' ) . '</h2>';
+		echo '<h2>' . esc_html( $this->ready_heading( $connected, $progress, $full ) ) . '</h2>';
+		// Bewust geen "je bent klaar" hier: die belofte staat al in de kop en mag niet
+		// botsen met een regel eronder die zegt dat er nog iets mis is.
+		echo '<p>' . esc_html__( 'This page shows where your store stands. You can reopen it any time from Settings → Art In AR.', 'artinar' ) . '</p>';
 
 		echo '<ul class="artinar-checklist">';
 		echo '<li class="' . ( $connected ? 'ok' : 'todo' ) . '">' . ( $connected
 			? esc_html__( 'Store connected to ArtInAR.', 'artinar' )
 			: esc_html__( 'Store not connected yet — you can connect later from the wizard.', 'artinar' ) ) . '</li>';
 
-		if ( $ar_count > 0 ) {
-			echo '<li class="ok">' . esc_html(
-				sprintf(
-					/* translators: %d: number of products. */
-					_n( '%d product already has an AR preview.', '%d products already have an AR preview.', $ar_count, 'artinar' ),
-					$ar_count
-				)
-			) . '</li>';
-		} elseif ( $converting ) {
-			echo '<li class="busy">' . esc_html__( 'Your artwork is being converted to 3D right now. This usually takes a few minutes; the AR button appears on each product as its model is ready.', 'artinar' ) . '</li>';
-		} else {
-			echo '<li class="todo">' . esc_html__( 'No products have AR yet. Upload artwork in your ArtInAR dashboard to generate previews.', 'artinar' ) . '</li>';
-		}
-
-		$full = is_array( $status ) && ! empty( $status['limit_reached'] );
+		echo '<li class="' . esc_attr( $progress['class'] ) . '">' . esc_html( $progress['text'] ) . '</li>';
 
 		if ( is_array( $status ) && null !== $status['product_limit'] ) {
 			echo '<li class="' . ( $full ? 'todo' : 'ok' ) . '">' . esc_html(
@@ -1212,7 +1549,7 @@ class Setup_Wizard {
 
 		// The preview URLs land in WordPress by themselves as each model finishes, so
 		// reloading this page is enough to watch them arrive — no dashboard needed.
-		if ( $converting && 0 === $ar_count ) {
+		if ( $progress['busy'] ) {
 			echo '<p><a class="button" href="' . esc_url( $this->step_url( 'ready' ) ) . '">' . esc_html__( 'Check again', 'artinar' ) . '</a></p>';
 		}
 
@@ -1230,6 +1567,8 @@ class Setup_Wizard {
 				)
 			) . '</p>';
 		}
+
+		$this->render_upsell( $connected, $status );
 
 		// The store works without an email address, but there is no way to sign in
 		// elsewhere and no way to upgrade. This is the moment to offer it: the merchant
@@ -1272,6 +1611,77 @@ class Setup_Wizard {
 	}
 
 	/**
+	 * Suggest a paid plan at the end of the setup — the moment the merchant has just
+	 * seen AR working on his own shop, which is when the value is clearest.
+	 *
+	 * Only names things that are actually true today: room beyond the free limit, and
+	 * the ArtInAR credit that disappears from the preview page from the Starter plan
+	 * up. Own logo and own frame settings are deliberately not listed: every plan
+	 * already has those, so offering them here would be selling something the
+	 * merchant owns.
+	 *
+	 * @param bool            $connected Whether the store is connected.
+	 * @param array|\WP_Error $status    Status from the platform, or a WP_Error.
+	 * @return void
+	 */
+	private function render_upsell( bool $connected, $status ): void {
+		if ( ! $connected || ! is_array( $status ) ) {
+			return;
+		}
+
+		// Al betalend, of weggeklikt: dan is dit alleen nog maar in de weg.
+		if ( 'demo' !== $status['plan'] || (int) get_option( self::UPSELL_DISMISSED_OPTION, 0 ) ) {
+			return;
+		}
+
+		$limit = null !== $status['product_limit'] ? (int) $status['product_limit'] : ARTINAR_FREE_LIMIT;
+
+		$dismiss_url = wp_nonce_url(
+			admin_url( 'admin-post.php?action=artinar_dismiss_upsell' ),
+			'artinar_dismiss_upsell'
+		);
+
+		echo '<div class="artinar-upsell">';
+		echo '<p><strong>' . esc_html__( 'What a paid plan adds', 'artinar' ) . '</strong></p>';
+
+		echo '<ul class="artinar-list">';
+		echo '<li>' . esc_html(
+			sprintf(
+				/* translators: %d: number of artworks the current plan covers. */
+				__( 'Room for your whole collection instead of the first %d works.', 'artinar' ),
+				$limit
+			)
+		) . '</li>';
+		echo '<li>' . esc_html__( 'From the Starter plan up, the ArtInAR credit disappears from the AR preview page — it becomes entirely yours.', 'artinar' ) . '</li>';
+		echo '</ul>';
+
+		echo '<p class="artinar-actions">';
+		echo '<a class="button button-primary" href="' . esc_url( $this->dashboard_login_url( 'subscribe' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Compare the plans', 'artinar' ) . '</a> ';
+		// Wie hier niets mee wil, moet er vanaf kunnen. Zonder deze uitweg staat de
+		// suggestie er voorgoed, en dan is het geen aanbod meer maar een obstakel.
+		echo '<a class="button-link" href="' . esc_url( $dismiss_url ) . '">' . esc_html__( 'Keep it simple', 'artinar' ) . '</a>';
+		echo '</p>';
+		echo '</div>';
+	}
+
+	/**
+	 * Remember that the merchant waved the upgrade suggestion away.
+	 *
+	 * @return void
+	 */
+	public function handle_dismiss_upsell(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'artinar' ) );
+		}
+		check_admin_referer( 'artinar_dismiss_upsell' );
+
+		update_option( self::UPSELL_DISMISSED_OPTION, 1, false );
+
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : $this->step_url( 'ready' ) );
+		exit;
+	}
+
+	/**
 	 * Inline wizard styles.
 	 *
 	 * @return void
@@ -1284,6 +1694,11 @@ class Setup_Wizard {
 			.artinar-step{flex:1;position:relative;padding:0 6px 12px;color:#8c8f94;font-size:13px;text-align:center;border-bottom:3px solid #dcdcde;}
 			.artinar-step.current{color:#1d2327;border-bottom-color:#2271b1;font-weight:600;}
 			.artinar-step.done{color:#1d2327;border-bottom-color:#2271b1;}
+			.artinar-upsell{margin-top:20px;padding:16px 20px;border:1px solid #c3c4c7;border-left:4px solid #2271b1;border-radius:6px;background:#f6f7f7;}
+			.artinar-upsell p:first-child{margin-top:0;}
+			.artinar-upsell .artinar-actions{margin-bottom:0;}
+			.artinar-step a{color:inherit;text-decoration:none;display:block;}
+			.artinar-step a:hover,.artinar-step a:focus{color:#2271b1;}
 			.artinar-step__num{display:block;width:26px;height:26px;line-height:26px;margin:0 auto 6px;border-radius:50%;background:#dcdcde;color:#fff;font-weight:600;}
 			.artinar-step.current .artinar-step__num,.artinar-step.done .artinar-step__num{background:#2271b1;}
 			.artinar-wizard__card{background:#fff;border:1px solid #dcdcde;border-radius:8px;padding:24px 28px;margin-top:20px;box-shadow:0 1px 2px rgba(0,0,0,0.04);}
