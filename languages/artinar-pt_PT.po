@@ -3,9 +3,9 @@
 # This file is distributed under the same license as the ArtInAR package.
 msgid ""
 msgstr ""
-"Project-Id-Version: ArtInAR – 2D to 3D Art 1.13\n"
+"Project-Id-Version: AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR) 1.14\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
-"POT-Creation-Date: 2026-07-30T09:46:26+00:00\n"
+"POT-Creation-Date: 2026-08-10T13:34:03+00:00\n"
 "PO-Revision-Date: 2026-06-30 17:23+0200\n"
 "Last-Translator: ArtInAR\n"
 "Language-Team: Portuguese (Portugal)\n"
@@ -18,7 +18,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: artinar.php
-msgid "ArtInAR – 2D to 3D Art"
+msgid ""
+"AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR)"
 msgstr ""
 
 #. Description of the plugin

@@ -1,10 +1,10 @@
-=== ArtInAR – 2D to 3D Art ===
+=== AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR) ===
 Contributors: roesware
-Tags: woocommerce, augmented reality, 3d, ar, art
+Tags: woocommerce, augmented reality, ar, 3d product viewer, art
 Requires at least: 5.8
-Tested up to: 7.0.2
+Tested up to: 7.0.3
 Requires PHP: 7.4
-Stable tag: 1.13
+Stable tag: 1.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -134,6 +134,10 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 6. Settings: where the button appears, what it says, and whether desktop visitors get a QR code to open AR on their phone.
 
 == Changelog ==
+= 1.14 =
+* **The plugin has a new name: "AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR)".** It is the same plugin by the same author — nothing about your setup, settings or AR previews changes. The old name said "2D to 3D Art", which described the technique rather than what the plugin is, so shop owners looking for augmented reality for WooCommerce never found it. Inside WordPress you will still find it under Settings → Art In AR.
+* Tested with WordPress 7.0.3.
+
 = 1.13 =
 * **The setup wizard now picks up where you left off.** Reopening it dropped you back at step one, even on a store that was set up months ago. It resumes at the step you reached, and the step bar is clickable so you can go back.
 * **The final step tells you what is actually happening.** It used to guess: two hours after connecting it flipped to "no products have AR yet" and told you to upload artwork by hand, even while conversion was still queued. It now shows real progress ("3 of 12 done"), and says so plainly when something is stuck, when a product has no usable image, or when your keys were refused.
@@ -208,6 +212,9 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 Initial release.
 
 == Upgrade Notice ==
+= 1.14 =
+Renamed to "AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR)" so shops can actually find it. Same plugin, same author; your settings, buttons and AR previews are untouched.
+
 = 1.13 =
 The setup wizard resumes where you left off and reports real conversion progress instead of guessing. Products without a SKU are now included. The free plan covers 5 artworks; stores already above that keep everything they have.
 
