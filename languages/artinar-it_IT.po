@@ -3,9 +3,10 @@
 # This file is distributed under the same license as the ArtInAR package.
 msgid ""
 msgstr ""
-"Project-Id-Version: AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR) 1.14\n"
+"Project-Id-Version: AR for WooCommerce – Augmented Reality & 3D Product "
+"Viewer for Art (ArtInAR) 1.15\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
-"POT-Creation-Date: 2026-08-10T13:34:03+00:00\n"
+"POT-Creation-Date: 2026-09-01T09:04:48+00:00\n"
 "PO-Revision-Date: 2026-06-30 17:23+0200\n"
 "Last-Translator: ArtInAR\n"
 "Language-Team: Italian\n"
@@ -41,74 +42,199 @@ msgstr ""
 msgid "https://roesware.nl"
 msgstr ""
 
-#: artinar.php:145
+#: artinar.php:147
 msgid "Setup"
 msgstr "Configurazione"
 
-#: includes/class-plugin.php:206 includes/class-plugin.php:634
-#: includes/class-setup-wizard.php:1438
+#: includes/class-plugin.php:276 includes/class-plugin.php:895
+#: includes/class-plugin.php:1291 includes/class-setup-wizard.php:1438
 msgid "View on your wall"
 msgstr "Vedi sulla tua parete"
 
-#: includes/class-plugin.php:207 includes/class-plugin.php:645
+#: includes/class-plugin.php:277 includes/class-plugin.php:906
+#: includes/class-plugin.php:1292
 msgid "For the best experience, view this product in 3D on your phone."
 msgstr ""
 "Per un'esperienza ottimale, visualizza questo prodotto in 3D sul tuo "
 "telefono."
 
-#: includes/class-plugin.php:209 includes/class-plugin.php:661
+#: includes/class-plugin.php:279 includes/class-plugin.php:952
+#: includes/class-plugin.php:1296
 msgid "See this artwork on your own wall"
 msgstr "Guarda quest'opera sulla tua parete"
 
-#: includes/class-plugin.php:210 includes/class-plugin.php:672
+#: includes/class-plugin.php:280 includes/class-plugin.php:963
+#: includes/class-plugin.php:1297
 msgid "Scan the code with your phone to view it in your room."
 msgstr "Scansiona il codice con il telefono per vederla nella tua stanza."
 
-#: includes/class-plugin.php:608 includes/class-plugin.php:741
+#: includes/class-plugin.php:869 includes/class-plugin.php:1342
 msgid "Art In AR settings"
 msgstr "Impostazioni Art In AR"
 
-#: includes/class-plugin.php:610
+#: includes/class-plugin.php:871
 msgid "Configure the meta keys and UI texts."
 msgstr "Configura le chiavi meta e i testi dell'interfaccia."
 
-#: includes/class-plugin.php:617
+#: includes/class-plugin.php:878
 msgid "Preview URL meta key"
 msgstr "Chiave meta dell'URL di anteprima"
 
-#: includes/class-plugin.php:628 includes/class-setup-wizard.php:1466
+#: includes/class-plugin.php:889 includes/class-setup-wizard.php:1466
 msgid "Button text"
 msgstr "Testo del pulsante"
 
-#: includes/class-plugin.php:639
+#: includes/class-plugin.php:900
 msgid "Fallback text"
 msgstr "Testo di riserva"
 
-#: includes/class-plugin.php:649
+#: includes/class-plugin.php:910
 msgid "Automatically display via hook"
 msgstr "Mostra automaticamente tramite hook"
 
-#: includes/class-plugin.php:650
+#: includes/class-plugin.php:911
 msgid "Hook position"
 msgstr "Posizione dell'hook"
 
-#: includes/class-plugin.php:652
+#: includes/class-plugin.php:914
+msgid "QR code"
+msgstr "Codice QR"
+
+#: includes/class-plugin.php:919
 msgid "Show QR on desktop/unsupported"
 msgstr "Mostra il QR su desktop/dispositivi non supportati"
 
-#: includes/class-plugin.php:655
+#: includes/class-plugin.php:922
+msgid "Also show the button on desktop"
+msgstr "Mostra il pulsante anche su desktop"
+
+#: includes/class-plugin.php:929
+msgid ""
+"The button opens the same preview page on the computer itself, in 3D. Useful "
+"next to the code for visitors who do not want to reach for their phone."
+msgstr "Il pulsante apre la stessa pagina di anteprima sul computer stesso, in 3D. Utile accanto al codice per chi non vuole prendere il telefono."
+
+#: includes/class-plugin.php:934
+msgid "Also show the QR on phones"
+msgstr "Mostra il QR anche sui telefoni"
+
+#: includes/class-plugin.php:941
+msgid ""
+"Off by default: a phone can open AR itself, so the code is mainly there to "
+"hand the artwork to someone standing next to you."
+msgstr "Disattivato per impostazione predefinita: un telefono può aprire la AR da solo, quindi il codice serve soprattutto a passare l'opera a chi ti sta accanto."
+
+#: includes/class-plugin.php:946
 msgid "QR title"
 msgstr "Titolo del QR"
 
-#: includes/class-plugin.php:666
+#: includes/class-plugin.php:957
 msgid "QR note"
 msgstr "Nota del QR"
 
-#: includes/class-plugin.php:678
+#: includes/class-plugin.php:968
+msgid "QR shape"
+msgstr "Forma del QR"
+
+#: includes/class-plugin.php:976
+msgid "QR size"
+msgstr "Dimensione del QR"
+
+#: includes/class-plugin.php:984
+msgid "QR colour"
+msgstr "Colore del QR"
+
+#: includes/class-plugin.php:992
+msgid "Second QR colour"
+msgstr "Secondo colore del QR"
+
+#: includes/class-plugin.php:999
+msgid ""
+"Optional. Fills the code with a diagonal gradient from the QR colour to this "
+"one. The corner markers stay a flat colour, because that is what a camera "
+"locks onto first."
+msgstr "Facoltativo. Riempie il codice con una sfumatura diagonale dal colore del QR a questo. I marcatori d'angolo restano di un colore pieno, perché è ciò che una fotocamera individua per primo."
+
+#: includes/class-plugin.php:1004
+msgid "Corner marker colour"
+msgstr "Colore dei marcatori d'angolo"
+
+#: includes/class-plugin.php:1011
+msgid ""
+"Optional. The three squares in the corners of the code. Leave empty to keep "
+"them the same colour as the rest."
+msgstr "Facoltativo. I tre quadrati negli angoli del codice. Lascia vuoto per mantenerli dello stesso colore del resto."
+
+#: includes/class-plugin.php:1016
+msgid "QR background"
+msgstr "Sfondo del QR"
+
+#: includes/class-plugin.php:1024
+msgid "Logo in the QR code"
+msgstr "Logo nel codice QR"
+
+#: includes/class-plugin.php:1033
+msgid "QR card"
+msgstr "Scheda del QR"
+
+#: includes/class-plugin.php:1035
+msgid ""
+"The card the code sits in. Leave a colour empty to keep the default: a white "
+"card with a hairline border and a soft shadow."
+msgstr "La scheda in cui si trova il codice. Lascia un colore vuoto per mantenere l'impostazione predefinita: una scheda bianca con un bordo sottile e un'ombra morbida."
+
+#: includes/class-plugin.php:1042
+msgid "Card layout"
+msgstr "Disposizione della scheda"
+
+#: includes/class-plugin.php:1050
+msgid "Card alignment"
+msgstr "Allineamento della scheda"
+
+#: includes/class-plugin.php:1058
+msgid "Card background"
+msgstr "Sfondo della scheda"
+
+#: includes/class-plugin.php:1066
+msgid "Card text colour"
+msgstr "Colore del testo della scheda"
+
+#: includes/class-plugin.php:1073
+msgid ""
+"The title and the note. Empty means the text colour your theme already uses."
+msgstr "Il titolo e la nota. Vuoto significa il colore del testo che il tuo tema usa già."
+
+#: includes/class-plugin.php:1078
+msgid "Card border"
+msgstr "Bordo della scheda"
+
+#: includes/class-plugin.php:1086
+msgid "Card corner radius"
+msgstr "Raggio degli angoli della scheda"
+
+#: includes/class-plugin.php:1094
+msgid "Card shadow"
+msgstr "Ombra della scheda"
+
+#: includes/class-plugin.php:1101
+msgid "Switch off for a flat card that sits quietly inside a minimal theme."
+msgstr "Disattiva per una scheda piatta che si inserisce con discrezione in un tema minimale."
+
+#: includes/class-plugin.php:1106
+msgid "Pulsing ring around the code"
+msgstr "Anello pulsante attorno al codice"
+
+#: includes/class-plugin.php:1113
+msgid ""
+"A slow ring that draws the eye to the code. Visitors who ask their system "
+"for less motion never see it either way."
+msgstr "Un anello lento che attira lo sguardo sul codice. Chi chiede al proprio sistema meno animazioni non lo vede comunque."
+
+#: includes/class-plugin.php:1119
 msgid "Appearance"
 msgstr "Aspetto"
 
-#: includes/class-plugin.php:680
+#: includes/class-plugin.php:1121
 msgid ""
 "How the AR button looks in your shop. Every setting here can be overridden "
 "per placement with a shortcode attribute."
@@ -116,36 +242,49 @@ msgstr ""
 "L’aspetto del pulsante AR nel tuo negozio. Ogni impostazione può essere "
 "sovrascritta per singolo inserimento con un attributo dello shortcode."
 
-#: includes/class-plugin.php:687
+#: includes/class-plugin.php:1128
 msgid "Button style"
 msgstr "Stile del pulsante"
 
-#: includes/class-plugin.php:695
+#: includes/class-plugin.php:1136
 msgid "Button width"
 msgstr "Larghezza del pulsante"
 
-#: includes/class-plugin.php:703
+#: includes/class-plugin.php:1144
 msgid "Accent colour"
 msgstr "Colore d’accento"
 
-#: includes/class-plugin.php:711
+#: includes/class-plugin.php:1152
 msgid "Show AR icon on the button"
 msgstr "Mostra l’icona AR sul pulsante"
 
-#: includes/class-plugin.php:728
+#: includes/class-plugin.php:1169
 msgid "Art In AR"
 msgstr "Art In AR"
 
-#: includes/class-plugin.php:742
+#: includes/class-plugin.php:1243
+msgid ""
+"A visitor on a computer cannot open AR, so they get a code to scan with "
+"their phone. Everything here can also be set per placement with a shortcode "
+"attribute."
+msgstr "Chi visita da un computer non può aprire la AR, quindi riceve un codice da scansionare con il telefono. Tutto quello che segue si può impostare anche per singolo posizionamento con un attributo dello shortcode."
+
+#: includes/class-plugin.php:1246
+msgid ""
+"Live preview — how the card looks on a computer. Changes show here before "
+"you save."
+msgstr "Anteprima dal vivo: ecco come appare la scheda su un computer. Le modifiche compaiono qui prima di salvare."
+
+#: includes/class-plugin.php:1343
 msgid "Run setup wizard"
 msgstr "Avvia la procedura guidata di configurazione"
 
-#: includes/class-plugin.php:760
+#: includes/class-plugin.php:1361
 msgid "Shortcode"
 msgstr "Shortcode"
 
 #. translators: %s: the shortcode tag users can place to render the AR buttons.
-#: includes/class-plugin.php:762
+#: includes/class-plugin.php:1363
 #, php-format
 msgid ""
 "Use the %s shortcode to place the buttons manually — on a product page, or "
@@ -154,7 +293,7 @@ msgstr ""
 "Usa lo shortcode %s per inserire i pulsanti manualmente — su una pagina "
 "prodotto, o ovunque altro se indichi un prodotto."
 
-#: includes/class-plugin.php:765
+#: includes/class-plugin.php:1366
 msgid ""
 "Product to show, so the shortcode also works on pages, posts and templates. "
 "Defaults to the current product."
@@ -162,97 +301,292 @@ msgstr ""
 "Il prodotto da mostrare, così lo shortcode funziona anche su pagine, "
 "articoli e template. Per impostazione predefinita il prodotto corrente."
 
-#: includes/class-plugin.php:766
+#: includes/class-plugin.php:1367
 msgid "Button label for this placement."
 msgstr "Etichetta del pulsante per questo inserimento."
 
-#: includes/class-plugin.php:767
+#: includes/class-plugin.php:1368
 msgid "theme, filled or outline."
 msgstr "theme, filled o outline."
 
-#: includes/class-plugin.php:768
+#: includes/class-plugin.php:1369
 msgid "Accent colour as a hex code, for example #4f39f6."
 msgstr "Colore d’accento in codice esadecimale, ad esempio #4f39f6."
 
-#: includes/class-plugin.php:769
+#: includes/class-plugin.php:1370
 msgid "full or auto."
 msgstr "full o auto."
 
-#: includes/class-plugin.php:770
+#: includes/class-plugin.php:1371
 msgid "yes or no — show the AR icon on the button."
 msgstr "yes o no — mostra l’icona AR sul pulsante."
 
-#: includes/class-plugin.php:771
+#: includes/class-plugin.php:1372
 msgid "yes or no — show the QR code on desktop."
 msgstr "yes o no — mostra il codice QR su desktop."
 
-#: includes/class-plugin.php:772
+#: includes/class-plugin.php:1373
 msgid "Heading above the QR code."
 msgstr "Titolo sopra il codice QR."
 
-#: includes/class-plugin.php:773
+#: includes/class-plugin.php:1374
 msgid "Text below the QR code."
 msgstr "Testo sotto il codice QR."
 
-#: includes/class-plugin.php:774
+#: includes/class-plugin.php:1376
+msgid ""
+"yes or no — also show the button on a computer, opening the preview in 3D."
+msgstr "yes o no: mostra il pulsante anche su un computer, apre l'anteprima in 3D."
+
+#: includes/class-plugin.php:1377
+msgid "yes or no — also show the code on a phone."
+msgstr "yes o no: mostra il codice anche su un telefono."
+
+#: includes/class-plugin.php:1378
+msgid "rounded, square, dots or classy."
+msgstr "rounded, square, dots o classy."
+
+#: includes/class-plugin.php:1379
+msgid "Displayed size of the code in pixels, 120 to 400."
+msgstr "Dimensione a schermo del codice in pixel, da 120 a 400."
+
+#: includes/class-plugin.php:1380
+msgid "Colour of the code as a hex value."
+msgstr "Colore del codice come valore esadecimale."
+
+#: includes/class-plugin.php:1381
+msgid "Second hex colour, turning the code into a gradient."
+msgstr "Secondo colore esadecimale, che trasforma il codice in una sfumatura."
+
+#: includes/class-plugin.php:1382
+msgid "Hex colour of the three corner markers."
+msgstr "Colore esadecimale dei tre marcatori d'angolo."
+
+#: includes/class-plugin.php:1383
+msgid "Hex colour behind the code, or transparent."
+msgstr "Colore esadecimale dietro al codice, oppure transparent."
+
+#: includes/class-plugin.php:1384
+msgid "Image URL for the logo in the middle of the code."
+msgstr "URL dell'immagine del logo al centro del codice."
+
+#: includes/class-plugin.php:1385
+msgid "auto, stacked or row."
+msgstr "auto, stacked o row."
+
+#: includes/class-plugin.php:1386
+msgid "auto, start, center or end."
+msgstr "auto, start, center o end."
+
+#: includes/class-plugin.php:1387
+msgid "Card background as a hex colour, or transparent."
+msgstr "Sfondo della scheda come colore esadecimale, oppure transparent."
+
+#: includes/class-plugin.php:1388
+msgid "Card text colour as a hex value."
+msgstr "Colore del testo della scheda come valore esadecimale."
+
+#: includes/class-plugin.php:1389
+msgid "Card border as a hex colour, or none."
+msgstr "Bordo della scheda come colore esadecimale, oppure none."
+
+#: includes/class-plugin.php:1390
+msgid "Card corner radius in pixels, 0 to 32."
+msgstr "Raggio degli angoli della scheda in pixel, da 0 a 32."
+
+#: includes/class-plugin.php:1391
+msgid "yes or no — the soft shadow under the card."
+msgstr "yes o no: l'ombra morbida sotto la scheda."
+
+#: includes/class-plugin.php:1392
+msgid "yes or no — the pulsing ring around the code."
+msgstr "yes o no: l'anello pulsante attorno al codice."
+
+#: includes/class-plugin.php:1394
 msgid "Text shown when neither AR nor the QR code is available."
 msgstr "Testo mostrato quando né l’AR né il codice QR sono disponibili."
 
-#: includes/class-plugin.php:775
+#: includes/class-plugin.php:1395
 msgid "Extra CSS classes on the wrapper."
 msgstr "Classi CSS aggiuntive sul contenitore."
 
-#: includes/class-plugin.php:779
+#: includes/class-plugin.php:1399
 msgid "Attribute"
 msgstr "Attributo"
 
-#: includes/class-plugin.php:779
+#: includes/class-plugin.php:1399
 msgid "Description"
 msgstr "Descrizione"
 
-#: includes/class-plugin.php:785
+#: includes/class-plugin.php:1405
 msgid "Example:"
 msgstr "Esempio:"
 
-#: includes/class-plugin.php:829
+#: includes/class-plugin.php:1449
 msgid "Enable"
 msgstr "Attiva"
 
-#: includes/class-plugin.php:842
+#: includes/class-plugin.php:1466
 msgid "Leave empty to use your theme's own colours."
 msgstr "Lascia vuoto per usare i colori del tuo tema."
 
-#: includes/class-plugin.php:870 includes/class-setup-wizard.php:1442
+#: includes/class-plugin.php:1497 includes/class-setup-wizard.php:1442
 msgid "Before the Add to cart button"
 msgstr "Prima del pulsante Aggiungi al carrello"
 
-#: includes/class-plugin.php:871 includes/class-setup-wizard.php:1443
+#: includes/class-plugin.php:1498 includes/class-setup-wizard.php:1443
 msgid "After the Add to cart button"
 msgstr "Dopo il pulsante Aggiungi al carrello"
 
-#: includes/class-plugin.php:872 includes/class-setup-wizard.php:1444
+#: includes/class-plugin.php:1499 includes/class-setup-wizard.php:1444
 msgid "Product summary (below title)"
 msgstr "Riepilogo prodotto (sotto il titolo)"
 
-#: includes/class-plugin.php:885
+#: includes/class-plugin.php:1512
 msgid "Follow the theme"
 msgstr "Segui il tema"
 
-#: includes/class-plugin.php:886
+#: includes/class-plugin.php:1513
 msgid "Filled with the accent colour"
 msgstr "Pieno con il colore d’accento"
 
-#: includes/class-plugin.php:887
+#: includes/class-plugin.php:1514
 msgid "Outlined in the accent colour"
 msgstr "Contornato con il colore d’accento"
 
-#: includes/class-plugin.php:900
+#: includes/class-plugin.php:1527
 msgid "Full width"
 msgstr "Larghezza piena"
 
-#: includes/class-plugin.php:901
+#: includes/class-plugin.php:1528
 msgid "Fit the text"
 msgstr "Adattato al testo"
+
+#: includes/class-plugin.php:1541
+msgid "Rounded"
+msgstr "Arrotondato"
+
+#: includes/class-plugin.php:1542
+msgid "Square"
+msgstr "Quadrato"
+
+#: includes/class-plugin.php:1543
+msgid "Dots"
+msgstr "Punti"
+
+#: includes/class-plugin.php:1544
+msgid "Classy"
+msgstr "Elegante"
+
+#: includes/class-plugin.php:1557
+msgid "Automatic — side by side, stacked on narrow screens"
+msgstr "Automatico: affiancato, impilato su schermi stretti"
+
+#: includes/class-plugin.php:1558
+msgid "Always stacked"
+msgstr "Sempre impilato"
+
+#: includes/class-plugin.php:1559
+msgid "Always side by side"
+msgstr "Sempre affiancato"
+
+#: includes/class-plugin.php:1572
+msgid "Follow the layout"
+msgstr "Segui la disposizione"
+
+#: includes/class-plugin.php:1573
+msgid "Left"
+msgstr "A sinistra"
+
+#: includes/class-plugin.php:1574
+msgid "Centred"
+msgstr "Centrato"
+
+#: includes/class-plugin.php:1575
+msgid "Right"
+msgstr "A destra"
+
+#: includes/class-plugin.php:1595 includes/class-plugin.php:1641
+msgid "pixels"
+msgstr "pixel"
+
+#: includes/class-plugin.php:1597
+msgid "Zero gives a hard-edged card."
+msgstr "Zero dà una scheda con angoli vivi."
+
+#: includes/class-plugin.php:1610
+msgid ""
+"A hex colour, or the word \"transparent\" to drop the card onto the page "
+"itself. Empty means white."
+msgstr "Un colore esadecimale, oppure la parola \"transparent\" per appoggiare la scheda direttamente sulla pagina. Vuoto significa bianco."
+
+#: includes/class-plugin.php:1623
+msgid ""
+"A hex colour, or the word \"none\" for a card without a border. Empty keeps "
+"the default hairline."
+msgstr "Un colore esadecimale, oppure la parola \"none\" per una scheda senza bordo. Vuoto mantiene la linea sottile predefinita."
+
+#: includes/class-plugin.php:1643
+msgid ""
+"How large the code appears on screen. On narrow screens it shrinks to fit "
+"regardless."
+msgstr ""
+"Quanto è grande il codice sullo schermo. Su schermi stretti si riduce "
+"comunque."
+
+#: includes/class-plugin.php:1656
+msgid ""
+"Leave empty to follow the accent colour under Appearance, which falls back "
+"to black."
+msgstr ""
+"Lascia vuoto per seguire il colore d’accento in Aspetto, che ricade sul nero."
+
+#: includes/class-plugin.php:1670
+msgid ""
+"A hex colour, or the word \"transparent\" to let the card behind the code "
+"show through. Empty means white."
+msgstr ""
+"Un colore esadecimale, oppure la parola \"transparent\" per lasciar vedere "
+"la scheda dietro il codice. Vuoto significa bianco."
+
+#: includes/class-plugin.php:1686
+msgid "Choose image"
+msgstr "Scegli immagine"
+
+#: includes/class-plugin.php:1695
+msgid "Use my site logo"
+msgstr "Usa il logo del mio sito"
+
+#: includes/class-plugin.php:1699
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: includes/class-plugin.php:1700
+msgid ""
+"Optional. A small logo in the middle of the code; error correction is raised "
+"automatically so it still scans. Keep it simple and square — a busy logo "
+"costs scanning reliability."
+msgstr ""
+"Facoltativo. Un piccolo logo al centro del codice; la correzione degli "
+"errori viene alzata automaticamente perché resti leggibile. Tienilo semplice "
+"e quadrato — un logo affollato riduce l’affidabilità della scansione."
+
+#: includes/class-plugin.php:1729
+msgid ""
+"The background is transparent, so scannability depends on whatever sits "
+"behind the code. Keep that surface light and plain."
+msgstr ""
+"Lo sfondo è trasparente, quindi la leggibilità dipende da ciò che sta dietro "
+"al codice. Mantieni quella superficie chiara e uniforme."
+
+#: includes/class-plugin.php:1741
+msgid ""
+"This colour combination is too light for many phone cameras to read. Pick a "
+"darker code colour or a lighter background."
+msgstr ""
+"Questa combinazione di colori è troppo chiara perché molte fotocamere dei "
+"telefoni riescano a leggerla. Scegli un colore del codice più scuro o uno "
+"sfondo più chiaro."
 
 #: includes/class-product-status.php:126 includes/class-product-status.php:130
 msgid "AR"
@@ -902,3 +1236,39 @@ msgstr "Confronta i piani"
 #: includes/class-setup-wizard.php:1662
 msgid "Keep it simple"
 msgstr "Tienilo semplice"
+
+#: includes/class-source-image.php:91
+msgid "ArtInAR — image for the 3D model"
+msgstr "ArtInAR — immagine per il modello 3D"
+
+#: includes/class-source-image.php:112
+msgid ""
+"Pick the photo of the artwork itself. A photo of the artwork hanging in a "
+"room makes for a poor 3D model."
+msgstr "Scegli la foto dell'opera stessa. Una foto dell'opera appesa in una stanza produce un pessimo modello 3D."
+
+#: includes/class-source-image.php:120
+msgid "Automatic"
+msgstr "Automatico"
+
+#: includes/class-source-image.php:121
+msgid "Matched on aspect ratio"
+msgstr "Scelta in base alle proporzioni"
+
+#: includes/class-source-image.php:135
+msgid "Featured image"
+msgstr "Immagine in evidenza"
+
+#: includes/class-source-image.php:135
+msgid "Gallery"
+msgstr "Galleria"
+
+#: includes/class-source-image.php:142
+msgid "The 3D model is rebuilt automatically after you update the product."
+msgstr "Il modello 3D viene ricreato automaticamente dopo l'aggiornamento del prodotto."
+
+#. translators: 1: image width in pixels, 2: image height in pixels.
+#: includes/class-source-image.php:254
+#, php-format
+msgid "%1$d × %2$d"
+msgstr "%1$d × %2$d"

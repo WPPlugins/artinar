@@ -75,25 +75,34 @@
   outline-offset:2px;
 }
 
-/* QR card — designed to draw the eye and sell the AR reward */
+/* QR card — designed to draw the eye and sell the AR reward.
+   Every visual choice is a custom property so the settings screen (and a
+   shortcode attribute) can change it without a child theme.
+
+   Alignment is a property rather than a fixed rule because which axis it
+   belongs to depends on the card's direction: horizontal is align-items in a
+   stacked card and justify-content in a row. Each context reads the same
+   property with its own fallback, so an unset alignment keeps the layout the
+   card has always had. */
 .art-in-ar-qr{
-  border:1px solid rgba(0,0,0,0.10);
-  border-radius:12px;
+  border:1px solid var(--artinar-qr-card-border, rgba(0,0,0,0.10));
+  border-radius:var(--artinar-qr-card-radius, 12px);
   padding:14px;
-  background:#fff;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  background:var(--artinar-qr-card-bg, #fff);
+  color:var(--artinar-qr-card-text, inherit);
+  box-shadow:var(--artinar-qr-card-shadow, 0 4px 16px rgba(0,0,0,0.08));
   display:flex;
   flex-direction:column;
-  align-items:center;
+  align-items:var(--artinar-qr-align, center);
   gap:14px;
 }
 
 .art-in-ar-qr-body{
   display:flex;
   flex-direction:column;
-  align-items:center;
+  align-items:var(--artinar-qr-align, center);
   gap:12px;
-  text-align:center;
+  text-align:var(--artinar-qr-text, center);
 }
 .art-in-ar-qr-title{
   font-weight:700;
@@ -103,7 +112,7 @@
 .art-in-ar-qr-scan{
   display:flex;
   flex-direction:column;
-  align-items:center;
+  align-items:var(--artinar-qr-align, center);
   gap:10px;
 }
 .art-in-ar-qr-image{
@@ -113,7 +122,7 @@
   justify-content: center;
   padding:8px;
   border-radius:10px;
-  background:#fff;
+  background:var(--artinar-qr-bg, #fff);
   box-shadow:0 0 0 2px rgba(0,0,0,0.06);
   position:relative;
 }
@@ -135,11 +144,16 @@
 @media (prefers-reduced-motion: reduce){
   .art-in-ar-qr-image::after{ animation:none; }
 }
+/* A shop that finds the pulse too loud can switch it off. */
+.art-in-ar-qr--no-pulse .art-in-ar-qr-image::after{
+  animation:none;
+  box-shadow:none;
+}
 .art-in-ar-qr-image canvas,
 .art-in-ar-qr-image img{
   display:block;
-  width:150px;
-  height:150px;
+  width:var(--artinar-qr-size, 150px);
+  height:var(--artinar-qr-size, 150px);
   max-width:46vw;
   max-height:46vw;
   object-fit: contain;
@@ -149,21 +163,23 @@
 .art-in-ar-qr-note{
   font-size:0.85em;
   opacity:0.85;
-  text-align:center;
+  text-align:var(--artinar-qr-text, center);
   line-height: 1.4;
 }
 
-/* On wider screens: teaser and scan side by side */
+/* On wider screens: teaser and scan side by side. Alignment moves to the main
+   axis here, and the items stay vertically centred. */
 @media (min-width: 600px) {
   .art-in-ar-qr{
     flex-direction:row;
     align-items:center;
+    justify-content:var(--artinar-qr-align, flex-start);
     gap:18px;
     padding:16px;
   }
   .art-in-ar-qr-body{
-    align-items:flex-start;
-    text-align:left;
+    align-items:var(--artinar-qr-align, flex-start);
+    text-align:var(--artinar-qr-text, left);
   }
   .art-in-ar-qr-title{ font-size:1.1em; }
   .art-in-ar-qr-scan{
@@ -171,14 +187,72 @@
     align-items:center;
     gap:14px;
   }
-  .art-in-ar-qr-note{ text-align:left; max-width:200px; }
+  .art-in-ar-qr-note{
+    text-align:var(--artinar-qr-text, left);
+    max-width:200px;
+  }
   .art-in-ar-qr-image canvas,
   .art-in-ar-qr-image img{
-    width:150px;
-    height:150px;
+    width:var(--artinar-qr-size, 150px);
+    height:var(--artinar-qr-size, 150px);
     max-width:none;
     max-height:none;
   }
+}
+
+/* Pinned to a single column, at every width. */
+.art-in-ar-qr--stacked{
+  flex-direction:column;
+  align-items:var(--artinar-qr-align, center);
+  justify-content:normal;
+}
+.art-in-ar-qr--stacked .art-in-ar-qr-body{
+  align-items:var(--artinar-qr-align, center);
+  text-align:var(--artinar-qr-text, center);
+}
+.art-in-ar-qr--stacked .art-in-ar-qr-scan{
+  flex-direction:column;
+}
+.art-in-ar-qr--stacked .art-in-ar-qr-note{
+  text-align:var(--artinar-qr-text, center);
+  max-width:none;
+}
+
+/* Pinned to a row. Narrow screens wrap rather than overflow. */
+.art-in-ar-qr--row{
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:var(--artinar-qr-align, flex-start);
+  gap:18px;
+}
+.art-in-ar-qr--row .art-in-ar-qr-body{
+  align-items:var(--artinar-qr-align, flex-start);
+  text-align:var(--artinar-qr-text, left);
+}
+.art-in-ar-qr--row .art-in-ar-qr-scan{
+  flex-direction:row;
+  align-items:center;
+  gap:14px;
+}
+.art-in-ar-qr--row .art-in-ar-qr-note{
+  text-align:var(--artinar-qr-text, left);
+  max-width:200px;
+}
+
+/* The alignment itself. Both values are set together so the text follows the
+   box it sits in. */
+.art-in-ar-qr--align-start{
+  --artinar-qr-align:flex-start;
+  --artinar-qr-text:left;
+}
+.art-in-ar-qr--align-center{
+  --artinar-qr-align:center;
+  --artinar-qr-text:center;
+}
+.art-in-ar-qr--align-end{
+  --artinar-qr-align:flex-end;
+  --artinar-qr-text:right;
 }
 
 /* Model Viewer Custom Button Styles */

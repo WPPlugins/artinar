@@ -4,7 +4,7 @@ Tags: woocommerce, augmented reality, ar, 3d product viewer, art
 Requires at least: 5.8
 Tested up to: 7.0.3
 Requires PHP: 7.4
-Stable tag: 1.14
+Stable tag: 1.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,7 +44,7 @@ The preview page (interstitial) is hosted by the ArtInAR back-end; the plugin li
 - Match your shop: button style (theme, filled or outlined), accent colour, width and an optional AR icon — site-wide or per placement
 - Pick the product categories that hold your artwork; those products are converted to 3D automatically as soon as your store is connected
 - Per-product AR preview URL via a meta key (supports variable products per variation)
-- Optional QR-code fallback for desktop/unsupported devices
+- Optional QR-code fallback for desktop/unsupported devices, with its own shape, size, colour, background and an optional logo in the middle
 - See each product's AR status right inside WordPress — a column in the Products list and an indicator in the product editor — without logging in to the dashboard
 - Lightweight and privacy-friendly: no tracking, no external ads on the product page
 
@@ -112,12 +112,25 @@ Yes. Under Settings → Art In AR → Appearance you choose the button style (fo
 * `icon` — `yes` or `no`, to show the AR icon on the button.
 * `qr` — `yes` or `no`, to show the QR code on desktop.
 * `qr_title` and `qr_note` — the texts around the QR code.
+* `qr_color` — the colour of the code itself as a hex code. Defaults to the accent colour, then to black.
+* `qr_bg` — the background behind the code: a hex code, or `transparent`.
+* `qr_size` — how large the code appears, in pixels (120–400).
+* `qr_style` — `rounded`, `square`, `dots` or `classy`.
+* `qr_logo` — URL of a small logo to place in the middle of the code.
 * `fallback` — the text shown when neither AR nor the QR code is available.
 * `class` — extra CSS classes on the wrapper.
 
 Example: `[art_in_ar_buttons product_id="123" style="filled" color="#4f39f6" width="auto"]`
 
 Anything you leave out follows your site-wide settings, so several placements can each look different on the same page.
+
+= Can I change how the QR code looks? =
+Yes. Under Settings → Art In AR you set the shape of the code (rounded, square, dots or classy), how large it appears, its colour, its background — a colour or `transparent` — and optionally a small logo in the middle. Every one of those can be set for a single placement instead with a shortcode attribute.
+
+Two things the settings screen helps you with. The colour of the code no longer has to follow your button's accent colour: a light accent made for a code that phone cameras could not read, so it now has its own setting and you get a warning when the combination is too light. And when you add a logo the code's error correction is raised automatically, so the part the logo covers is still recoverable.
+
+= Will a logo in the QR code stop it from scanning? =
+Not if you keep it modest. The plugin raises the error correction level as soon as a logo is set and keeps the logo to under a third of the code's width, which is what makes the covered area recoverable. A simple, square, high-contrast logo works best; a wide or busy one costs reliability. Always scan the result with a real phone before you leave it live. If the logo image cannot be loaded, the plugin draws the code without it rather than showing nothing.
 
 = Can I customise the output in code? =
 Yes. The plugin exposes five filters: `artinar_should_display` (render this placement at all), `artinar_preview_url` (the AR URL for a product), `artinar_button_text` (the label, per product), `artinar_settings` (all resolved settings for one placement) and `artinar_markup` (the final HTML).
@@ -134,6 +147,28 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 6. Settings: where the button appears, what it says, and whether desktop visitors get a QR code to open AR on their phone.
 
 == Changelog ==
+= 1.17 =
+* **The QR card is yours to design.** Under Settings → Art In AR you now set the card's background, text colour, border, corner radius and shadow, and you can switch off the pulsing ring around the code. Until now the card was always a white box with a hairline border and a soft shadow, which sat awkwardly inside a dark or minimal theme.
+* **You can see what you are choosing.** The settings screen shows a live preview of the card, drawn by the same code your shop uses, and it updates as you type — no more saving and jumping to a product page to find out what a colour looks like.
+* **Choose where the code sits.** Pin the card to a single column or to a row at every width, and align its contents left, centred or right.
+* **Show both, if you want both.** A computer can now show the button next to the code, opening the 3D preview on the big screen, and a phone can show the code next to the button.
+* **Richer codes.** A second colour fills the code with a gradient, and the three corner markers can take a colour of their own. The corner markers stay flat whatever you pick, because a camera locks onto those first. One click also drops your site logo into the middle of the code.
+* **Fixed: the QR size setting did nothing on desktop.** The code was pinned to 150 pixels on screens wider than 600px — exactly where the code is shown — so raising the size only ever had an effect on a narrow window. It now follows the size you set.
+* Every new setting also works per placement as a shortcode attribute; the settings screen lists them all.
+
+= 1.16 =
+* **You choose which photo becomes the 3D model.** Products with more than one image now have an "ArtInAR — image for the 3D model" box in the product editor, where you pick the photo the model is built from. Until now the featured image was always used, so a shop that leads with a photo of the artwork hanging in a room ended up with a 3D model of that room.
+* **Products you never touch get fixed by themselves.** Left on "Automatic", the platform compares each photo's proportions with the product's width and height and picks the one that matches — a photo of the artwork itself is cropped to its real proportions, a room shot almost never is. Your featured image is only passed over when it clearly does not fit and another photo clearly does.
+* Your choice is also visible and editable in the ArtInAR dashboard; both sides write to the same product setting.
+* Changing the image starts a new 3D conversion automatically.
+
+= 1.15 =
+* **The desktop QR code is now yours to style.** Under Settings → Art In AR you choose its shape (rounded, square, dots or classy), how large it appears, its colour and its background — and every one of those also works per placement as a shortcode attribute: `qr_style`, `qr_size`, `qr_color`, `qr_bg`.
+* **You can put your logo in the middle of the code.** Pick it from your media library; the code's error correction is raised automatically so it still scans, and if the image cannot be loaded the code is drawn without it rather than not at all.
+* **The QR code no longer has to be your button's accent colour.** It used to take that colour whatever it was, so a shop with a light accent published a code that phone cameras could not read. It now has its own colour setting, and the settings screen warns you when the combination is too light to scan.
+* The code is drawn at twice its displayed size, so it is sharper on high-density screens.
+* All new texts are translated into the 13 bundled languages.
+
 = 1.14 =
 * **The plugin has a new name: "AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR)".** It is the same plugin by the same author — nothing about your setup, settings or AR previews changes. The old name said "2D to 3D Art", which described the technique rather than what the plugin is, so shop owners looking for augmented reality for WooCommerce never found it. Inside WordPress you will still find it under Settings → Art In AR.
 * Tested with WordPress 7.0.3.
@@ -212,6 +247,15 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 Initial release.
 
 == Upgrade Notice ==
+= 1.17 =
+The QR card is yours to design: background, text colour, border, corner radius, shadow and the pulsing ring, with a live preview in the settings screen so you see a colour before you save. A computer can now show the button beside the code, and a phone the code beside the button. Also fixes the QR size setting, which did nothing on screens wider than 600px — exactly where the code is shown. Existing cards keep the look they have.
+
+= 1.16 =
+Products with more than one image get a picker in the product editor for the photo the 3D model is built from. Left on "Automatic", the platform matches each photo's proportions against the product's width and height instead of always taking the featured image, so a store leading with a room shot no longer converts the room.
+
+= 1.15 =
+The desktop QR code gets shape, size, colour, background and an optional logo, site-wide or per shortcode. It also gets its own colour instead of always inheriting the button accent, which could produce a code phone cameras could not read. Existing QR codes look exactly as they did.
+
 = 1.14 =
 Renamed to "AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR)" so shops can actually find it. Same plugin, same author; your settings, buttons and AR previews are untouched.
 
