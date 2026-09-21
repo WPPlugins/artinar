@@ -104,6 +104,7 @@ class Setup_Wizard {
 		add_action( 'admin_menu', array( $this, 'register_page' ) );
 		add_action( 'admin_init', array( $this, 'maybe_redirect' ) );
 		add_action( 'admin_init', array( $this, 'handle_actions' ) );
+		add_action( 'admin_init', array( $this, 'maybe_finish_connect' ) );
 		add_action( 'admin_init', array( $this, 'maybe_refresh_status' ) );
 		add_action( 'admin_notices', array( $this, 'activation_notice' ) );
 		add_action( 'admin_notices', array( $this, 'plan_limit_notice' ) );
@@ -337,7 +338,7 @@ class Setup_Wizard {
 			? 'subscribe'
 			: 'demo';
 
-		if ( ! function_exists( 'wc_rand_hash' ) || ! function_exists( 'wc_api_hash' ) ) {
+		if ( ! class_exists( 'WooCommerce' ) ) {
 			$this->fail( 'connect', __( 'WooCommerce must be active to connect.', 'artinar' ) );
 		}
 
@@ -369,36 +370,14 @@ class Setup_Wizard {
 			$this->fail( 'connect', __( 'Connection failed: the server did not return an access token.', 'artinar' ) );
 		}
 
-		// 2. Create a WooCommerce REST API key for Wall to read/write products.
-		$keys = $this->create_wc_key( get_current_user_id() );
-		if ( is_wp_error( $keys ) ) {
-			$this->fail( 'connect', $keys->get_error_message() );
-		}
-
-		// 3. Hand the credentials to Wall. This is what starts the first sync, and a
-		// synced product is converted automatically — so the chosen categories have to
-		// travel with it. Send them even when empty, so connecting with "all products"
-		// clears a narrower selection from a previous run. Reconnecting from the form
-		// that carries no picker keeps whatever was already chosen.
+		// 2. The API keys are no longer minted here. WooCommerce has its own approval
+		// screen for this (/wc-auth/v1/authorize), and going through it means the
+		// merchant sees what is being granted and can revoke it from the same place.
+		// The chosen categories travel along, because a synced product is converted
+		// right away and the selection decides which ones that are.
 		$category_ids = $this->posted_category_ids() ?? $this->selected_category_ids();
 		update_option( 'artinar_category_ids', $category_ids );
 
-		$sent = $this->api_post(
-			'api/v1/woocommerce-credentials',
-			array( 'Authorization' => 'Bearer ' . $provision['api_token'] ),
-			array(
-				'consumer_key'    => $keys['consumer_key'],
-				'consumer_secret' => $keys['consumer_secret'],
-				// REST base (where /wp-json lives); differs from home_url() on sub-dir installs.
-				'base_url'        => get_site_url(),
-				'category_ids'    => $category_ids,
-			)
-		);
-		if ( is_wp_error( $sent ) ) {
-			$this->fail( 'connect', $sent->get_error_message() );
-		}
-
-		update_option( 'artinar_connected', 1 );
 		update_option( 'artinar_connected_email', $email );
 		// Whether the store has an email address on file. Without one everything works,
 		// but there is no way in to the dashboard and no way to upgrade, so the plugin
@@ -421,6 +400,78 @@ class Setup_Wizard {
 		delete_transient( self::STATUS_TRANSIENT );
 		delete_transient( self::STATUS_TRANSIENT . '_backoff' );
 		delete_user_meta( get_current_user_id(), self::NOTICE_DISMISSED_META );
+		// Hand over to the approval screen. The store connects itself from there:
+		// WooCommerce posts the keys straight to the platform, and the merchant is
+		// sent back to the next step of this wizard.
+		//
+		// wp_safe_redirect() only allows this host, so the platform is added for the
+		// duration of this one redirect — leaving the guard in place for everything
+		// else rather than reaching for wp_redirect().
+		add_filter( 'allowed_redirect_hosts', array( $this, 'allow_platform_redirect' ) );
+		wp_safe_redirect( $this->authorize_url( $category_ids ) );
+		exit;
+	}
+
+	/**
+	 * Allow redirecting to the platform, and only to the platform.
+	 *
+	 * @param string[] $hosts Hosts wp_safe_redirect() will honour.
+	 * @return string[]
+	 */
+	public function allow_platform_redirect( array $hosts ): array {
+		$host = wp_parse_url( ARTINAR_API_BASE, PHP_URL_HOST );
+
+		if ( is_string( $host ) && '' !== $host ) {
+			$hosts[] = $host;
+		}
+
+		return $hosts;
+	}
+
+	/**
+	 * The platform's connect entry point, which forwards to WooCommerce's own
+	 * approval screen and sends the merchant back here afterwards.
+	 *
+	 * @param int[] $category_ids Categories to convert; empty means every product.
+	 * @return string
+	 */
+	private function authorize_url( array $category_ids ): string {
+		$query = array(
+			// The REST base, which is where /wc-auth lives. On a sub-directory
+			// install that is not the same as home_url().
+			'store'      => get_site_url(),
+			'return_to'  => add_query_arg( 'artinar_connected', '1', $this->step_url( 'settings' ) ),
+			'categories' => implode( ',', $category_ids ),
+		);
+
+		return add_query_arg( $query, trailingslashit( ARTINAR_API_BASE ) . 'woocommerce/connect' );
+	}
+
+	/**
+	 * The merchant is back from the approval screen.
+	 *
+	 * Only the platform can tell whether the keys actually arrived, so the store is
+	 * marked connected on its say-so: the return trip alone proves the merchant came
+	 * back, not that WooCommerce handed anything over.
+	 *
+	 * @return void
+	 */
+	public function maybe_finish_connect(): void {
+		if ( ! isset( $_GET['artinar_connected'] ) || ! current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		if ( '' === (string) get_option( 'artinar_api_token', '' ) ) {
+			return;
+		}
+
+		$status = $this->get_status( true );
+
+		if ( is_wp_error( $status ) || empty( $status['credentials'] ) ) {
+			$this->fail( 'connect', __( 'The store was not connected. Please approve the request in WooCommerce to continue.', 'artinar' ) );
+		}
+
+		update_option( 'artinar_connected', 1 );
 		// Conversion of the selected products is now running on the back-end; the
 		// final step uses this to say so instead of asking for a manual upload.
 		update_option( 'artinar_conversion_started', time(), false );
@@ -576,42 +627,6 @@ class Setup_Wizard {
 		}
 
 		return is_array( $data ) ? $data : array();
-	}
-
-	/**
-	 * Create a read/write WooCommerce REST API key.
-	 *
-	 * @param int $user_id User the key belongs to.
-	 * @return array|\WP_Error Array with consumer_key/consumer_secret, or WP_Error.
-	 */
-	private function create_wc_key( int $user_id ) {
-		global $wpdb;
-
-		$consumer_key    = 'ck_' . wc_rand_hash();
-		$consumer_secret = 'cs_' . wc_rand_hash();
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		$inserted = $wpdb->insert(
-			$wpdb->prefix . 'woocommerce_api_keys',
-			array(
-				'user_id'         => $user_id,
-				'description'     => 'ArtInAR (Wall)',
-				'permissions'     => 'read_write',
-				'consumer_key'    => wc_api_hash( $consumer_key ),
-				'consumer_secret' => $consumer_secret,
-				'truncated_key'   => substr( $consumer_key, -7 ),
-			),
-			array( '%d', '%s', '%s', '%s', '%s', '%s' )
-		);
-
-		if ( ! $inserted ) {
-			return new \WP_Error( 'artinar_key', __( 'Could not create a WooCommerce API key.', 'artinar' ) );
-		}
-
-		return array(
-			'consumer_key'    => $consumer_key,
-			'consumer_secret' => $consumer_secret,
-		);
 	}
 
 	/**
@@ -1317,14 +1332,14 @@ class Setup_Wizard {
 			$email = $user ? (string) $user->user_email : '';
 		}
 
-		$wc_active   = function_exists( 'wc_rand_hash' );
+		$wc_active   = class_exists( 'WooCommerce' );
 		$can_connect = $wc_active;
 
 		echo '<h2>' . esc_html__( 'Connect your store', 'artinar' ) . '</h2>';
 		echo '<p>' . esc_html(
 			sprintf(
 				/* translators: %d: number of artworks the free plan covers. */
-				__( 'This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. One click sets up the secure connection — no keys to copy, no account to create and no payment. Your first %d artworks are free.', 'artinar' ),
+				__( 'This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. WooCommerce will ask you to approve the connection on the next screen, so there are no keys to copy, no account to create and no payment. Your first %d artworks are free.', 'artinar' ),
 				ARTINAR_FREE_LIMIT
 			)
 		) . '</p>';
@@ -1347,7 +1362,7 @@ class Setup_Wizard {
 		}
 
 		echo '<p class="artinar-actions">';
-		echo '<button type="submit" name="artinar_intent" value="demo" class="button button-primary button-hero"' . disabled( $can_connect, false, false ) . '>' . esc_html__( 'Connect my store', 'artinar' ) . '</button> ';
+		echo '<button type="submit" name="artinar_intent" value="demo" class="button button-primary button-hero"' . disabled( $can_connect, false, false ) . '>' . esc_html__( 'Approve and connect', 'artinar' ) . '</button> ';
 		echo '<a class="button-link" href="' . esc_url( $this->step_url( 'settings' ) ) . '">' . esc_html__( 'Skip for now', 'artinar' ) . '</a>';
 		echo '</p>';
 
