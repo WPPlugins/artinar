@@ -119,7 +119,7 @@ class Setup_Wizard {
 	 * @return void
 	 */
 	public function register_page(): void {
-		add_submenu_page(
+		$hook = add_submenu_page(
 			self::PARENT,
 			__( 'ArtInAR setup', 'artinar' ),
 			__( 'ArtInAR setup', 'artinar' ),
@@ -129,6 +129,24 @@ class Setup_Wizard {
 		);
 		// Keep the page reachable by URL but hide it from the Settings menu.
 		remove_submenu_page( self::PARENT, self::PAGE );
+
+		// A page that is no longer in the menu has no title as far as core is
+		// concerned, and admin-header.php then hands null to strip_tags() — a
+		// deprecation on PHP 8.1+. Setting the global up front keeps the
+		// browser tab labelled and the log quiet.
+		if ( is_string( $hook ) && '' !== $hook ) {
+			add_action( 'load-' . $hook, array( $this, 'set_page_title' ) );
+		}
+	}
+
+	/**
+	 * Give the hidden wizard page its title back (see register_page()).
+	 *
+	 * @return void
+	 */
+	public function set_page_title(): void {
+		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- admin-header.php reads this global before any filter runs; there is no API to title a page that was removed from the menu.
+		$GLOBALS['title'] = __( 'ArtInAR setup', 'artinar' );
 	}
 
 	/**
