@@ -65,6 +65,11 @@ class Setup_Wizard {
 	private const NOTICE_DISMISSED_META = 'artinar_limit_notice_dismissed';
 
 	/**
+	 * User meta flag: the "almost ready" setup notice has been dismissed.
+	 */
+	private const SETUP_NOTICE_DISMISSED_META = 'artinar_setup_notice_dismissed';
+
+	/**
 	 * Upper bound on the product categories offered and accepted.
 	 *
 	 * @var int
@@ -111,6 +116,7 @@ class Setup_Wizard {
 		add_action( 'admin_post_artinar_dashboard_login', array( $this, 'handle_dashboard_login' ) );
 		add_action( 'admin_post_artinar_dismiss_limit_notice', array( $this, 'handle_dismiss_limit_notice' ) );
 		add_action( 'admin_post_artinar_dismiss_upsell', array( $this, 'handle_dismiss_upsell' ) );
+		add_action( 'admin_post_artinar_dismiss_setup_notice', array( $this, 'handle_dismiss_setup_notice' ) );
 	}
 
 	/**
@@ -196,6 +202,9 @@ class Setup_Wizard {
 		if ( ! current_user_can( 'manage_options' ) || $this->is_connected() ) {
 			return;
 		}
+		if ( get_user_meta( get_current_user_id(), self::SETUP_NOTICE_DISMISSED_META, true ) ) {
+			return;
+		}
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		if ( $screen && false !== strpos( (string) $screen->id, self::PAGE ) ) {
 			return; // Not on the wizard itself.
@@ -206,7 +215,26 @@ class Setup_Wizard {
 			esc_html__( 'ArtInAR is almost ready. %s to connect your store and start showing artwork in AR.', 'artinar' ),
 			'<a href="' . esc_url( $this->step_url() ) . '"><strong>' . esc_html__( 'Run the setup wizard', 'artinar' ) . '</strong></a>'
 		);
+		echo '</p><p>';
+		echo '<a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=artinar_dismiss_setup_notice' ), 'artinar_dismiss_setup_notice' ) ) . '">' . esc_html__( 'Dismiss', 'artinar' ) . '</a>';
 		echo '</p></div>';
+	}
+
+	/**
+	 * Dismiss the "almost ready" setup notice for the current user.
+	 *
+	 * @return void
+	 */
+	public function handle_dismiss_setup_notice(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'artinar' ) );
+		}
+		check_admin_referer( 'artinar_dismiss_setup_notice' );
+
+		update_user_meta( get_current_user_id(), self::SETUP_NOTICE_DISMISSED_META, '1' );
+
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url() );
+		exit;
 	}
 
 	/**

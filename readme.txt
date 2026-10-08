@@ -1,107 +1,182 @@
 === AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR) ===
 Contributors: roesware
-Tags: woocommerce, augmented reality, ar, 3d product viewer, art
+Tags: augmented reality, woocommerce, wall art, 3d product viewer, view in room
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.19
+Stable tag: 1.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-AR for WooCommerce art: show work at true scale on your customer's wall. Free for 5 artworks — no account, no app, no card.
+Let buyers see paintings, prints and photos on their own wall in AR, at true scale. No app needed. Free for your first 5 artworks.
 
 == Description ==
-**Free for your first 5 artworks — no account, no credit card, no time limit.** Install the plugin, click once, and your store shows artwork in augmented reality. No sign-up, nothing to copy. Paid plans only start when your catalogue outgrows the free plan.
 
-**Sell more art without more marketing.** ArtInAR lets art galleries and individual artists show their work at true scale on the customer's own wall, right before they buy. While competitors show static photos, you offer a real, in-room experience — removing doubt about dimensions and atmosphere, and reducing returns.
+**Your customer points their phone at the wall, and your painting hangs there at its real size.** ArtInAR adds a "View on your wall" button to your WooCommerce product pages. One tap opens real augmented reality on the visitor's phone, right in the browser, with no app to install.
 
-ArtInAR adds a "View in your room" button to your WooCommerce product pages. On a phone the button opens the AR preview page, which guides the visitor and then launches native Augmented Reality (AR Quick Look on iOS, Scene Viewer on Android) — straight in the mobile browser, with no app to install. On desktop an optional QR code lets visitors scan and open the same preview on their phone.
+**Free for your first 5 artworks. No account, no credit card, no time limit.** Activate the plugin, approve the connection once, and your artwork appears in AR. Paid plans only start when your catalogue outgrows the free plan.
 
-Built specifically for art: your 2D image is automatically turned into a realistic 3D canvas with proper depth and shadow (not a generic furniture/product viewer), shown at 100% scale accuracy.
+= The problem it solves =
 
-In short, ArtInAR is augmented reality for WooCommerce, made for art — a mobile 3D product viewer and "view in your room" AR try-before-you-buy experience for paintings, prints and photography, running straight in the browser with no app.
+"Will it fit above my sofa?" "Is 80 cm too big for this wall?" Buyers of art online hesitate over size and atmosphere more than anything else, and a product photo can't answer that. Some of them email you to ask. Most just leave, and a few buy and send it back.
+
+ArtInAR answers the question before they ask it. The artwork appears on their own wall, at true scale, with the depth and shadow of a real canvas. They can walk up to it, step back and look at it from the side.
+
+= Real AR, not a photo mockup =
+
+Many "view on wall" tools paste a flat image onto a photo of a room. ArtInAR builds a real 3D model of every artwork and places it in the live camera view:
+
+* **True scale.** The size comes from the dimensions of your WooCommerce product, so 80 × 60 cm looks like 80 × 60 cm.
+* **A real canvas.** Your 2D image becomes a 3D canvas with depth, edges and a shadow on the wall. From the side it looks like an object, not a sticker.
+* **Native AR on the phone.** AR Quick Look on iPhone and iPad, Scene Viewer on Android. These are the AR viewers built into the phone itself, so placement is stable and the result looks sharp.
+* **No 3D skills needed.** The conversion is fully automatic. You upload a photo of the work, as you already do.
 
 = How it works =
-1. Upload your artwork image.
-2. ArtInAR automatically creates a realistic 3D canvas — no 3D knowledge required.
-3. The plugin adds a "View in your room" button to the matching WooCommerce product.
-4. The customer taps the button on mobile (or scans the QR code on desktop).
-5. The camera opens and the artwork appears at actual scale on their wall.
 
-= Why galleries and artists use it =
-- **Increase sales** — customers see the work at true size in their own interior, so they buy with confidence.
-- **Fewer returns** — less hesitation about dimensions, visual impact and spatial fit.
-- **No technical barrier** — automatic 2D-to-3D conversion; no 3D modelling skills needed.
-- **Made for art** — realistic canvases with depth and shadow, designed for paintings.
-- **Browser-based** — works directly in mobile browsers; nothing for customers to install.
-- **Seamless WooCommerce integration** — fits naturally into your existing storefront.
+1. Install and activate the plugin. The setup wizard opens by itself.
+2. Tick the product categories that hold your artwork and approve the connection on WooCommerce's own approval screen.
+3. ArtInAR turns each artwork photo into a 3D model. The AR column in your Products list shows the progress.
+4. A "View on your wall" button appears on every product whose model is ready.
+5. On a phone, the visitor taps the button and sees the work on their wall. On a computer, they scan the QR code and continue on their phone.
 
-The preview page (interstitial) is hosted by the ArtInAR back-end; the plugin links to it via a per-product preview URL stored in post meta. This keeps the on-boarding and 3D experience in one place and works the same whether a visitor arrives from the product page or by scanning a QR code.
+New products and changed photos are picked up automatically.
 
-= Plugin features =
-- "View in your room" button, auto-displayed via a configurable WooCommerce hook
-- Shortcode: `[art_in_ar_buttons]` for manual placement, anywhere on your site
-- Match your shop: button style (theme, filled or outlined), accent colour, width and an optional AR icon — site-wide or per placement
-- Pick the product categories that hold your artwork; those products are converted to 3D automatically as soon as your store is connected
-- Per-product AR preview URL via a meta key (supports variable products per variation)
-- Optional QR-code fallback for desktop/unsupported devices, with its own shape, size, colour, background and an optional logo in the middle
-- See each product's AR status right inside WordPress — a column in the Products list and an indicator in the product editor — without logging in to the dashboard
-- Lightweight and privacy-friendly: no tracking, no external ads on the product page
+= Who it is for =
+
+* **Artists** selling originals or prints from their own WooCommerce shop
+* **Galleries and art dealers** with a larger collection online
+* **Art lending and rental services**, where customers choose for a specific wall
+* **Photographers and print shops** selling canvas prints, posters and wall art
+* **Canvas and wall-decoration stores** that sell framed or stretched work
+
+= See it live =
+
+ArtInAR runs on real art shops, including [Amersfoort Art](https://amersfoortart.nl) (art lending and gallery) and [Center Art](https://centerart.nl) (exclusive art collections). Open a product page on your phone and tap the AR button.
+
+= Features =
+
+**For your customers**
+
+* "View on your wall" button on the product page, in the visitor's own language
+* Native AR in the mobile browser on iPhone, iPad and Android, with no app
+* A short guided preview page that explains the three steps before the camera opens
+* A 3D preview to rotate on devices without AR
+* A QR code on desktop that opens the same preview on the visitor's phone
+* Works from Facebook and Instagram in-app browsers: visitors are guided to their normal browser, where AR works
+
+**For you**
+
+* Setup in one click, with no account and no API keys to copy
+* Automatic 2D-to-3D conversion of your existing product photos
+* Choose which product categories get AR
+* Choose which product photo the 3D model is built from, or let the plugin pick the photo that matches the artwork's proportions
+* Variable products supported, with AR per variation (for example per size)
+* An AR status column in the Products list and a status indicator in the product editor
+* The button matches your shop: follow your theme, or pick a style, accent colour, width and icon
+* A fully styleable QR card: shape, size, colours, gradient, logo in the middle and card design, with a live preview in the settings
+* `[art_in_ar_buttons]` shortcode to place the button anywhere, with per-placement attributes
+* Five filters for developers to change what is shown and how
+* Lightweight: no 3D model is loaded on your product page. The model only loads when a visitor opens the preview.
+* No tracking, no ads and no third-party CDN on your product page
 
 = Pricing =
-The **Free plan covers 5 artworks**, has no end date and needs no credit card — the AR previews stay live in your shop. The setup wizard connects your store in one click; no account and no email address are required to start. An email address is optional and only needed to sign in to the ArtInAR dashboard from elsewhere or to move to a paid plan. Paid plans exist for larger catalogues, from 25 up to 1,000 works; see https://artinar.app/ for current plans and details.
 
-= Translations =
-- Base language: English (`artinar`).
-- Included locales: Dutch (Netherlands `nl_NL`), Dutch (Belgium `nl_BE`), German (`de_DE`), French (`fr_FR`), Spanish (`es_ES`), Italian (`it_IT`), Portuguese (`pt_PT`), Portuguese (Brazil `pt_BR`), Japanese (`ja`), Polish (`pl_PL`), Swedish (`sv_SE`), Danish (`da_DK`), Russian (`ru_RU`).
-- Community translations are managed via translate.wordpress.org. When this plugin is hosted on WordPress.org, translations are delivered automatically.
+The **free plan covers 5 artworks**, has no end date and needs no credit card. The AR previews stay live in your shop. No account and no email address are needed to start. An email address is optional and only needed to sign in to the ArtInAR dashboard from elsewhere, to upload artwork by hand, or to move to a paid plan.
 
-= Requirements =
-- WooCommerce
-- WordPress 5.8+
-- PHP 7.4+
+Paid plans cover larger catalogues, from 25 up to 1,000 artworks. See [artinar.app](https://artinar.app/) for current plans and prices.
+
+= Languages =
+
+The plugin is fully translated into Dutch (`nl_NL`, `nl_BE`), German, French, Spanish, Italian, Portuguese (`pt_PT`, `pt_BR`), Japanese, Polish, Swedish, Danish and Russian. The AR preview page your customers see is available in 23 languages and follows the visitor's browser language. More translations are welcome at [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/artinar/).
 
 == Installation ==
-1. Upload the plugin folder to `/wp-content/plugins/` or install via the WordPress dashboard.
-2. Activate the plugin. The setup wizard opens automatically. Tick the product categories that hold your artwork, then connect: one click links your store on the free plan and starts converting those products to 3D. No account, no email address and no payment needed.
-3. Configure the meta key and texts via Settings → Art In AR.
-   - Default preview URL meta key: `art_in_ar_preview_url`.
-4. Store the AR preview URL on your product in that meta key (typically pushed automatically by your AR back-end).
-5. Optional: use the `[art_in_ar_buttons]` shortcode to place the button manually.
+
+= Automatic installation =
+
+1. In your WordPress admin, go to Plugins → Add New and search for "ArtInAR".
+2. Click Install Now, then Activate. WooCommerce must be active.
+3. The setup wizard opens. Tick the product categories that hold your artwork (or tick nothing to include every product).
+4. Click Connect and approve the connection on WooCommerce's approval screen. Conversion to 3D starts straight away.
+5. Done. The "View on your wall" button appears on each product as soon as its 3D model is ready.
+
+= Manual installation =
+
+Download the plugin, upload the `artinar` folder to `/wp-content/plugins/` and activate it under Plugins. Then continue with step 3 above.
+
+= After setup =
+
+* Change the button, the QR code and where they appear under Settings → Art In AR.
+* Rerun the setup wizard at any time from Settings → Art In AR to change the categories.
+* Follow progress in the AR column of your Products list.
 
 == Frequently Asked Questions ==
 
 = Do I need an account? =
-No. Activate the plugin, click once in the setup wizard and your store is connected — no sign-up, no email address and no keys to copy. Your first 5 artworks are converted and shown in AR straight away. An email address is optional and only needed if you want to sign in to the ArtInAR dashboard from another device, upload artwork by hand, or move to a paid plan; you can add it at any time and nothing you already have is affected.
+
+No. Activate the plugin, approve the connection once in the setup wizard and your store is connected. No sign-up, no email address and no keys to copy. An email address is optional and only needed if you want to sign in to the ArtInAR dashboard from another device, upload artwork by hand, or move to a paid plan. You can add it at any time without losing anything.
 
 = Is ArtInAR free? =
-Yes, for up to 5 artworks. The free plan has no end date and needs no credit card, and the AR previews it generates stay live on your product pages. The plugin itself is free and open source (GPL). Larger catalogues need a paid plan on the ArtInAR service, because generating and hosting the 3D models happens there; see https://artinar.app/ for the current plans.
 
-= Does ArtInAR work with WooCommerce? =
-Yes. ArtInAR is built for WooCommerce and adds the AR "View in your room" button to your product pages automatically, or wherever you place the `[art_in_ar_buttons]` shortcode. Both simple and variable products are supported (AR per variation).
+Yes, for up to 5 artworks. The free plan has no end date and needs no credit card, and its AR previews stay live on your product pages. The plugin itself is free and open source (GPL). Larger catalogues need a paid plan on the ArtInAR service, because the 3D models are generated and hosted there. See [artinar.app](https://artinar.app/) for current plans.
+
+= What happens when I have more artworks than my plan covers? =
+
+ArtInAR converts as many products as your plan holds. The plugin tells you how many were left out and links to the plan picker. Artworks that already have AR keep it.
 
 = Do my customers need to install an app? =
-No. The augmented reality experience runs in the mobile browser using native AR — AR Quick Look on iOS and Scene Viewer on Android. Customers simply tap "View in your room" and the artwork appears on their wall at true scale.
+
+No. AR runs in the mobile browser using the AR viewer built into the phone: AR Quick Look on iPhone and iPad, Scene Viewer on Android. The visitor taps "View on your wall" and the artwork appears on their wall.
+
+= Which phones support AR? =
+
+iPhones and iPads with iOS 12 or later, and most Android phones that support Google Play Services for AR (ARCore). That covers the large majority of phones in use. Devices without AR get a 3D preview they can rotate instead, and desktop visitors get a QR code to continue on their phone.
+
+= How accurate is the size? =
+
+The model is built at the dimensions of your WooCommerce product (Product data → Shipping → Dimensions), in the unit your store uses. As long as those dimensions are right, the artwork appears at its real size. You can also adjust the dimensions per product in the ArtInAR dashboard.
+
+= Which photo is used for the 3D model? =
+
+By default, ArtInAR compares each product photo's proportions with the product's dimensions and picks the photo that matches the artwork. That way a photo of the work hanging in a room is not turned into a 3D model of that room. You can also pick the photo yourself in the "ArtInAR — image for the 3D model" box in the product editor.
 
 = Which of my products are converted to 3D? =
-The ones in the product categories you tick in the setup wizard. Conversion starts by itself the moment you connect — you do not have to upload anything by hand. Tick nothing and every product in your store is picked up. Because the free plan covers 5 artworks, choosing the category that holds your work makes sure those five go to the right products.
+
+The ones in the product categories you tick in the setup wizard. Conversion starts by itself the moment you connect. Tick nothing and every product in your store is included. Because the free plan covers 5 artworks, choosing the category that holds your work makes sure those five go to the right products.
 
 = How do I change which products get AR? =
-Open Settings → Art In AR → Run setup wizard and adjust the categories on the Connect step. Saving sends the new selection to ArtInAR and starts converting straight away; nothing that was already converted is lost.
 
-= Where do I store the AR preview URL? =
-Use the standard post meta field `art_in_ar_preview_url` (configurable via Settings → Art In AR). This is usually pushed automatically by your AR back-end. The value is read with `get_post_meta()`, so it is also compatible with an ACF field that uses the same key.
+Open Settings → Art In AR → Run setup wizard and adjust the categories on the Connect step. Saving sends the new selection to ArtInAR and starts converting straight away. Nothing that was already converted is lost.
+
+= Does it work with variable products? =
+
+Yes. Each variation can have its own 3D model, for example when you sell the same work in several sizes. The button follows the variation the customer selects.
+
+= Does it work with my theme or page builder? =
+
+The button is added through a standard WooCommerce hook, which works with most themes. If your theme or page builder (Elementor, Divi, Bricks, a block theme) does not show it where you want it, switch off automatic display and place the `[art_in_ar_buttons]` shortcode wherever you like.
+
+= Will it slow down my product pages? =
+
+No. The product page only loads a small script and stylesheet for the button. The 3D model loads only when a visitor opens the preview, on the ArtInAR preview page.
+
+= Does it work for visitors coming from Facebook or Instagram? =
+
+Yes. The in-app browsers of Facebook and Instagram cannot start AR themselves. The preview page detects this and shows a button that opens the page in the phone's normal browser, where AR works.
 
 = Nothing shows on the product page =
-The button/QR only appears when the product (or, for variable products, the selected variation) has a value in the preview URL meta key. Make sure your AR back-end has pushed `art_in_ar_preview_url` for that product.
+
+The button only appears once the product (or, for variable products, the selected variation) has a ready 3D model. Check the AR column in your Products list: "Queued" and "Processing" mean the model is still being made, "Failed" means the conversion did not work; the product editor shows why. If the column shows "No AR yet", make sure the product is in one of the categories you selected in the setup wizard and has a product photo.
 
 = Can I change the button position? =
-Yes, via Settings → Art In AR you can adjust the WooCommerce hook or disable automatic display and use the shortcode.
+
+Yes. Under Settings → Art In AR you can pick a different WooCommerce hook, or switch off automatic display and use the shortcode.
 
 = Can I change how the button looks? =
-Yes. Under Settings → Art In AR → Appearance you choose the button style (follow your theme, filled, or outlined), an accent colour, the width, and whether an AR icon is shown. The accent colour is used for the button and for the QR code. Every one of these can be overridden for a single placement with a shortcode attribute.
+
+Yes. Under Settings → Art In AR → Appearance you choose the button style (follow your theme, filled, or outlined), an accent colour, the width, and whether an AR icon is shown. Each of these can be overridden for a single placement with a shortcode attribute.
 
 = Which shortcode attributes are available? =
+
 `[art_in_ar_buttons]` accepts:
 
 * `product_id` — which product to show, so you can place the button on a page, post or template instead of only on the product page. Defaults to the current product.
@@ -122,31 +197,46 @@ Yes. Under Settings → Art In AR → Appearance you choose the button style (fo
 
 Example: `[art_in_ar_buttons product_id="123" style="filled" color="#4f39f6" width="auto"]`
 
-Anything you leave out follows your site-wide settings, so several placements can each look different on the same page.
+Anything you leave out follows your site-wide settings, so several placements can each look different on the same page. The settings screen lists every attribute, including the QR-card ones.
 
 = Can I change how the QR code looks? =
-Yes. Under Settings → Art In AR you set the shape of the code (rounded, square, dots or classy), how large it appears, its colour, its background — a colour or `transparent` — and optionally a small logo in the middle. Every one of those can be set for a single placement instead with a shortcode attribute.
 
-Two things the settings screen helps you with. The colour of the code no longer has to follow your button's accent colour: a light accent made for a code that phone cameras could not read, so it now has its own setting and you get a warning when the combination is too light. And when you add a logo the code's error correction is raised automatically, so the part the logo covers is still recoverable.
+Yes. Under Settings → Art In AR you set the shape of the code, its size, colour (or a gradient), background, corner colour and an optional logo in the middle, plus the card around it: background, text colour, border, corner radius and shadow. A live preview shows the result as you type, and you get a warning when a colour combination is too light for phone cameras to read.
 
 = Will a logo in the QR code stop it from scanning? =
-Not if you keep it modest. The plugin raises the error correction level as soon as a logo is set and keeps the logo to under a third of the code's width, which is what makes the covered area recoverable. A simple, square, high-contrast logo works best; a wide or busy one costs reliability. Always scan the result with a real phone before you leave it live. If the logo image cannot be loaded, the plugin draws the code without it rather than showing nothing.
+
+Not if you keep it modest. The plugin raises the error correction level as soon as a logo is set and keeps the logo to under a third of the code's width. A simple, square, high-contrast logo works best. Always scan the result with a real phone before you leave it live. If the logo image cannot be loaded, the code is drawn without it.
 
 = Can I customise the output in code? =
+
 Yes. The plugin exposes five filters: `artinar_should_display` (render this placement at all), `artinar_preview_url` (the AR URL for a product), `artinar_button_text` (the label, per product), `artinar_settings` (all resolved settings for one placement) and `artinar_markup` (the final HTML).
 
-= Does the plugin load external scripts or track users? =
-No tracking is performed by the plugin itself. The native AR experience (AR Quick Look / Scene Viewer) and the 3D models are served by the AR preview page you link to, not by this plugin. The QR-code styling library is bundled locally for better privacy. See the Privacy section for more details.
+= Where is the AR preview URL stored? =
+
+In the product meta field `art_in_ar_preview_url` (the key can be changed under Settings → Art In AR). ArtInAR fills it automatically. The value is read with `get_post_meta()`, so an ACF field with the same key works too.
+
+= How do I disconnect? =
+
+Deactivate the plugin, and revoke the ArtInAR key under WooCommerce → Settings → Advanced → REST API. ArtInAR can then no longer read your products.
+
+= Does the plugin track my visitors? =
+
+No. The plugin adds no tracking, no ads and no external scripts to your product pages, and the QR-code library is bundled with the plugin. What the plugin does send to the ArtInAR service, and when, is listed under "External services" below.
 
 == Screenshots ==
-1. The "View in your room" AR button on a WooCommerce product page, with an optional desktop QR code so shoppers can jump to AR on their phone.
-2. A customer previewing the artwork at true scale on their own wall in augmented reality — no app required.
-3. The guided AR preview page that turns your 2D artwork into a realistic 3D canvas with real depth and shadow.
-4. One-click setup wizard — no account, no email address and no keys to copy. One click connects your store and the AR button goes live.
-5. The AR column in your Products list shows where every artwork stands — ready, queued, processing, failed or not converted yet — without leaving WordPress.
-6. Settings: where the button appears, what it says, and whether desktop visitors get a QR code to open AR on their phone.
+
+1. Real AR, captured live: the artwork on the customer's wall at true scale, and from the side, with the depth of a real canvas.
+2. The "View on your wall" button on a WooCommerce product page, with a QR code so desktop shoppers can continue on their phone.
+3. The guided AR preview page, hosted by ArtInAR: three short steps, then native AR. Devices without AR get a 3D view to rotate.
+4. The setup wizard: pick the categories that hold your artwork and approve the connection. No account, no keys, no card.
+5. The AR column in your Products list shows where every artwork stands — ready, queued, processing, failed or not converted yet.
+6. Match your shop: style the button and QR code with a live preview, or place them anywhere with a shortcode.
 
 == Changelog ==
+= 1.20 =
+* The "ArtInAR is almost ready" notice now has a Dismiss button. Once you dismiss it, it stays away for your user account; you can still open the setup wizard from Settings → Art In AR.
+* The AR button no longer overflows its column when set to full width in block themes such as Twenty Twenty-Five.
+
 = 1.19 =
 * Tested with WordPress 7.1 and WooCommerce 11.1.
 * The setup wizard page now carries its own title, so it no longer triggers a PHP deprecation notice on recent PHP versions.
@@ -255,45 +345,43 @@ No tracking is performed by the plugin itself. The native AR experience (AR Quic
 = 1.0.0 =
 Initial release.
 
+
 == Upgrade Notice ==
+= 1.20 =
+The "almost ready" setup notice can now be dismissed for good, and the full-width AR button no longer overflows in block themes.
+
+= 1.19 =
+Tested with WordPress 7.1 and WooCommerce 11.1. Fixes a PHP deprecation notice on the setup wizard page.
+
+= 1.18 =
+Connecting now goes through WooCommerce's own approval screen, so you see exactly what is granted and can revoke it like any other app. Existing connections keep working.
+
 = 1.17 =
-The QR card is yours to design: background, text colour, border, corner radius, shadow and the pulsing ring, with a live preview in the settings screen so you see a colour before you save. A computer can now show the button beside the code, and a phone the code beside the button. Also fixes the QR size setting, which did nothing on screens wider than 600px — exactly where the code is shown. Existing cards keep the look they have.
+Design the QR card yourself, with a live preview in the settings. Also fixes the QR size setting, which did nothing on screens wider than 600px.
 
 = 1.16 =
-Products with more than one image get a picker in the product editor for the photo the 3D model is built from. Left on "Automatic", the platform matches each photo's proportions against the product's width and height instead of always taking the featured image, so a store leading with a room shot no longer converts the room.
+Choose which product photo the 3D model is built from, or let the plugin pick the photo that matches the artwork's proportions.
 
 = 1.15 =
-The desktop QR code gets shape, size, colour, background and an optional logo, site-wide or per shortcode. It also gets its own colour instead of always inheriting the button accent, which could produce a code phone cameras could not read. Existing QR codes look exactly as they did.
-
-= 1.14 =
-Renamed to "AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR)" so shops can actually find it. Same plugin, same author; your settings, buttons and AR previews are untouched.
+Style the desktop QR code: shape, size, colour, background and an optional logo. Existing QR codes look exactly as they did.
 
 = 1.13 =
-The setup wizard resumes where you left off and reports real conversion progress instead of guessing. Products without a SKU are now included. The free plan covers 5 artworks; stores already above that keep everything they have.
+The setup wizard resumes where you left off and shows real progress. Products without a SKU are now included.
 
-= 1.12 =
-Adds appearance settings for the AR button, per-placement shortcode attributes, and a category picker so you choose which products get AR. Existing settings and buttons keep working unchanged.
+== External services ==
 
-= 1.11 =
-Getting started no longer needs an account or an email address: one click in the setup wizard connects your store. Existing stores keep working exactly as they are.
+This plugin connects to the ArtInAR service (https://artinar.app), run by Roesware, which turns your artwork photos into 3D models and hosts the AR preview pages. Without it the plugin cannot show AR. Nothing is sent before you start the connection in the setup wizard.
 
-= 1.10 =
-Fixes the button and QR texts showing in English on non-English shops. If yours are already saved in English, clear the fields under Settings → Art In AR to pick up the translation.
+What is sent, and when:
 
-= 1.1 =
-Adds per-variation AR/3D model support for WooCommerce variable products.
+* **When you connect your store** (setup wizard): your store URL, your site title, a connection secret generated for your store, the product categories you selected and, only if you enter one, your email address. WooCommerce then shows its own approval screen; once you approve, WooCommerce creates an API key and hands it to ArtInAR. With that key ArtInAR reads your products (titles, dimensions, photos, categories) and writes the AR preview URL and status back to the product. You can revoke the key at any time under WooCommerce → Settings → Advanced → REST API.
+* **When you open the Products list or the product editor**: the IDs of the products on screen, to fetch their AR status.
+* **When you open the setup wizard**: a request for your plan and conversion progress. Saving a new category selection sends the selected category IDs.
+* **When you open the ArtInAR dashboard from WordPress**: a request for a one-time sign-in link.
 
-= 1.0.0 =
-Initial stable release.
+On your product pages the plugin loads nothing from ArtInAR and sends nothing. The button and QR code only link to the AR preview page on artinar.app. When a visitor opens that page, their browser loads the page and the 3D model from artinar.app, and the phone's own AR viewer (AR Quick Look on iOS, Scene Viewer on Android) shows it.
 
-== Privacy ==
-This plugin is designed with privacy in mind. It does not load external scripts or send any data on the product page; it only links to the AR preview URL you configure.
+The QR-code library (`qr-code-styling`) is bundled with the plugin and served from your own site.
 
-1. **AR preview page (interstitial)**
-   - **Service:** The AR preview page hosted by your own AR back-end, which the button and QR code link to.
-   - **Usage:** Guides the visitor and launches native AR (AR Quick Look on iOS, Google Scene Viewer on Android). Any data sent to those native viewers, and the serving of the 3D models, happens on that page — not by this plugin.
-   - **Responsibility:** Because you host the preview page and the models, this is subject to your own privacy policy.
-
-The `qr-code-styling` library is bundled within the plugin and is loaded locally from your own server, so no IP addresses are shared with a third-party CDN for this purpose.
-
-Optionally, you can enable a QR display (Settings → Art In AR). When enabled, a QR code encoding your preview URL is generated locally using the `qr-code-styling` library.
+ArtInAR terms of use: https://artinar.app/terms
+ArtInAR privacy policy: https://artinar.app/privacy

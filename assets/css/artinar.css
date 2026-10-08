@@ -25,6 +25,8 @@
   justify-content:center;
   gap:0.5em;
   text-align:center;
+  /* Themes pad their buttons; without this, width:100% plus that padding overflows the column. */
+  box-sizing:border-box;
 }
 .art-in-ar-container a.art-in-ar-button--full{
   width:100%;
