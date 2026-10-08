@@ -1259,3 +1259,35 @@ msgstr "Het 3D-model wordt automatisch opnieuw gemaakt nadat je het product bijw
 #, php-format
 msgid "%1$d × %2$d"
 msgstr "%1$d × %2$d"
+
+#: includes/class-plugin.php
+msgid "House style"
+msgstr "Huisstijl"
+
+#: includes/class-plugin.php
+msgid "Pick your brand colour and a style. That fills in the colour and card settings below in one go; you can still fine-tune each of them."
+msgstr "Kies je merkkleur en een stijl. Daarmee worden de kleur- en kaartinstellingen hieronder in één keer ingevuld; je kunt ze daarna nog afzonderlijk bijstellen."
+
+#: includes/class-plugin.php
+msgid "Brand colour"
+msgstr "Merkkleur"
+
+#: includes/class-plugin.php
+msgid "Soft"
+msgstr "Zacht"
+
+#: includes/class-plugin.php
+msgid "Minimal"
+msgstr "Minimaal"
+
+#: includes/class-plugin.php
+msgid "Bold"
+msgstr "Uitgesproken"
+
+#: includes/class-plugin.php
+msgid "Dark"
+msgstr "Donker"
+
+#: includes/class-plugin.php
+msgid "Classic"
+msgstr "Klassiek"

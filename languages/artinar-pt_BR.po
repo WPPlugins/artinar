@@ -1258,3 +1258,35 @@ msgstr "O modelo 3D é recriado automaticamente depois que você atualiza o prod
 #, php-format
 msgid "%1$d × %2$d"
 msgstr "%1$d × %2$d"
+
+#: includes/class-plugin.php
+msgid "House style"
+msgstr "Identidade visual"
+
+#: includes/class-plugin.php
+msgid "Pick your brand colour and a style. That fills in the colour and card settings below in one go; you can still fine-tune each of them."
+msgstr "Escolha a cor da sua marca e um estilo. Isso preenche de uma vez as configurações de cor e do cartão abaixo; você ainda pode ajustar cada uma."
+
+#: includes/class-plugin.php
+msgid "Brand colour"
+msgstr "Cor da marca"
+
+#: includes/class-plugin.php
+msgid "Soft"
+msgstr "Suave"
+
+#: includes/class-plugin.php
+msgid "Minimal"
+msgstr "Minimalista"
+
+#: includes/class-plugin.php
+msgid "Bold"
+msgstr "Marcante"
+
+#: includes/class-plugin.php
+msgid "Dark"
+msgstr "Escuro"
+
+#: includes/class-plugin.php
+msgid "Classic"
+msgstr "Clássico"

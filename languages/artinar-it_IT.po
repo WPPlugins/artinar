@@ -1272,3 +1272,35 @@ msgstr "Il modello 3D viene ricreato automaticamente dopo l'aggiornamento del pr
 #, php-format
 msgid "%1$d × %2$d"
 msgstr "%1$d × %2$d"
+
+#: includes/class-plugin.php
+msgid "House style"
+msgstr "Stile del brand"
+
+#: includes/class-plugin.php
+msgid "Pick your brand colour and a style. That fills in the colour and card settings below in one go; you can still fine-tune each of them."
+msgstr "Scegli il colore del tuo brand e uno stile. Così le impostazioni di colore e della scheda qui sotto vengono compilate in un colpo solo; puoi comunque ritoccarle una per una."
+
+#: includes/class-plugin.php
+msgid "Brand colour"
+msgstr "Colore del brand"
+
+#: includes/class-plugin.php
+msgid "Soft"
+msgstr "Morbido"
+
+#: includes/class-plugin.php
+msgid "Minimal"
+msgstr "Minimale"
+
+#: includes/class-plugin.php
+msgid "Bold"
+msgstr "Deciso"
+
+#: includes/class-plugin.php
+msgid "Dark"
+msgstr "Scuro"
+
+#: includes/class-plugin.php
+msgid "Classic"
+msgstr "Classico"

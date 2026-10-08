@@ -1255,3 +1255,35 @@ msgstr "3D-modellen bygges automatisk igen, når du opdaterer produktet."
 #, php-format
 msgid "%1$d × %2$d"
 msgstr "%1$d × %2$d"
+
+#: includes/class-plugin.php
+msgid "House style"
+msgstr "Husstil"
+
+#: includes/class-plugin.php
+msgid "Pick your brand colour and a style. That fills in the colour and card settings below in one go; you can still fine-tune each of them."
+msgstr "Vælg din brandfarve og en stil. Det udfylder farve- og kortindstillingerne nedenfor på én gang; du kan stadig finjustere hver af dem."
+
+#: includes/class-plugin.php
+msgid "Brand colour"
+msgstr "Brandfarve"
+
+#: includes/class-plugin.php
+msgid "Soft"
+msgstr "Blød"
+
+#: includes/class-plugin.php
+msgid "Minimal"
+msgstr "Minimal"
+
+#: includes/class-plugin.php
+msgid "Bold"
+msgstr "Markant"
+
+#: includes/class-plugin.php
+msgid "Dark"
+msgstr "Mørk"
+
+#: includes/class-plugin.php
+msgid "Classic"
+msgstr "Klassisk"

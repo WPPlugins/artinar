@@ -1242,9 +1242,48 @@ JS;
 	public function render_qr_section(): void {
 		echo '<p>' . esc_html__( 'A visitor on a computer cannot open AR, so they get a code to scan with their phone. Everything here can also be set per placement with a shortcode attribute.', 'artinar' ) . '</p>';
 
+		$this->render_house_style_presets();
+
 		echo '<div class="artinar-preview">';
 		echo '<p class="artinar-preview-label">' . esc_html__( 'Live preview — how the card looks on a computer. Changes show here before you save.', 'artinar' ) . '</p>';
 		echo '<div class="artinar-preview-stage art-in-ar-buttons"></div>';
+		echo '</div>';
+	}
+
+	/**
+	 * The shortcut to a card in the shop's own house style: one brand colour and
+	 * one style. The script fills in the colour and card fields below from those
+	 * two choices, so nothing new is stored and every field stays adjustable.
+	 *
+	 * @return void
+	 */
+	private function render_house_style_presets(): void {
+		$brand = $this->sanitize_color( get_option( 'artinar_accent_color', '' ) );
+		if ( 7 !== strlen( $brand ) ) {
+			$brand = '#4f39f6';
+		}
+
+		$presets = array(
+			'soft'    => __( 'Soft', 'artinar' ),
+			'minimal' => __( 'Minimal', 'artinar' ),
+			'bold'    => __( 'Bold', 'artinar' ),
+			'dark'    => __( 'Dark', 'artinar' ),
+			'classic' => __( 'Classic', 'artinar' ),
+		);
+
+		echo '<div class="artinar-presets">';
+		echo '<p><strong>' . esc_html__( 'House style', 'artinar' ) . '</strong><br />';
+		echo esc_html__( 'Pick your brand colour and a style. That fills in the colour and card settings below in one go; you can still fine-tune each of them.', 'artinar' ) . '</p>';
+		echo '<p class="artinar-presets-row">';
+		printf(
+			'<label for="artinar-brand-color">%1$s</label> <input type="color" id="artinar-brand-color" value="%2$s" />',
+			esc_html__( 'Brand colour', 'artinar' ),
+			esc_attr( $brand )
+		);
+		foreach ( $presets as $preset => $label ) {
+			printf( ' <button type="button" class="button" data-artinar-preset="%1$s">%2$s</button>', esc_attr( $preset ), esc_html( $label ) );
+		}
+		echo '</p>';
 		echo '</div>';
 	}
 
@@ -1262,6 +1301,10 @@ JS;
 			'.artinar-preview{margin:12px 0 20px;padding:16px;background:#fff;border:1px solid #c3c4c7;border-radius:4px;max-width:60em;}'
 			. '.artinar-preview-label{margin:0 0 12px;color:#646970;font-style:italic;}'
 			. '.artinar-preview-stage{max-width:36em;}'
+			. '.artinar-presets{margin:12px 0;max-width:60em;}'
+			. '.artinar-presets-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}'
+			. '.artinar-presets-row input[type=color]{width:44px;height:30px;padding:0 2px;margin-right:8px;}'
+			. '.artinar-presets-row .button.is-active{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1;}'
 		);
 
 		wp_register_script( 'artinar-admin', ARTINAR_URL . 'assets/js/artinar-admin.js', array( 'artinar-js' ), ARTINAR_VERSION, true );
@@ -1269,8 +1312,9 @@ JS;
 			'artinar-admin',
 			'artinarAdmin',
 			array(
-				'previewUrl' => home_url( '/' ),
-				'fields'     => $this->preview_fields(),
+				'previewUrl'    => home_url( '/' ),
+				'fields'        => $this->preview_fields(),
+				'radiusDefault' => self::QR_RADIUS_DEFAULT,
 			)
 		);
 		wp_enqueue_script( 'artinar-admin' );

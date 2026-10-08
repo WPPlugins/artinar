@@ -1230,3 +1230,35 @@ msgstr "商品を更新すると、3D モデルは自動的に作り直されま
 #, php-format
 msgid "%1$d × %2$d"
 msgstr "%1$d × %2$d"
+
+#: includes/class-plugin.php
+msgid "House style"
+msgstr "ブランドスタイル"
+
+#: includes/class-plugin.php
+msgid "Pick your brand colour and a style. That fills in the colour and card settings below in one go; you can still fine-tune each of them."
+msgstr "ブランドカラーとスタイルを選ぶと、下の色とカードの設定がまとめて入力されます。各項目はあとから個別に調整できます。"
+
+#: includes/class-plugin.php
+msgid "Brand colour"
+msgstr "ブランドカラー"
+
+#: includes/class-plugin.php
+msgid "Soft"
+msgstr "ソフト"
+
+#: includes/class-plugin.php
+msgid "Minimal"
+msgstr "ミニマル"
+
+#: includes/class-plugin.php
+msgid "Bold"
+msgstr "ボールド"
+
+#: includes/class-plugin.php
+msgid "Dark"
+msgstr "ダーク"
+
+#: includes/class-plugin.php
+msgid "Classic"
+msgstr "クラシック"

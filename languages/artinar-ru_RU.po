@@ -1276,3 +1276,35 @@ msgstr "3D-модель создаётся заново автоматическ
 #, php-format
 msgid "%1$d × %2$d"
 msgstr "%1$d × %2$d"
+
+#: includes/class-plugin.php
+msgid "House style"
+msgstr "Фирменный стиль"
+
+#: includes/class-plugin.php
+msgid "Pick your brand colour and a style. That fills in the colour and card settings below in one go; you can still fine-tune each of them."
+msgstr "Выберите цвет бренда и стиль. Это сразу заполнит настройки цвета и карточки ниже; каждую из них можно затем подправить."
+
+#: includes/class-plugin.php
+msgid "Brand colour"
+msgstr "Цвет бренда"
+
+#: includes/class-plugin.php
+msgid "Soft"
+msgstr "Мягкий"
+
+#: includes/class-plugin.php
+msgid "Minimal"
+msgstr "Минимализм"
+
+#: includes/class-plugin.php
+msgid "Bold"
+msgstr "Яркий"
+
+#: includes/class-plugin.php
+msgid "Dark"
+msgstr "Тёмный"
+
+#: includes/class-plugin.php
+msgid "Classic"
+msgstr "Классический"

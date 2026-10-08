@@ -1054,3 +1054,35 @@ msgstr ""
 #, php-format
 msgid "%1$d × %2$d"
 msgstr ""
+
+#: includes/class-plugin.php
+msgid "House style"
+msgstr ""
+
+#: includes/class-plugin.php
+msgid "Pick your brand colour and a style. That fills in the colour and card settings below in one go; you can still fine-tune each of them."
+msgstr ""
+
+#: includes/class-plugin.php
+msgid "Brand colour"
+msgstr ""
+
+#: includes/class-plugin.php
+msgid "Soft"
+msgstr ""
+
+#: includes/class-plugin.php
+msgid "Minimal"
+msgstr ""
+
+#: includes/class-plugin.php
+msgid "Bold"
+msgstr ""
+
+#: includes/class-plugin.php
+msgid "Dark"
+msgstr ""
+
+#: includes/class-plugin.php
+msgid "Classic"
+msgstr ""

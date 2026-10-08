@@ -4,7 +4,7 @@ Tags: augmented reality, woocommerce, wall art, 3d product viewer, view in room
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.20
+Stable tag: 1.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -233,6 +233,11 @@ No. The plugin adds no tracking, no ads and no external scripts to your product 
 6. Match your shop: style the button and QR code with a live preview, or place them anywhere with a shortcode.
 
 == Changelog ==
+= 1.21 =
+* **Your house style in two clicks.** Under Settings → Art In AR you now pick your brand colour and one of five styles — Soft, Minimal, Bold, Dark or Classic. That fills in the QR code and card colours in one go, and the live preview shows the result before you save. Every setting stays adjustable afterwards.
+* The ring and the pulse around the QR code now follow the colour of the code, so they sit naturally inside a tinted card.
+* The AR button switches to dark text on a light brand colour such as yellow, where white text was hard to read.
+
 = 1.20 =
 * The "ArtInAR is almost ready" notice now has a Dismiss button. Once you dismiss it, it stays away for your user account; you can still open the setup wizard from Settings → Art In AR.
 * The AR button no longer overflows its column when set to full width in block themes such as Twenty Twenty-Five.
@@ -347,6 +352,9 @@ Initial release.
 
 
 == Upgrade Notice ==
+= 1.21 =
+Match the QR card to your house style in two clicks: pick your brand colour and a style.
+
 = 1.20 =
 The "almost ready" setup notice can now be dismissed for good, and the full-width AR button no longer overflows in block themes.
 

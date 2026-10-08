@@ -169,6 +169,21 @@
 	}
 
 	/**
+	 * Whether a hex colour is light enough to need dark text on top of it.
+	 */
+	function isLightColor(hex) {
+		var match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex || '');
+		if (!match) return false;
+		var value = match[1];
+		if (value.length === 3) {
+			value = value[0] + value[0] + value[1] + value[1] + value[2] + value[2];
+		}
+		var number = parseInt(value, 16);
+		var luma = 0.299 * ((number >> 16) & 255) + 0.587 * ((number >> 8) & 255) + 0.114 * (number & 255);
+		return luma > 160;
+	}
+
+	/**
 	 * The colour the code is drawn in: its own setting, else the button accent,
 	 * else black.
 	 */
@@ -330,6 +345,8 @@
 		// The displayed size is a CSS custom property so the stylesheet keeps
 		// control of the responsive cap on narrow screens.
 		qrContainer.style.setProperty('--artinar-qr-size', settings.qrSize + 'px');
+		// The ring and the pulse around the code follow the colour of the code.
+		qrContainer.style.setProperty('--artinar-qr-ink', qrForegroundColor(settings));
 		if (settings.qrBackground) {
 			qrContainer.style.setProperty('--artinar-qr-bg', qrBackgroundColor(settings));
 		}
@@ -378,6 +395,10 @@
 		// One custom property drives the button and the QR code alike.
 		if (settings.accent) {
 			container.style.setProperty('--artinar-accent', settings.accent);
+			// White text is unreadable on a light brand colour such as yellow.
+			if (isLightColor(settings.accent)) {
+				container.style.setProperty('--artinar-on-accent', '#111111');
+			}
 		}
 
 		// Clean up previous elements in case of re-initialization.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR)
  * Description: Convert 2D paintings into realistic 3D canvas models that customers can preview on their wall in Augmented Reality.
- * Version: 1.20
+ * Version: 1.21
  * Author: Roesware
  * Author URI: https://roesware.nl
  * License: GPL-2.0-or-later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARTINAR_VERSION', '1.20' );
+define( 'ARTINAR_VERSION', '1.21' );
 define( 'ARTINAR_FILE', __FILE__ );
 define( 'ARTINAR_DIR', plugin_dir_path( __FILE__ ) );
 
