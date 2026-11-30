@@ -4,7 +4,7 @@ Tags: augmented reality, woocommerce, wall art, 3d product viewer, view in room
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.21
+Stable tag: 1.21.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -233,6 +233,10 @@ No. The plugin adds no tracking, no ads and no external scripts to your product 
 6. Match your shop: style the button and QR code with a live preview, or place them anywhere with a shortcode.
 
 == Changelog ==
+= 1.21.1 =
+* **Fixed: connecting got stuck after approving in WooCommerce.** The wizard sent you back to the Connect step with "The store was not connected", even when the approval had gone through, so the setup could never be finished.
+* **Fixed: no way to reconnect once the connection was gone.** When your store was removed on the ArtInAR side or its WooCommerce key was revoked, the plugin kept saying it was connected and the setup wizard always opened on its last step. The plugin now notices this, shows the "almost ready" notice again, and the wizard opens on the Connect step. Your settings and category selection are kept.
+
 = 1.21 =
 * **Your house style in two clicks.** Under Settings → Art In AR you now pick your brand colour and one of five styles — Soft, Minimal, Bold, Dark or Classic. That fills in the QR code and card colours in one go, and the live preview shows the result before you save. Every setting stays adjustable afterwards.
 * The ring and the pulse around the QR code now follow the colour of the code, so they sit naturally inside a tinted card.
@@ -352,6 +356,9 @@ Initial release.
 
 
 == Upgrade Notice ==
+= 1.21.1 =
+Fixes connecting: the setup no longer gets stuck after approving in WooCommerce, and a lost connection can be restored from the setup wizard.
+
 = 1.21 =
 Match the QR card to your house style in two clicks: pick your brand colour and a style.
 

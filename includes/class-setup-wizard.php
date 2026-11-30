@@ -669,7 +669,9 @@ class Setup_Wizard {
 				? (string) $data['message']
 				/* translators: %d: HTTP status code. */
 				: sprintf( __( 'The server returned an error (HTTP %d).', 'artinar' ), $code );
-			return new \WP_Error( 'artinar_api', $message );
+			// The status code travels along, so a caller can tell "the platform no
+			// longer knows this store" (401) from a passing outage.
+			return new \WP_Error( 'artinar_api', $message, array( 'status' => $code ) );
 		}
 
 		return is_array( $data ) ? $data : array();
@@ -696,6 +698,37 @@ class Setup_Wizard {
 	 */
 	private function is_connected(): bool {
 		return 1 === (int) get_option( 'artinar_connected', 0 );
+	}
+
+	/**
+	 * Forget a connection the platform no longer has.
+	 *
+	 * Without this the store stays "connected" in WordPress forever, the wizard
+	 * opens on its last step, and the connect form is never offered again. The
+	 * shared secret, the email address and the chosen categories are kept, so
+	 * connecting again is the same single click as before.
+	 *
+	 * @param bool $token_invalid Whether the platform rejected the API token itself.
+	 * @return void
+	 */
+	private function mark_disconnected( bool $token_invalid ): void {
+		update_option( 'artinar_connected', 0 );
+		delete_option( 'artinar_conversion_started' );
+
+		if ( $token_invalid ) {
+			delete_option( 'artinar_api_token' );
+			delete_option( 'artinar_shop_uuid' );
+		}
+
+		// Back to the connect step, not the end of a setup that no longer holds.
+		update_option( self::PROGRESS_OPTION, 'connect', false );
+
+		// A notice dismissed while the store was still connected was about a
+		// setup that is no longer true; bring it back for everyone.
+		delete_metadata( 'user', 0, self::SETUP_NOTICE_DISMISSED_META, '', true );
+
+		delete_transient( self::STATUS_TRANSIENT );
+		delete_transient( self::STATUS_TRANSIENT . '_backoff' );
 	}
 
 	/**
@@ -806,12 +839,31 @@ class Setup_Wizard {
 		);
 
 		if ( is_wp_error( $status ) ) {
+			// The platform no longer recognises this token: the store was removed or
+			// reset on the other side. Saying "connected" from here on would leave
+			// the merchant in a wizard that has no way back to the connect step.
+			$error_data = $status->get_error_data();
+			if ( is_array( $error_data ) && 401 === (int) ( $error_data['status'] ?? 0 ) ) {
+				$this->mark_disconnected( true );
+				return new \WP_Error( 'artinar_no_token', __( 'Your store is no longer connected to ArtInAR. Please connect it again.', 'artinar' ) );
+			}
+
 			// Back off on failure so a broken connection isn't retried on every load.
 			set_transient( self::STATUS_TRANSIENT . '_backoff', 1, HOUR_IN_SECONDS );
 			return $status;
 		}
 
+		// The store exists, but its WooCommerce keys are gone (revoked, or the
+		// approval never arrived). Only when the platform says so explicitly: an
+		// older back-end doesn't send the field at all.
+		if ( $this->is_connected() && array_key_exists( 'credentials', $status ) && empty( $status['credentials'] ) ) {
+			$this->mark_disconnected( false );
+		}
+
 		$status = array(
+			// Whether the platform holds WooCommerce keys for this store. Finishing
+			// the connection depends on it, so it has to survive this clean-up.
+			'credentials'      => ! empty( $status['credentials'] ),
 			'plan'             => isset( $status['plan'] ) ? sanitize_key( $status['plan'] ) : '',
 			'plan_label'       => isset( $status['plan_label'] ) ? sanitize_text_field( (string) $status['plan_label'] ) : '',
 			// A missing limit means unlimited; keep that distinct from zero.
@@ -1044,6 +1096,16 @@ class Setup_Wizard {
 		if ( wp_doing_ajax() || wp_doing_cron() || is_network_admin() ) {
 			return;
 		}
+
+		// Opening the wizard is the moment a stale connection hurts: it decides
+		// which step to show. Check past the twelve-hour cache there, throttled
+		// like the progress view so reloading doesn't hammer the back-end.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( isset( $_GET['page'] ) && self::PAGE === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+			$this->get_progress_status();
+			return;
+		}
+
 		if ( false !== get_transient( self::STATUS_TRANSIENT ) || get_transient( self::STATUS_TRANSIENT . '_backoff' ) ) {
 			return;
 		}
