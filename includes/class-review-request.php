@@ -157,7 +157,7 @@ class Review_Request {
 	 */
 	private function has_ar_ready_product(): bool {
 		global $wpdb;
-		$key = (string) get_option( 'artinar_preview_meta_key', 'art_in_ar_preview_url' );
+		$key = Plugin::preview_meta_key();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$found = $wpdb->get_var(
 			$wpdb->prepare(

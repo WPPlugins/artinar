@@ -1,0 +1,98 @@
+/**
+ * ArtInAR living product image.
+ *
+ * Loaded by artinar-living.js once the page has finished loading, only when
+ * the setting is on. The script drives the custom properties below; at rest
+ * nothing here changes how the photo looks or where it sits.
+ *
+ * Themes can tune it with:
+ *   --artinar-living-edge     colour of the canvas edge
+ *   --artinar-living-shadow   colour of the shadow under the artwork
+ *   --artinar-living-sheen    strength of the moving sheen, 0 to 1
+ */
+.artinar-living {
+	--artinar-rx: 0;
+	--artinar-ry: 0;
+	--artinar-lift: 0;
+	--artinar-gx: 50%;
+	--artinar-gy: 50%;
+	transform-origin: 50% 50%;
+}
+
+/* Only while it moves, so a resting photo has no transform, no extra layer
+   and no stacking context the theme did not ask for. */
+.artinar-living.is-artinar-moving {
+	will-change: transform;
+	/* A touch smaller while lifted, so the turned corners stay inside the
+	   gallery instead of being clipped by it. */
+	transform:
+		perspective(1100px)
+		rotateX(calc(var(--artinar-rx) * 1deg))
+		rotateY(calc(var(--artinar-ry) * 1deg))
+		scale(calc(1 - 0.04 * var(--artinar-lift)));
+	box-shadow:
+		/* The edge of the canvas, on the side that comes forward. */
+		calc(var(--artinar-ry) * -0.55px) calc(var(--artinar-rx) * 0.55px) 0 0 var(--artinar-living-edge, rgba(40, 34, 28, 0.22)),
+		/* The soft shadow it throws on the wall behind it. */
+		calc(var(--artinar-ry) * -1.6px) calc(var(--artinar-rx) * 1.6px + 16px * var(--artinar-lift)) calc(34px * var(--artinar-lift)) calc(-4px * var(--artinar-lift)) var(--artinar-living-shadow, rgba(0, 0, 0, 0.28));
+}
+
+.artinar-living__glare {
+	position: absolute;
+	z-index: 2;
+	pointer-events: none;
+	opacity: calc(var(--artinar-lift) * var(--artinar-living-sheen, 0.9));
+	background:
+		radial-gradient(circle at var(--artinar-gx) var(--artinar-gy), rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.08) 30%, rgba(255, 255, 255, 0) 55%),
+		radial-gradient(circle at calc(100% - var(--artinar-gx)) calc(100% - var(--artinar-gy)), rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+/* The hover zoom and the tilt both follow the mouse; on this one image the
+   tilt takes over. A click still opens the lightbox with the full photo. */
+.artinar-living .zoomImg {
+	opacity: 0 !important;
+}
+
+.artinar-living__photo {
+	transition: opacity 0.45s ease;
+}
+
+.artinar-living__model {
+	position: absolute;
+	z-index: 1;
+	display: block;
+	opacity: 0;
+	pointer-events: none;
+	background-color: transparent;
+	--poster-color: transparent;
+	transition: opacity 0.45s ease;
+}
+
+/* The model has its own light and depth; the CSS tilt stands down. */
+.artinar-living--model .artinar-living__model {
+	opacity: 1;
+}
+
+.artinar-living--model .artinar-living__photo {
+	opacity: 0;
+}
+
+.artinar-living--model.is-artinar-moving {
+	transform: none;
+	box-shadow: none;
+}
+
+.artinar-living--model .artinar-living__glare {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.artinar-living.is-artinar-moving {
+		transform: none;
+		box-shadow: none;
+	}
+
+	.artinar-living__glare {
+		display: none;
+	}
+}

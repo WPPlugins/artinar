@@ -16,6 +16,44 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Plugin {
 
+	/** Default meta key that holds a product's AR preview URL. */
+	const DEFAULT_PREVIEW_META_KEY = 'art_in_ar_preview_url';
+
+	/** Default WooCommerce hook for the automatic button. */
+	const DEFAULT_HOOK_POSITION = 'woocommerce_before_add_to_cart_button';
+
+	/**
+	 * Meta key that holds the preview URL. An empty saved setting falls back to
+	 * the default, so clearing the field can never hide every button.
+	 *
+	 * @return string
+	 */
+	public static function preview_meta_key(): string {
+		$key = trim( (string) get_option( 'artinar_preview_meta_key', '' ) );
+		return '' !== $key ? $key : self::DEFAULT_PREVIEW_META_KEY;
+	}
+
+	/**
+	 * WooCommerce hook for the automatic button, falling back to the default when empty.
+	 *
+	 * @return string
+	 */
+	public static function hook_position(): string {
+		$hook = trim( (string) get_option( 'artinar_hook_position', '' ) );
+		return '' !== $hook ? $hook : self::DEFAULT_HOOK_POSITION;
+	}
+
+	/**
+	 * Sanitize the preview meta key; empty becomes the default.
+	 *
+	 * @param mixed $val Value to sanitize.
+	 * @return string
+	 */
+	public function sanitize_meta_key( $val ): string {
+		$key = sanitize_key( (string) $val );
+		return '' !== $key ? $key : self::DEFAULT_PREVIEW_META_KEY;
+	}
+
 	/**
 	 * Allowed WooCommerce hooks for button placement.
 	 *
@@ -74,6 +112,15 @@ class Plugin {
 	private const QR_ALIGNMENTS = array( 'auto', 'start', 'center', 'end' );
 
 	/**
+	 * Where the QR card lives on a computer. "popup" keeps the product page
+	 * calm: a button, and the card only once the visitor asks for it. "inline"
+	 * puts the card straight on the page, as every version before 1.22 did.
+	 *
+	 * @var string[]
+	 */
+	private const QR_DISPLAYS = array( 'popup', 'inline' );
+
+	/**
 	 * Bounds for the card's corner radius, in CSS pixels. Zero is a valid
 	 * choice — a hard-edged card — so the minimum has to stay reachable.
 	 */
@@ -88,6 +135,30 @@ class Plugin {
 	 * the code stops resolving under shop lighting.
 	 */
 	private const QR_CONTRAST_MIN = 4.0;
+
+	/**
+	 * How the living product image brings the photo to life. "model" swaps in
+	 * the artwork's own 3D model once it has loaded; "tilt" turns the photo
+	 * itself and needs no model at all.
+	 *
+	 * @var string[]
+	 */
+	private const LIVING_MODES = array( 'model', 'tilt' );
+
+	/**
+	 * Bounds for the living image's tilt, in degrees either way. Below two it
+	 * goes unnoticed; above fifteen the artwork starts to look like a card being
+	 * flipped rather than a canvas catching the light.
+	 */
+	private const LIVING_STRENGTH_MIN     = 2;
+	private const LIVING_STRENGTH_MAX     = 15;
+	private const LIVING_STRENGTH_DEFAULT = 8;
+
+	/**
+	 * The element the living image brings to life when the shop sets no
+	 * selector: the first image of the standard WooCommerce product gallery.
+	 */
+	private const LIVING_SELECTOR_DEFAULT = '.woocommerce-product-gallery .woocommerce-product-gallery__image';
 
 	/**
 	 * Map of resolved settings keys to the data attribute carrying a per-instance override.
@@ -119,8 +190,10 @@ class Plugin {
 		'qrPulse'          => 'data-qr-pulse',
 		'qrLayout'         => 'data-qr-layout',
 		'qrAlign'          => 'data-qr-align',
+		'qrDisplay'        => 'data-qr-display',
 		'desktopButton'    => 'data-desktop-button',
 		'mobileQR'         => 'data-mobile-qr',
+		'directAr'         => 'data-direct-ar',
 
 		'buttonStyle'      => 'data-style',
 		'buttonWidth'      => 'data-width',
@@ -167,10 +240,11 @@ class Plugin {
 	private function __construct() {
 		// Frontend.
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_living_image' ) );
 
 		// Hook position is configurable; validate against allowlist on read.
 		if ( 1 === (int) get_option( 'artinar_enable_hook', 1 ) ) {
-			$hook = (string) get_option( 'artinar_hook_position', 'woocommerce_before_add_to_cart_button' );
+			$hook = self::hook_position();
 			if ( in_array( $hook, self::ALLOWED_HOOKS, true ) ) {
 				add_action( $hook, array( $this, 'render_buttons' ) );
 			}
@@ -178,6 +252,9 @@ class Plugin {
 
 		// Shortcode.
 		add_shortcode( 'art_in_ar_buttons', array( $this, 'shortcode' ) );
+
+		// The order confirmation page, to count sales after a 3D view.
+		add_action( 'wp_footer', array( $this, 'report_sales' ) );
 
 		// Admin settings.
 		if ( is_admin() ) {
@@ -212,6 +289,86 @@ class Plugin {
 		$this->enqueue(
 			1 === (int) get_option( 'artinar_enable_qr', 1 )
 			|| 1 === (int) get_option( 'artinar_mobile_qr', 0 )
+		);
+	}
+
+	/**
+	 * Enqueue the living product image on single product pages.
+	 *
+	 * Separate from the AR button: a shop can bring its photos to life without a
+	 * single 3D model, and a shop that leaves this off (the default) gets no
+	 * extra byte. The script itself loads its stylesheet, and in the "3D model"
+	 * display the 3D viewer, only once the page has finished loading, so the
+	 * product photo stays what the browser paints first.
+	 *
+	 * @return void
+	 */
+	public function enqueue_living_image(): void {
+		if ( 1 !== (int) get_option( 'artinar_living_image', 0 ) ) {
+			return;
+		}
+
+		$product = function_exists( 'is_product' ) && is_product() ? $this->resolve_product() : null;
+
+		/**
+		 * Filters whether the living product image runs on this page.
+		 *
+		 * Defaults to true on a single product page while the setting is on. A
+		 * theme can return true elsewhere to bring a [data-artinar-living="1"]
+		 * container to life outside the product page.
+		 *
+		 * @param bool             $enabled Whether to load the living image.
+		 * @param \WC_Product|null $product The product on this page, if any.
+		 */
+		if ( ! apply_filters( 'artinar_living_image_enabled', $product instanceof \WC_Product, $product ) ) {
+			return;
+		}
+
+		$mode = $this->sanitize_living_mode( get_option( 'artinar_living_mode', 'tilt' ) );
+		$glb  = '';
+
+		if ( 'model' === $mode && $product instanceof \WC_Product ) {
+			/**
+			 * Filters the GLB model the living product image shows.
+			 *
+			 * Return an empty string to use the light tilt for this product.
+			 * The file has to be served with CORS headers that allow this site.
+			 *
+			 * @param string      $url     GLB URL, empty when the product has none.
+			 * @param \WC_Product $product The product.
+			 */
+			$glb = (string) apply_filters( 'artinar_living_image_model_url', $this->get_model_url( 'art_in_ar_glb_url', $product->get_id() ), $product );
+			$glb = 0 === strpos( $glb, 'https://' ) ? esc_url_raw( $glb, array( 'https' ) ) : '';
+		}
+
+		$selector = $this->sanitize_living_selector( get_option( 'artinar_living_selector', '' ) );
+
+		/**
+		 * Filters the CSS selector of the product image to bring to life.
+		 *
+		 * The first element it matches is used. For an image the element around
+		 * it is turned, so the selector may point at either. An empty string
+		 * leaves only [data-artinar-living="1"] containers.
+		 *
+		 * @param string           $selector CSS selector.
+		 * @param \WC_Product|null $product  The product on this page, if any.
+		 */
+		$selector = (string) apply_filters( 'artinar_living_image_selector', '' === $selector ? self::LIVING_SELECTOR_DEFAULT : $selector, $product );
+
+		wp_enqueue_script( 'artinar-living', ARTINAR_URL . 'assets/js/artinar-living.js', array(), ARTINAR_VERSION, true );
+		wp_localize_script(
+			'artinar-living',
+			'artinarLiving',
+			array(
+				'mode'           => $mode,
+				'strength'       => $this->sanitize_living_strength( get_option( 'artinar_living_strength', self::LIVING_STRENGTH_DEFAULT ) ),
+				'selector'       => $selector,
+				'glb'            => $glb,
+				'styleUrl'       => ARTINAR_URL . 'assets/css/artinar-living.css?ver=' . rawurlencode( ARTINAR_VERSION ),
+				// Bundled rather than taken from a CDN: no request to a third party.
+				'modelViewerUrl' => ARTINAR_URL . 'assets/js/vendor/model-viewer/model-viewer.min.js?ver=4.4.0',
+				'transcoderUrl'  => ARTINAR_URL . 'assets/js/vendor/basis/',
+			)
 		);
 	}
 
@@ -294,8 +451,16 @@ class Plugin {
 			'qrPulse'          => 1 === (int) get_option( 'artinar_qr_pulse', 1 ),
 			'qrLayout'         => $this->sanitize_qr_layout( get_option( 'artinar_qr_layout', 'auto' ) ),
 			'qrAlign'          => $this->sanitize_qr_align( get_option( 'artinar_qr_align', 'auto' ) ),
+			'qrDisplay'        => $this->sanitize_qr_display( get_option( 'artinar_qr_display', 'popup' ) ),
+			'closeLabel'       => __( 'Close', 'artinar' ),
 			'desktopButton'    => 1 === (int) get_option( 'artinar_desktop_button', 0 ),
 			'mobileQR'         => 1 === (int) get_option( 'artinar_mobile_qr', 0 ),
+			'directAr'         => 1 === (int) get_option( 'artinar_direct_ar', 1 ),
+			'viewerLabel'      => __( 'The artwork in 3D', 'artinar' ),
+			// Where the button reports that it was seen and used. Counts only, per
+			// artwork and day: nothing about the visitor is sent or stored.
+			'eventsUrl'        => trailingslashit( ARTINAR_API_BASE ) . 'api/v1/events',
+			'trackSales'       => self::tracks_sales(),
 			'buttonStyle'      => $this->sanitize_style( get_option( 'artinar_button_style', 'theme' ) ),
 			'buttonWidth'      => $this->sanitize_width( get_option( 'artinar_button_width', 'full' ) ),
 			'accentColor'      => $this->sanitize_color( get_option( 'artinar_accent_color', '' ) ),
@@ -335,8 +500,10 @@ class Plugin {
 				'qr_pulse'        => '',
 				'qr_layout'       => '',
 				'qr_align'        => '',
+				'qr_display'      => '',
 				'desktop_button'  => '',
 				'mobile_qr'       => '',
+				'direct_ar'       => '',
 
 				'style'           => '',
 				'color'           => '',
@@ -370,8 +537,10 @@ class Plugin {
 			'qrPulse'          => self::to_bool( $atts['qr_pulse'] ),
 			'qrLayout'         => '' !== $atts['qr_layout'] ? $this->sanitize_qr_layout( $atts['qr_layout'] ) : null,
 			'qrAlign'          => '' !== $atts['qr_align'] ? $this->sanitize_qr_align( $atts['qr_align'] ) : null,
+			'qrDisplay'        => '' !== $atts['qr_display'] ? $this->sanitize_qr_display( $atts['qr_display'] ) : null,
 			'desktopButton'    => self::to_bool( $atts['desktop_button'] ),
 			'mobileQR'         => self::to_bool( $atts['mobile_qr'] ),
+			'directAr'         => self::to_bool( $atts['direct_ar'] ),
 			'buttonStyle'      => '' !== $atts['style'] ? $this->sanitize_style( $atts['style'] ) : null,
 			'buttonWidth'      => '' !== $atts['width'] ? $this->sanitize_width( $atts['width'] ) : null,
 			'accentColor'      => '' !== $atts['color'] ? $this->sanitize_color( $atts['color'] ) : null,
@@ -452,10 +621,24 @@ class Plugin {
 
 		$this->enqueue( ! empty( $settings['enableQR'] ) || ! empty( $settings['mobileQR'] ) );
 
-		$attributes = array( 'data-preview' => esc_url( $preview_url ) );
+		$attributes = array(
+			'data-preview' => esc_url( $preview_url ),
+			'data-product' => (string) $product->get_id(),
+		);
 
 		if ( $variations ) {
 			$attributes['data-variations'] = esc_attr( self::encode_variations( $variations ) );
+		}
+
+		// The model files themselves, so a phone can open AR straight from this
+		// page instead of going through the preview page first.
+		$models = self::encode_models( $this->model_urls( $product->get_id() ) );
+		if ( '' !== $models ) {
+			$attributes['data-models'] = esc_attr( $models );
+		}
+		$variation_models = $this->variation_models( $product );
+		if ( $variation_models ) {
+			$attributes['data-variation-models'] = esc_attr( self::encode_variations( $variation_models ) );
 		}
 
 		// Only carry what actually deviates from the site-wide settings.
@@ -477,7 +660,17 @@ class Plugin {
 
 		$html  = '<div class="' . esc_attr( $classes ) . '"><div class="art-in-ar-container"' . $rendered . '>';
 		$html .= '<p class="art-in-ar-message"></p>';
-		$html .= '</div></div>';
+		$html .= '</div>';
+		// Only when the shop owner switched it on: the plugin guidelines forbid
+		// credit links on the public site without the owner's consent.
+		if ( 1 === (int) get_option( 'artinar_show_credit', 0 ) ) {
+			$html .= '<p class="art-in-ar-credit">' . sprintf(
+				/* translators: %s: link to the ArtInAR website. */
+				esc_html__( '3D and AR by %s', 'artinar' ),
+				'<a href="' . esc_url( 'https://artinar.app/' ) . '" target="_blank" rel="noopener">ArtInAR</a>'
+			) . '</p>';
+		}
+		$html .= '</div>';
 
 		/**
 		 * Filters the rendered markup.
@@ -490,13 +683,123 @@ class Plugin {
 	}
 
 	/**
+	 * Whether sales after a 3D view are counted.
+	 *
+	 * @return bool
+	 */
+	private static function tracks_sales(): bool {
+		return 1 === (int) get_option( 'artinar_track_sales', 1 );
+	}
+
+	/**
+	 * Count the artworks in a fresh order: those the buyer viewed in 3D or AR
+	 * first, and those whose button they saw but did not use.
+	 *
+	 * The product page remembers in the visitor's own browser which artworks were
+	 * seen and opened; this page compares that with the order and reports it. The
+	 * order never leaves the shop: only the artwork, a count and the line price.
+	 * Runs on wp_footer so classic and block checkouts are both covered.
+	 *
+	 * @return void
+	 */
+	public function report_sales(): void {
+		if ( ! self::tracks_sales() || ! function_exists( 'is_wc_endpoint_url' ) || ! is_wc_endpoint_url( 'order-received' ) ) {
+			return;
+		}
+
+		$order_id = absint( get_query_var( 'order-received' ) );
+		$order    = $order_id ? wc_get_order( $order_id ) : false;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The order key is WooCommerce's own proof of access to this page.
+		$key = isset( $_GET['key'] ) ? sanitize_text_field( wp_unslash( $_GET['key'] ) ) : '';
+
+		if ( ! $order instanceof \WC_Order || '' === $key || ! hash_equals( $order->get_order_key(), $key ) || $order->has_status( 'failed' ) ) {
+			return;
+		}
+
+		$items = array();
+		foreach ( $order->get_items() as $item ) {
+			if ( ! $item instanceof \WC_Order_Item_Product ) {
+				continue;
+			}
+
+			$product = $item->get_product();
+			if ( ! $product instanceof \WC_Product ) {
+				continue;
+			}
+
+			$artwork_id = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
+			$code       = self::code_of( $this->preview_url( $product ) );
+
+			if ( '' === $code && $product->get_parent_id() ) {
+				$parent = wc_get_product( $artwork_id );
+				$code   = $parent instanceof \WC_Product ? self::code_of( $this->preview_url( $parent ) ) : '';
+			}
+
+			if ( '' === $code ) {
+				continue;
+			}
+
+			$items[] = array(
+				'p' => $artwork_id,
+				'c' => $code,
+				'v' => round( (float) $item->get_total(), 2 ),
+			);
+		}
+
+		if ( ! $items ) {
+			return;
+		}
+
+		$data = array(
+			'url'   => trailingslashit( ARTINAR_API_BASE ) . 'api/v1/events',
+			'order' => substr( wp_hash( $order->get_order_key() ), 0, 12 ),
+			'cur'   => $order->get_currency(),
+			'items' => $items,
+		);
+
+		wp_print_inline_script_tag(
+			'(function (d) {' .
+			'try {' .
+			'var viewed = JSON.parse(localStorage.getItem("artinar_viewed") || "{}");' .
+			'var seen = JSON.parse(localStorage.getItem("artinar_seen") || "{}");' .
+			'var done = JSON.parse(localStorage.getItem("artinar_orders") || "[]");' .
+			'if (done.indexOf(d.order) !== -1 || !navigator.sendBeacon) return;' .
+			'var now = Date.now();' .
+			'd.items.forEach(function (i) {' .
+			'var recent = function (list) { return list[i.p] && now - list[i.p] <= 2592e6; };' .
+			'var e = recent(viewed) ? "purchase" : (recent(seen) ? "purchase_no_3d" : "");' .
+			'if (!e) return;' .
+			'navigator.sendBeacon(d.url, new Blob([JSON.stringify({ c: i.c, e: e, v: i.v, cur: d.cur })], { type: "text/plain" }));' .
+			'});' .
+			'done.push(d.order);' .
+			'localStorage.setItem("artinar_orders", JSON.stringify(done.slice(-20)));' .
+			'} catch (e) {}' .
+			'})(' . wp_json_encode( $data ) . ');'
+		);
+	}
+
+	/**
+	 * The short code at the end of a preview link, which identifies the artwork
+	 * to the platform.
+	 *
+	 * @param string $url Preview URL.
+	 * @return string
+	 */
+	private static function code_of( string $url ): string {
+		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+		$code = basename( untrailingslashit( $path ) );
+
+		return 1 === preg_match( '/^[A-Za-z0-9]{3,16}$/', $code ) ? $code : '';
+	}
+
+	/**
 	 * The HTML this plugin is allowed to output.
 	 *
 	 * @return array<string, array<string, bool>>
 	 */
 	private static function allowed_html(): array {
 		$container = array( 'class' => true );
-		foreach ( array( 'data-preview', 'data-variations' ) as $attribute ) {
+		foreach ( array( 'data-preview', 'data-product', 'data-variations', 'data-models', 'data-variation-models' ) as $attribute ) {
 			$container[ $attribute ] = true;
 		}
 		foreach ( self::SETTING_ATTRIBUTES as $attribute ) {
@@ -506,6 +809,11 @@ class Plugin {
 		return array(
 			'div' => $container,
 			'p'   => array( 'class' => true ),
+			'a'   => array(
+				'href'   => true,
+				'target' => true,
+				'rel'    => true,
+			),
 		);
 	}
 
@@ -541,7 +849,7 @@ class Plugin {
 	 * @return string
 	 */
 	private function preview_url( \WC_Product $product ): string {
-		$key = (string) get_option( 'artinar_preview_meta_key', 'art_in_ar_preview_url' );
+		$key = self::preview_meta_key();
 		$url = $this->get_model_url( $key, $product->get_id() );
 
 		/**
@@ -564,7 +872,7 @@ class Plugin {
 			return array();
 		}
 
-		$key        = (string) get_option( 'artinar_preview_meta_key', 'art_in_ar_preview_url' );
+		$key        = self::preview_meta_key();
 		$variations = array();
 
 		foreach ( $product->get_children() as $variation_id ) {
@@ -592,6 +900,56 @@ class Plugin {
 			$pairs[] = $id . ':' . rawurlencode( $url );
 		}
 		return implode( ',', $pairs );
+	}
+
+	/**
+	 * The GLB and USDZ files of a product, as synced by the platform.
+	 *
+	 * @param int $post_id Product or variation ID.
+	 * @return array{glb: string, usdz: string}
+	 */
+	private function model_urls( int $post_id ): array {
+		return array(
+			'glb'  => $this->get_model_url( 'art_in_ar_glb_url', $post_id ),
+			'usdz' => $this->get_model_url( 'art_in_ar_usdz_url', $post_id ),
+		);
+	}
+
+	/**
+	 * Model files per variation, keyed by variation ID, already encoded.
+	 *
+	 * @param \WC_Product $product Product.
+	 * @return array<int, string>
+	 */
+	private function variation_models( \WC_Product $product ): array {
+		if ( ! $product->is_type( 'variable' ) ) {
+			return array();
+		}
+
+		$models = array();
+		foreach ( $product->get_children() as $variation_id ) {
+			$encoded = self::encode_models( $this->model_urls( (int) $variation_id ) );
+			if ( '' !== $encoded ) {
+				$models[ (int) $variation_id ] = $encoded;
+			}
+		}
+
+		return $models;
+	}
+
+	/**
+	 * Encode a GLB and USDZ URL as "glb|usdz", or an empty string without either.
+	 *
+	 * Only https URLs pass: these end up in AR viewers outside the browser.
+	 *
+	 * @param array{glb: string, usdz: string} $models Model URLs.
+	 * @return string
+	 */
+	private static function encode_models( array $models ): string {
+		$glb  = 0 === strpos( $models['glb'], 'https://' ) ? $models['glb'] : '';
+		$usdz = 0 === strpos( $models['usdz'], 'https://' ) ? $models['usdz'] : '';
+
+		return '' === $glb && '' === $usdz ? '' : rawurlencode( $glb ) . '|' . rawurlencode( $usdz );
 	}
 
 	/**
@@ -634,7 +992,8 @@ class Plugin {
 			'artinar_preview_meta_key',
 			array(
 				'type'              => 'string',
-				'sanitize_callback' => 'sanitize_key',
+				'sanitize_callback' => array( $this, 'sanitize_meta_key' ),
+				'default'           => self::DEFAULT_PREVIEW_META_KEY,
 			)
 		);
 		register_setting(
@@ -808,6 +1167,14 @@ class Plugin {
 		);
 		register_setting(
 			'artinar',
+			'artinar_qr_display',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => array( $this, 'sanitize_qr_display' ),
+			)
+		);
+		register_setting(
+			'artinar',
 			'artinar_desktop_button',
 			array(
 				'type'              => 'boolean',
@@ -819,6 +1186,33 @@ class Plugin {
 			'artinar_mobile_qr',
 			array(
 				'type'              => 'boolean',
+				'sanitize_callback' => array( $this, 'sanitize_bool' ),
+			)
+		);
+		register_setting(
+			'artinar',
+			'artinar_direct_ar',
+			array(
+				'type'              => 'boolean',
+				'default'           => 1,
+				'sanitize_callback' => array( $this, 'sanitize_bool' ),
+			)
+		);
+		register_setting(
+			'artinar',
+			'artinar_show_credit',
+			array(
+				'type'              => 'boolean',
+				'default'           => 0,
+				'sanitize_callback' => array( $this, 'sanitize_bool' ),
+			)
+		);
+		register_setting(
+			'artinar',
+			'artinar_track_sales',
+			array(
+				'type'              => 'boolean',
+				'default'           => 1,
 				'sanitize_callback' => array( $this, 'sanitize_bool' ),
 			)
 		);
@@ -863,33 +1257,59 @@ class Plugin {
 				'sanitize_callback' => array( $this, 'sanitize_bool' ),
 			)
 		);
+		// Living product image.
+		register_setting(
+			'artinar',
+			'artinar_living_image',
+			array(
+				'type'              => 'boolean',
+				'default'           => 0,
+				'sanitize_callback' => array( $this, 'sanitize_bool' ),
+			)
+		);
+		register_setting(
+			'artinar',
+			'artinar_living_mode',
+			array(
+				'type'              => 'string',
+				'default'           => 'tilt',
+				'sanitize_callback' => array( $this, 'sanitize_living_mode' ),
+			)
+		);
+		register_setting(
+			'artinar',
+			'artinar_living_strength',
+			array(
+				'type'              => 'integer',
+				'default'           => self::LIVING_STRENGTH_DEFAULT,
+				'sanitize_callback' => array( $this, 'sanitize_living_strength' ),
+			)
+		);
+		register_setting(
+			'artinar',
+			'artinar_living_selector',
+			array(
+				'type'              => 'string',
+				'default'           => '',
+				'sanitize_callback' => array( $this, 'sanitize_living_selector' ),
+			)
+		);
 
 		add_settings_section(
-			'artinar_main',
-			__( 'Art In AR settings', 'artinar' ),
+			'artinar_button',
+			__( 'Button', 'artinar' ),
 			function () {
-				echo '<p>' . esc_html__( 'Configure the meta keys and UI texts.', 'artinar' ) . '</p>';
+				echo '<p>' . esc_html__( 'How the AR button looks in your shop. Every setting here can be overridden per placement with a shortcode attribute.', 'artinar' ) . '</p>';
 			},
 			'artinar'
 		);
 
 		add_settings_field(
-			'artinar_preview_meta_key',
-			__( 'Preview URL meta key', 'artinar' ),
-			array( $this, 'field_text' ),
-			'artinar',
-			'artinar_main',
-			array(
-				'option'      => 'artinar_preview_meta_key',
-				'placeholder' => 'art_in_ar_preview_url',
-			)
-		);
-		add_settings_field(
 			'artinar_button_text',
 			__( 'Button text', 'artinar' ),
 			array( $this, 'field_text' ),
 			'artinar',
-			'artinar_main',
+			'artinar_button',
 			array(
 				'option'      => 'artinar_button_text',
 				'placeholder' => __( 'View on your wall', 'artinar' ),
@@ -900,33 +1320,69 @@ class Plugin {
 			__( 'Fallback text', 'artinar' ),
 			array( $this, 'field_text' ),
 			'artinar',
-			'artinar_main',
+			'artinar_button',
 			array(
 				'option'      => 'artinar_fallback_text',
 				'placeholder' => __( 'For the best experience, view this product in 3D on your phone.', 'artinar' ),
 			)
 		);
+		add_settings_field(
+			'artinar_button_style',
+			__( 'Button style', 'artinar' ),
+			array( $this, 'field_select_style' ),
+			'artinar',
+			'artinar_button',
+			array( 'option' => 'artinar_button_style' )
+		);
+		add_settings_field(
+			'artinar_button_width',
+			__( 'Button width', 'artinar' ),
+			array( $this, 'field_select_width' ),
+			'artinar',
+			'artinar_button',
+			array( 'option' => 'artinar_button_width' )
+		);
+		add_settings_field(
+			'artinar_accent_color',
+			__( 'Accent colour', 'artinar' ),
+			array( $this, 'field_color' ),
+			'artinar',
+			'artinar_button',
+			array( 'option' => 'artinar_accent_color' )
+		);
+		add_settings_field(
+			'artinar_show_icon',
+			__( 'Show AR icon on the button', 'artinar' ),
+			array( $this, 'field_checkbox' ),
+			'artinar',
+			'artinar_button',
+			array(
+				'option'  => 'artinar_show_icon',
+				'default' => 0,
+			)
+		);
+		add_settings_field( 'artinar_enable_hook', __( 'Automatically display via hook', 'artinar' ), array( $this, 'field_checkbox' ), 'artinar', 'artinar_button', array( 'option' => 'artinar_enable_hook' ) );
+		add_settings_field( 'artinar_hook_position', __( 'Hook position', 'artinar' ), array( $this, 'field_select_hook' ), 'artinar', 'artinar_button', array( 'option' => 'artinar_hook_position' ) );
 
-		add_settings_field( 'artinar_enable_hook', __( 'Automatically display via hook', 'artinar' ), array( $this, 'field_checkbox' ), 'artinar', 'artinar_main', array( 'option' => 'artinar_enable_hook' ) );
-		add_settings_field( 'artinar_hook_position', __( 'Hook position', 'artinar' ), array( $this, 'field_select_hook' ), 'artinar', 'artinar_main', array( 'option' => 'artinar_hook_position' ) );
 		add_settings_section(
-			'artinar_qr',
-			__( 'QR code', 'artinar' ),
-			array( $this, 'render_qr_section' ),
+			'artinar_devices',
+			__( 'Phones & desktop', 'artinar' ),
+			function () {
+				echo '<p>' . esc_html__( 'What visitors see on a phone and on a computer. A phone opens AR itself; a computer cannot, so it shows a code to scan or the artwork in 3D.', 'artinar' ) . '</p>';
+			},
 			'artinar'
 		);
 
-		add_settings_field( 'artinar_enable_qr', __( 'Show QR on desktop/unsupported', 'artinar' ), array( $this, 'field_checkbox' ), 'artinar', 'artinar_qr', array( 'option' => 'artinar_enable_qr' ) );
 		add_settings_field(
-			'artinar_desktop_button',
-			__( 'Also show the button on desktop', 'artinar' ),
+			'artinar_direct_ar',
+			__( 'Open AR straight away on phones', 'artinar' ),
 			array( $this, 'field_checkbox' ),
 			'artinar',
-			'artinar_qr',
+			'artinar_devices',
 			array(
-				'option'      => 'artinar_desktop_button',
-				'default'     => 0,
-				'description' => __( 'The button opens the same preview page on the computer itself, in 3D. Useful next to the code for visitors who do not want to reach for their phone.', 'artinar' ),
+				'option'      => 'artinar_direct_ar',
+				'default'     => 1,
+				'description' => __( 'A tap on the button puts the artwork on the wall right away, with the phone\'s own AR viewer. Switch this off to show the preview page with tips first.', 'artinar' ),
 			)
 		);
 		add_settings_field(
@@ -934,13 +1390,45 @@ class Plugin {
 			__( 'Also show the QR on phones', 'artinar' ),
 			array( $this, 'field_checkbox' ),
 			'artinar',
-			'artinar_qr',
+			'artinar_devices',
 			array(
 				'option'      => 'artinar_mobile_qr',
 				'default'     => 0,
 				'description' => __( 'Off by default: a phone can open AR itself, so the code is mainly there to hand the artwork to someone standing next to you.', 'artinar' ),
 			)
 		);
+		add_settings_field( 'artinar_enable_qr', __( 'Show QR on desktop/unsupported', 'artinar' ), array( $this, 'field_checkbox' ), 'artinar', 'artinar_devices', array( 'option' => 'artinar_enable_qr' ) );
+		add_settings_field(
+			'artinar_qr_display',
+			__( 'QR on desktop', 'artinar' ),
+			array( $this, 'field_select_qr_display' ),
+			'artinar',
+			'artinar_devices',
+			array(
+				'option'      => 'artinar_qr_display',
+				'description' => __( 'In a popup, the product page shows only the button; the code appears once a visitor clicks it. The live preview shows the button with the popup opened underneath.', 'artinar' ),
+			)
+		);
+		add_settings_field(
+			'artinar_desktop_button',
+			__( 'Also show the button on desktop', 'artinar' ),
+			array( $this, 'field_checkbox' ),
+			'artinar',
+			'artinar_devices',
+			array(
+				'option'      => 'artinar_desktop_button',
+				'default'     => 0,
+				'description' => __( 'With the code on the page, adds a button that opens the artwork in 3D in a popup on the computer itself. With the code in a popup, the 3D view is always next to the code.', 'artinar' ),
+			)
+		);
+
+		add_settings_section(
+			'artinar_qr',
+			__( 'QR code', 'artinar' ),
+			array( $this, 'render_qr_section' ),
+			'artinar'
+		);
+
 		add_settings_field(
 			'artinar_qr_title',
 			__( 'QR title', 'artinar' ),
@@ -1115,47 +1603,101 @@ class Plugin {
 		);
 
 		add_settings_section(
-			'artinar_appearance',
-			__( 'Appearance', 'artinar' ),
+			'artinar_living',
+			__( 'Living product image', 'artinar' ),
 			function () {
-				echo '<p>' . esc_html__( 'How the AR button looks in your shop. Every setting here can be overridden per placement with a shortcode attribute.', 'artinar' ) . '</p>';
+				echo '<p>' . esc_html__( 'Brings the main product photo to life on a computer: as the mouse moves over it, the artwork tilts gently towards it and catches the light, and settles back when the mouse leaves. The photo loads as usual first; the effect only starts once the page has finished loading. Phones, tablets and visitors who ask their system for less motion keep the plain photo.', 'artinar' ) . '</p>';
 			},
 			'artinar'
 		);
 
 		add_settings_field(
-			'artinar_button_style',
-			__( 'Button style', 'artinar' ),
-			array( $this, 'field_select_style' ),
-			'artinar',
-			'artinar_appearance',
-			array( 'option' => 'artinar_button_style' )
-		);
-		add_settings_field(
-			'artinar_button_width',
-			__( 'Button width', 'artinar' ),
-			array( $this, 'field_select_width' ),
-			'artinar',
-			'artinar_appearance',
-			array( 'option' => 'artinar_button_width' )
-		);
-		add_settings_field(
-			'artinar_accent_color',
-			__( 'Accent colour', 'artinar' ),
-			array( $this, 'field_color' ),
-			'artinar',
-			'artinar_appearance',
-			array( 'option' => 'artinar_accent_color' )
-		);
-		add_settings_field(
-			'artinar_show_icon',
-			__( 'Show AR icon on the button', 'artinar' ),
+			'artinar_living_image',
+			__( 'Living product image', 'artinar' ),
 			array( $this, 'field_checkbox' ),
 			'artinar',
-			'artinar_appearance',
+			'artinar_living',
 			array(
-				'option'  => 'artinar_show_icon',
-				'default' => 0,
+				'option'      => 'artinar_living_image',
+				'default'     => 0,
+				'description' => __( 'Off unless you switch it on.', 'artinar' ),
+			)
+		);
+		add_settings_field(
+			'artinar_living_mode',
+			__( 'Display', 'artinar' ),
+			array( $this, 'field_select_living_mode' ),
+			'artinar',
+			'artinar_living',
+			array( 'option' => 'artinar_living_mode' )
+		);
+		add_settings_field(
+			'artinar_living_strength',
+			__( 'Strength', 'artinar' ),
+			array( $this, 'field_living_strength' ),
+			'artinar',
+			'artinar_living',
+			array( 'option' => 'artinar_living_strength' )
+		);
+		add_settings_field(
+			'artinar_living_selector',
+			__( 'Image selector', 'artinar' ),
+			array( $this, 'field_text' ),
+			'artinar',
+			'artinar_living',
+			array(
+				'option'      => 'artinar_living_selector',
+				'placeholder' => self::LIVING_SELECTOR_DEFAULT,
+				'description' => sprintf(
+					/* translators: %s: the HTML attribute a theme can put on its own image container. */
+					__( 'Optional. The CSS selector of the main product image; the first match is used. Empty means the standard WooCommerce product gallery. A theme can also put %s on its own image container instead.', 'artinar' ),
+					'data-artinar-living="1"'
+				),
+			)
+		);
+
+		add_settings_section(
+			'artinar_advanced',
+			__( 'Advanced', 'artinar' ),
+			function () {
+				echo '<p>' . esc_html__( 'Technical settings and what the plugin shares. Most shops never need to change these.', 'artinar' ) . '</p>';
+			},
+			'artinar'
+		);
+
+		add_settings_field(
+			'artinar_preview_meta_key',
+			__( 'Preview URL meta key', 'artinar' ),
+			array( $this, 'field_text' ),
+			'artinar',
+			'artinar_advanced',
+			array(
+				'option'      => 'artinar_preview_meta_key',
+				'placeholder' => 'art_in_ar_preview_url',
+			)
+		);
+		add_settings_field(
+			'artinar_show_credit',
+			__( 'Credit ArtInAR', 'artinar' ),
+			array( $this, 'field_checkbox' ),
+			'artinar',
+			'artinar_advanced',
+			array(
+				'option'      => 'artinar_show_credit',
+				'default'     => 0,
+				'description' => __( 'Shows a small "3D and AR by ArtInAR" link under the button. Off unless you switch it on; thank you if you do.', 'artinar' ),
+			)
+		);
+		add_settings_field(
+			'artinar_track_sales',
+			__( 'Count sales after a 3D view', 'artinar' ),
+			array( $this, 'field_checkbox' ),
+			'artinar',
+			'artinar_advanced',
+			array(
+				'option'      => 'artinar_track_sales',
+				'default'     => 1,
+				'description' => __( 'Shows in your ArtInAR dashboard how many artworks were bought after a visitor viewed them in 3D or AR, and for how much, compared with visitors who only saw the button. The visitor\'s browser remembers for 30 days which artworks were seen and viewed; only counts and the price of the artwork are sent.', 'artinar' ),
 			)
 		);
 	}
@@ -1243,11 +1785,86 @@ JS;
 		echo '<p>' . esc_html__( 'A visitor on a computer cannot open AR, so they get a code to scan with their phone. Everything here can also be set per placement with a shortcode attribute.', 'artinar' ) . '</p>';
 
 		$this->render_house_style_presets();
+	}
 
+	/**
+	 * The live preview of the button and the QR card. It sits beside the tabs
+	 * rather than inside one, so it stays in view while the button, the device
+	 * behaviour or the card is being adjusted.
+	 *
+	 * @return void
+	 */
+	private function render_preview(): void {
 		echo '<div class="artinar-preview">';
 		echo '<p class="artinar-preview-label">' . esc_html__( 'Live preview — how the card looks on a computer. Changes show here before you save.', 'artinar' ) . '</p>';
 		echo '<div class="artinar-preview-stage art-in-ar-buttons"></div>';
 		echo '</div>';
+	}
+
+	/**
+	 * The tabs of the settings page and the sections each one holds.
+	 *
+	 * @return array<string, array{label: string, sections: string[], preview: bool}>
+	 */
+	private function settings_tabs(): array {
+		return array(
+			'button'   => array(
+				'label'    => __( 'Button', 'artinar' ),
+				'sections' => array( 'artinar_button' ),
+				'preview'  => true,
+			),
+			'devices'  => array(
+				'label'    => __( 'Phones & desktop', 'artinar' ),
+				'sections' => array( 'artinar_devices' ),
+				'preview'  => true,
+			),
+			'qr'       => array(
+				'label'    => __( 'QR code', 'artinar' ),
+				'sections' => array( 'artinar_qr', 'artinar_qr_card' ),
+				'preview'  => true,
+			),
+			'living'   => array(
+				'label'    => __( 'Living product image', 'artinar' ),
+				'sections' => array( 'artinar_living' ),
+				'preview'  => false,
+			),
+			'advanced' => array(
+				'label'    => __( 'Advanced', 'artinar' ),
+				'sections' => array( 'artinar_advanced' ),
+				'preview'  => false,
+			),
+		);
+	}
+
+	/**
+	 * Render the given settings sections, like do_settings_sections() does for a
+	 * whole page. The tab already names its first section, so only the sections
+	 * after it get a heading of their own.
+	 *
+	 * @param string[] $section_ids Sections to render, in order.
+	 * @return void
+	 */
+	private function render_settings_sections( array $section_ids ): void {
+		global $wp_settings_sections, $wp_settings_fields;
+
+		foreach ( $section_ids as $i => $id ) {
+			$section = $wp_settings_sections['artinar'][ $id ] ?? null;
+			if ( ! $section ) {
+				continue;
+			}
+
+			if ( $i > 0 && '' !== (string) $section['title'] ) {
+				echo '<h2>' . esc_html( $section['title'] ) . '</h2>';
+			}
+			if ( is_callable( $section['callback'] ) ) {
+				call_user_func( $section['callback'], $section );
+			}
+			if ( ! empty( $wp_settings_fields['artinar'][ $id ] ) ) {
+				echo '<table class="form-table" role="presentation">';
+				do_settings_fields( 'artinar', $id );
+				echo '</table>';
+			}
+		}
 	}
 
 	/**
@@ -1298,7 +1915,22 @@ JS;
 
 		wp_add_inline_style(
 			'artinar-css',
-			'.artinar-preview{margin:12px 0 20px;padding:16px;background:#fff;border:1px solid #c3c4c7;border-radius:4px;max-width:60em;}'
+			// Tabs on the left, the live preview beside them; below 1100px the
+			// preview drops under the form.
+			'.artinar-settings .artinar-tabs{margin-bottom:8px;}'
+			. '.artinar-settings-layout{display:flex;gap:24px;align-items:flex-start;}'
+			. '.artinar-settings-form{flex:1 1 auto;min-width:0;max-width:60em;}'
+			. '.artinar-settings-aside{flex:0 0 380px;position:sticky;top:46px;}'
+			. '.artinar-no-preview .artinar-settings-aside{display:none;}'
+			. '.artinar-tab-panel > p:first-child{margin-top:16px;}'
+			// The popup opens inline in the preview; fit it to the column and stack
+			// the 3D view above the code, as it does on a narrow screen in the shop.
+			. '.artinar-preview .art-in-ar-dialog{width:100%;max-width:100%;}'
+			. '.artinar-preview .art-in-ar-dialog--viewer .art-in-ar-dialog-content{flex-direction:column;}'
+			. '.artinar-preview .art-in-ar-dialog--viewer .art-in-ar-qr--in-dialog{flex:0 0 auto;}'
+			. '.artinar-preview .art-in-ar-viewer{height:260px;flex:0 0 auto;}'
+			. '@media (max-width:1100px){.artinar-settings-layout{flex-direction:column-reverse;}.artinar-settings-aside{position:static;flex-basis:auto;width:100%;max-width:60em;}}'
+			. '.artinar-preview{margin:12px 0 20px;padding:16px;background:#fff;border:1px solid #c3c4c7;border-radius:4px;max-width:60em;}'
 			. '.artinar-preview-label{margin:0 0 12px;color:#646970;font-style:italic;}'
 			. '.artinar-preview-stage{max-width:36em;}'
 			. '.artinar-presets{margin:12px 0;max-width:60em;}'
@@ -1348,6 +1980,7 @@ JS;
 			'artinar_qr_logo'            => array( 'data-qr-logo', '' ),
 			'artinar_qr_layout'          => array( 'data-qr-layout', 'auto' ),
 			'artinar_qr_align'           => array( 'data-qr-align', 'auto' ),
+			'artinar_qr_display'         => array( 'data-qr-display', 'popup' ),
 			'artinar_qr_card_background' => array( 'data-qr-card-bg', '' ),
 			'artinar_qr_card_text'       => array( 'data-qr-card-text', '' ),
 			'artinar_qr_card_border'     => array( 'data-qr-card-border', '' ),
@@ -1382,17 +2015,60 @@ JS;
 		}
 		$this->enqueue_logo_picker();
 		$this->enqueue_preview();
-		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__( 'Art In AR settings', 'artinar' ) . '</h1>';
-		echo '<p><a class="button" href="' . esc_url( admin_url( 'options-general.php?page=artinar-setup' ) ) . '">' . esc_html__( 'Run setup wizard', 'artinar' ) . '</a></p>';
-		echo '<form method="post" action="options.php">';
+		$tabs = $this->settings_tabs();
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which tab is open.
+		$active = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		if ( ! isset( $tabs[ $active ] ) ) {
+			$active = 'button';
+		}
+
+		echo '<div class="wrap artinar-settings">';
+		echo '<h1 class="wp-heading-inline">' . esc_html__( 'Art In AR settings', 'artinar' ) . '</h1> ';
+		echo '<a class="page-title-action" href="' . esc_url( admin_url( 'options-general.php?page=artinar-setup' ) ) . '">' . esc_html__( 'Run setup wizard', 'artinar' ) . '</a>';
+		echo '<hr class="wp-header-end" />';
+
+		// Real links, so the tabs also work without JavaScript; the script turns
+		// them into instant switches.
+		echo '<nav class="nav-tab-wrapper artinar-tabs">';
+		foreach ( $tabs as $key => $tab ) {
+			printf(
+				'<a href="%1$s" class="nav-tab%2$s" data-artinar-tab-link="%3$s"%4$s>%5$s</a>',
+				esc_url( add_query_arg( 'tab', $key, admin_url( 'options-general.php?page=artinar' ) ) ),
+				$key === $active ? ' nav-tab-active' : '',
+				esc_attr( $key ),
+				$key === $active ? ' aria-current="page"' : '',
+				esc_html( $tab['label'] )
+			);
+		}
+		echo '</nav>';
+
+		echo '<div class="artinar-settings-layout' . ( $tabs[ $active ]['preview'] ? '' : ' artinar-no-preview' ) . '">';
+
+		// One form for every tab: a hidden panel still submits its fields, so
+		// saving on one tab never clears the settings on another.
+		echo '<form method="post" action="options.php" class="artinar-settings-form">';
 		settings_fields( 'artinar' );
-		do_settings_sections( 'artinar' );
+		foreach ( $tabs as $key => $tab ) {
+			printf(
+				'<div class="artinar-tab-panel" data-artinar-panel="%1$s" data-artinar-preview="%2$s"%3$s>',
+				esc_attr( $key ),
+				$tab['preview'] ? '1' : '0',
+				$key === $active ? '' : ' hidden'
+			);
+			$this->render_settings_sections( $tab['sections'] );
+			if ( 'advanced' === $key ) {
+				$this->render_shortcode_help();
+			}
+			echo '</div>';
+		}
 		submit_button();
 		echo '</form>';
 
-		$this->render_shortcode_help();
+		echo '<aside class="artinar-settings-aside">';
+		$this->render_preview();
+		echo '</aside>';
 
+		echo '</div>';
 		echo '</div>';
 	}
 
@@ -1428,6 +2104,7 @@ JS;
 			'qr_logo'         => __( 'Image URL for the logo in the middle of the code.', 'artinar' ),
 			'qr_layout'       => __( 'auto, stacked or row.', 'artinar' ),
 			'qr_align'        => __( 'auto, start, center or end.', 'artinar' ),
+			'qr_display'      => __( 'popup or inline — the code behind the button, or straight on the page.', 'artinar' ),
 			'qr_card_bg'      => __( 'Card background as a hex colour, or transparent.', 'artinar' ),
 			'qr_card_text'    => __( 'Card text colour as a hex value.', 'artinar' ),
 			'qr_card_border'  => __( 'Card border as a hex colour, or none.', 'artinar' ),
@@ -1479,6 +2156,10 @@ JS;
 		$placeholder = $args['placeholder'] ?? '';
 		$value       = get_option( $option, '' );
 		printf( '<input type="text" name="%1$s" id="%1$s" value="%2$s" class="regular-text" placeholder="%3$s" />', esc_attr( $option ), esc_attr( (string) $value ), esc_attr( (string) $placeholder ) );
+
+		if ( ! empty( $args['description'] ) ) {
+			echo '<p class="description">' . esc_html( (string) $args['description'] ) . '</p>';
+		}
 	}
 
 	/**
@@ -1606,6 +2287,24 @@ JS;
 	}
 
 	/**
+	 * Select QR display callback.
+	 *
+	 * @param array $args Field arguments.
+	 * @return void
+	 */
+	public function field_select_qr_display( array $args ): void {
+		$labels = array(
+			'popup'  => __( 'In a popup, behind the button', 'artinar' ),
+			'inline' => __( 'Straight on the product page', 'artinar' ),
+		);
+		$this->render_select( $args['option'] ?? '', $labels, 'popup' );
+
+		if ( ! empty( $args['description'] ) ) {
+			echo '<p class="description">' . esc_html( $args['description'] ) . '</p>';
+		}
+	}
+
+	/**
 	 * Select card alignment callback.
 	 *
 	 * @param array $args Field arguments.
@@ -1619,6 +2318,42 @@ JS;
 			'end'    => __( 'Right', 'artinar' ),
 		);
 		$this->render_select( $args['option'] ?? '', $labels, 'auto' );
+	}
+
+	/**
+	 * Select living image display callback.
+	 *
+	 * @param array $args Field arguments.
+	 * @return void
+	 */
+	public function field_select_living_mode( array $args ): void {
+		$labels = array(
+			'tilt'  => __( 'Light tilt — the photo itself, for every product', 'artinar' ),
+			'model' => __( '3D model — the artwork\'s own model, once it has loaded', 'artinar' ),
+		);
+		$this->render_select( $args['option'] ?? '', $labels, 'tilt' );
+		echo '<p class="description">' . esc_html__( 'The 3D model shows the real canvas, edges and all, and costs the visitor a download of a few megabytes in the background. Products without a model, or whose model cannot load, get the light tilt instead.', 'artinar' ) . '</p>';
+	}
+
+	/**
+	 * Living image strength field callback.
+	 *
+	 * @param array $args Field arguments.
+	 * @return void
+	 */
+	public function field_living_strength( array $args ): void {
+		$option = $args['option'] ?? '';
+		$value  = $this->sanitize_living_strength( get_option( $option, self::LIVING_STRENGTH_DEFAULT ) );
+		printf(
+			'<input type="number" name="%1$s" id="%1$s" value="%2$d" min="%3$d" max="%4$d" step="1" class="small-text" /> %5$s',
+			esc_attr( $option ),
+			(int) $value,
+			(int) self::LIVING_STRENGTH_MIN,
+			(int) self::LIVING_STRENGTH_MAX,
+			esc_html__( 'degrees', 'artinar' )
+		);
+		/* translators: %d: the default tilt in degrees. */
+		echo '<p class="description">' . esc_html( sprintf( __( 'How far the artwork tilts at most, from 2 to 15 degrees. %d is a calm default.', 'artinar' ), self::LIVING_STRENGTH_DEFAULT ) ) . '</p>';
 	}
 
 	/**
@@ -1697,7 +2432,7 @@ JS;
 		$option = $args['option'] ?? '';
 		$value  = (string) get_option( $option, '' );
 		printf( '<input type="text" name="%1$s" id="%1$s" value="%2$s" class="regular-text code" placeholder="#000000" />', esc_attr( $option ), esc_attr( $value ) );
-		echo '<p class="description">' . esc_html__( 'Leave empty to follow the accent colour under Appearance, which falls back to black.', 'artinar' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Leave empty to follow the accent colour on the Button tab, which falls back to black.', 'artinar' ) . '</p>';
 		$this->render_contrast_warning();
 	}
 
@@ -1931,6 +2666,17 @@ JS;
 	}
 
 	/**
+	 * Sanitize where the QR card is shown.
+	 *
+	 * @param mixed $val Value to sanitize.
+	 * @return string
+	 */
+	public function sanitize_qr_display( $val ): string {
+		$val = strtolower( trim( (string) $val ) );
+		return in_array( $val, self::QR_DISPLAYS, true ) ? $val : 'popup';
+	}
+
+	/**
 	 * Sanitize the card alignment.
 	 *
 	 * @param mixed $val Value to sanitize.
@@ -1944,6 +2690,49 @@ JS;
 			$val = 'end';
 		}
 		return in_array( $val, self::QR_ALIGNMENTS, true ) ? $val : 'auto';
+	}
+
+	/**
+	 * Sanitize the living image display.
+	 *
+	 * @param mixed $val Value to sanitize.
+	 * @return string
+	 */
+	public function sanitize_living_mode( $val ): string {
+		$val = strtolower( trim( (string) $val ) );
+		return in_array( $val, self::LIVING_MODES, true ) ? $val : 'tilt';
+	}
+
+	/**
+	 * Sanitize the living image's maximum tilt in degrees.
+	 *
+	 * @param mixed $val Value to sanitize.
+	 * @return int
+	 */
+	public function sanitize_living_strength( $val ): int {
+		$val = trim( (string) $val );
+		if ( '' === $val || ! is_numeric( $val ) ) {
+			return self::LIVING_STRENGTH_DEFAULT;
+		}
+		return (int) min( self::LIVING_STRENGTH_MAX, max( self::LIVING_STRENGTH_MIN, (int) round( (float) $val ) ) );
+	}
+
+	/**
+	 * Sanitize the CSS selector of the product image to bring to life.
+	 *
+	 * The value only ever reaches document.querySelector() through JSON, so it
+	 * cannot break out of anything; this keeps it to one plain line of a
+	 * reasonable length. Combinators (>) and escapes (\:) stay, since utility
+	 * class themes need them. An invalid selector is caught in the browser.
+	 *
+	 * @param mixed $val Value to sanitize.
+	 * @return string
+	 */
+	public function sanitize_living_selector( $val ): string {
+		$val = trim( preg_replace( '/[\x00-\x1F\x7F{};]+/', ' ', wp_strip_all_tags( (string) $val ) ) );
+		$val = trim( preg_replace( '/\s+/', ' ', $val ) );
+
+		return substr( $val, 0, 200 );
 	}
 
 	/**

@@ -391,7 +391,7 @@ class Product_Status {
 	 * @return string
 	 */
 	private function preview_key(): string {
-		return (string) get_option( 'artinar_preview_meta_key', 'art_in_ar_preview_url' );
+		return Plugin::preview_meta_key();
 	}
 
 	/**

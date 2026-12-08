@@ -1192,7 +1192,7 @@ class Setup_Wizard {
 	 */
 	private function count_ar_products(): int {
 		global $wpdb;
-		$key = (string) get_option( 'artinar_preview_meta_key', 'art_in_ar_preview_url' );
+		$key = Plugin::preview_meta_key();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$count = $wpdb->get_var(
 			$wpdb->prepare(
@@ -1553,7 +1553,7 @@ class Setup_Wizard {
 	 */
 	private function render_settings(): void {
 		$enable_hook = 1 === (int) get_option( 'artinar_enable_hook', 1 );
-		$hook        = (string) get_option( 'artinar_hook_position', 'woocommerce_before_add_to_cart_button' );
+		$hook        = Plugin::hook_position();
 		// Leave the field empty when nothing is set and show the translated default
 		// as a placeholder, so saving the wizard does not freeze that text in the
 		// language the wizard happened to run in.

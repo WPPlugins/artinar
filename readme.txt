@@ -4,17 +4,17 @@ Tags: augmented reality, woocommerce, wall art, 3d product viewer, view in room
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.21.1
+Stable tag: 1.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Let buyers see paintings, prints and photos on their own wall in AR, at true scale. No app needed. Free for your first 5 artworks.
+Let buyers see paintings, prints and photos on their own wall in AR, at true scale. No app needed. Free for your first 25 artworks.
 
 == Description ==
 
 **Your customer points their phone at the wall, and your painting hangs there at its real size.** ArtInAR adds a "View on your wall" button to your WooCommerce product pages. One tap opens real augmented reality on the visitor's phone, right in the browser, with no app to install.
 
-**Free for your first 5 artworks. No account, no credit card, no time limit.** Activate the plugin, approve the connection once, and your artwork appears in AR. Paid plans only start when your catalogue outgrows the free plan.
+**Free for your first 25 artworks. No account, no credit card, no time limit.** Activate the plugin, approve the connection once, and your artwork appears in AR. Paid plans only start when your catalogue outgrows the free plan.
 
 = The problem it solves =
 
@@ -81,7 +81,7 @@ ArtInAR runs on real art shops, including [Amersfoort Art](https://amersfoortart
 
 = Pricing =
 
-The **free plan covers 5 artworks**, has no end date and needs no credit card. The AR previews stay live in your shop. No account and no email address are needed to start. An email address is optional and only needed to sign in to the ArtInAR dashboard from elsewhere, to upload artwork by hand, or to move to a paid plan.
+The **free plan covers 25 artworks**, has no end date and needs no credit card. The AR previews stay live in your shop. No account and no email address are needed to start. An email address is optional and only needed to sign in to the ArtInAR dashboard from elsewhere, to upload artwork by hand, or to move to a paid plan.
 
 Paid plans cover larger catalogues, from 25 up to 1,000 artworks. See [artinar.app](https://artinar.app/) for current plans and prices.
 
@@ -117,7 +117,7 @@ No. Activate the plugin, approve the connection once in the setup wizard and you
 
 = Is ArtInAR free? =
 
-Yes, for up to 5 artworks. The free plan has no end date and needs no credit card, and its AR previews stay live on your product pages. The plugin itself is free and open source (GPL). Larger catalogues need a paid plan on the ArtInAR service, because the 3D models are generated and hosted there. See [artinar.app](https://artinar.app/) for current plans.
+Yes, for up to 25 artworks. The free plan has no end date and needs no credit card, and its AR previews stay live on your product pages. The plugin itself is free and open source (GPL). Larger catalogues need a paid plan on the ArtInAR service, because the 3D models are generated and hosted there. See [artinar.app](https://artinar.app/) for current plans.
 
 = What happens when I have more artworks than my plan covers? =
 
@@ -141,7 +141,7 @@ By default, ArtInAR compares each product photo's proportions with the product's
 
 = Which of my products are converted to 3D? =
 
-The ones in the product categories you tick in the setup wizard. Conversion starts by itself the moment you connect. Tick nothing and every product in your store is included. Because the free plan covers 5 artworks, choosing the category that holds your work makes sure those five go to the right products.
+The ones in the product categories you tick in the setup wizard. Conversion starts by itself the moment you connect. Tick nothing and every product in your store is included. Because the free plan covers 25 artworks, choosing the category that holds your work makes sure those 25 go to the right products.
 
 = How do I change which products get AR? =
 
@@ -158,6 +158,14 @@ The button is added through a standard WooCommerce hook, which works with most t
 = Will it slow down my product pages? =
 
 No. The product page only loads a small script and stylesheet for the button. The 3D model loads only when a visitor opens the preview, on the ArtInAR preview page.
+
+The optional living product image (off by default) adds one small script, and only on product pages. It starts after the page has finished loading, so the product photo still appears first. In the "3D model" display it then downloads the 3D viewer (about 1 MB, plus about 0.6 MB for the texture decoder) and the artwork's model in the background on computers; the "Light tilt" display downloads nothing more.
+
+= Can the product photo move with the mouse? =
+
+Yes, switch on Settings → Art In AR → Living product image. On a computer the main product photo then tilts gently towards the mouse, with a canvas edge, a soft shadow and a sheen that follows the light, and settles back when the mouse leaves. Choose "Light tilt" to turn the photo itself (works for every product), or "3D model" to swap in the artwork's own 3D model once it has loaded, which falls back to the light tilt for products without a model. Phones, tablets and visitors who ask their system for less motion keep the plain photo, and a click still opens your gallery's lightbox.
+
+It finds the first image of the standard WooCommerce product gallery. For a theme with its own gallery, enter a CSS selector under Image selector, use the `artinar_living_image_selector` filter, or put `data-artinar-living="1"` on the element around the image.
 
 = Does it work for visitors coming from Facebook or Instagram? =
 
@@ -186,6 +194,7 @@ Yes. Under Settings → Art In AR → Appearance you choose the button style (fo
 * `width` — `full` or `auto`.
 * `icon` — `yes` or `no`, to show the AR icon on the button.
 * `qr` — `yes` or `no`, to show the QR code on desktop.
+* `qr_display` — `popup` to keep the code behind the button, or `inline` to show it straight on the page.
 * `qr_title` and `qr_note` — the texts around the QR code.
 * `qr_color` — the colour of the code itself as a hex code. Defaults to the accent colour, then to black.
 * `qr_bg` — the background behind the code: a hex code, or `transparent`.
@@ -211,6 +220,8 @@ Not if you keep it modest. The plugin raises the error correction level as soon 
 
 Yes. The plugin exposes five filters: `artinar_should_display` (render this placement at all), `artinar_preview_url` (the AR URL for a product), `artinar_button_text` (the label, per product), `artinar_settings` (all resolved settings for one placement) and `artinar_markup` (the final HTML).
 
+For the living product image: `artinar_living_image_enabled` (load it on this page), `artinar_living_image_selector` (the image to bring to life) and `artinar_living_image_model_url` (the GLB model it shows). A theme can also mark its own image container with `data-artinar-living="1"`, optionally with `data-artinar-mode="tilt"` or `"model"`, `data-artinar-glb` and `data-artinar-strength`.
+
 = Where is the AR preview URL stored? =
 
 In the product meta field `art_in_ar_preview_url` (the key can be changed under Settings → Art In AR). ArtInAR fills it automatically. The value is read with `get_post_meta()`, so an ACF field with the same key works too.
@@ -221,18 +232,29 @@ Deactivate the plugin, and revoke the ArtInAR key under WooCommerce → Settings
 
 = Does the plugin track my visitors? =
 
-No. The plugin adds no tracking, no ads and no external scripts to your product pages, and the QR-code library is bundled with the plugin. What the plugin does send to the ArtInAR service, and when, is listed under "External services" below.
+The plugin adds no ads, no tracking scripts and no external scripts to your product pages, and the QR-code library is bundled with the plugin. It counts how the button is used, per artwork and day, without anything about the visitor. To count sales after a 3D view, and compare them with sales to visitors who did not use the button, the visitor's own browser remembers for 30 days which artworks they saw and opened in 3D; you can switch that off under Settings → Art In AR → Count sales after a 3D view. What the plugin sends to the ArtInAR service, and when, is listed under "External services" below.
 
 == Screenshots ==
 
 1. Real AR, captured live: the artwork on the customer's wall at true scale, and from the side, with the depth of a real canvas.
-2. The "View on your wall" button on a WooCommerce product page, with a QR code so desktop shoppers can continue on their phone.
+2. The "View on your wall" button on a WooCommerce product page. On a computer it opens a QR code, so shoppers can continue on their phone.
 3. The guided AR preview page, hosted by ArtInAR: three short steps, then native AR. Devices without AR get a 3D view to rotate.
 4. The setup wizard: pick the categories that hold your artwork and approve the connection. No account, no keys, no card.
 5. The AR column in your Products list shows where every artwork stands — ready, queued, processing, failed or not converted yet.
 6. Match your shop: style the button and QR code with a live preview, or place them anywhere with a shortcode.
 
 == Changelog ==
+= 1.22 =
+* **Tidier settings.** Settings → Art In AR is now split into tabs: Button, Phones & desktop, QR code, Living product image and Advanced. The live preview stays beside the form while you adjust the button, what phones and computers show, and the QR card. Saving keeps you on the tab you were on, and nothing about your existing settings changes.
+* **See the artwork in 3D without a phone.** On a computer the "View on your wall" button now opens a popup with the artwork in 3D, to turn and zoom right there, with the QR code next to it for visitors who want it on their own wall. Close it with the cross, Escape or a click next to it.
+* **AR in one tap on phones.** The button now opens the phone's own AR viewer straight away (Quick Look on iPhone, Scene Viewer on Android), with the artwork at its real size. In the browsers inside Instagram or Facebook, where AR cannot start, visitors still get the preview page that helps them out. Prefer the tips page first? Switch off Settings → Art In AR → Open AR straight away on phones.
+* **See what your visitors do.** Your ArtInAR dashboard now shows how many visitors saw the button, opened the artwork in 3D and hung it on their wall. The plugin only counts per artwork and day; nothing about your visitors is sent or stored.
+* **See what it sells.** Your dashboard now also shows how many artworks were bought after a 3D view, and for how much, and how often visitors who viewed an artwork in 3D buy it compared to visitors who only saw the button. The visitor's browser remembers for 30 days which artworks they saw and opened in 3D; the order confirmation page compares that with the order and sends only a count and the price of the artwork. Switch it off under Settings → Art In AR → Count sales after a 3D view.
+* **Credit ArtInAR, if you like.** A new setting shows a small "3D and AR by ArtInAR" link under the button. It is off unless you switch it on.
+* **A living product image, if you like.** Switch on Settings → Art In AR → Living product image and the main product photo comes to life on a computer: it tilts gently towards the mouse, with a canvas edge, a soft shadow and a sheen that follows the light, and settles back when the mouse leaves. Pick "Light tilt" for every product, or "3D model" to swap in the artwork's own 3D model once it has loaded. It starts only after the page has loaded, leaves phones, tablets and visitors who prefer less motion alone, and keeps your gallery's thumbnails and lightbox working. Off by default. Themes with their own gallery can point it at their image with a CSS selector, the `artinar_living_image_selector` filter or a `data-artinar-living="1"` attribute.
+* **Fixed:** an empty "Preview URL meta key" field (for example after clearing it) hid the button on every product. An empty value now falls back to `art_in_ar_preview_url`, and saving an empty field stores that default. The same safeguard applies to the button position.
+* Prefer the code straight on the page, as before? Set Settings → Art In AR → QR on desktop to "Straight on the product page", or use `qr_display="inline"` on a shortcode. "Also show the button on desktop" then adds a button that opens the 3D view.
+
 = 1.21.1 =
 * **Fixed: connecting got stuck after approving in WooCommerce.** The wizard sent you back to the Connect step with "The store was not connected", even when the approval had gone through, so the setup could never be finished.
 * **Fixed: no way to reconnect once the connection was gone.** When your store was removed on the ArtInAR side or its WooCommerce key was revoked, the plugin kept saying it was connected and the setup wizard always opened on its last step. The plugin now notices this, shows the "almost ready" notice again, and the wizard opens on the Connect step. Your settings and category selection are kept.
@@ -356,6 +378,9 @@ Initial release.
 
 
 == Upgrade Notice ==
+= 1.22 =
+Visitors on a computer now see the artwork in 3D in a popup, phones open AR in one tap, and your dashboard shows how visitors use the button and what sells after a 3D view.
+
 = 1.21.1 =
 Fixes connecting: the setup no longer gets stuck after approving in WooCommerce, and a lost connection can be restored from the setup wizard.
 
@@ -394,9 +419,15 @@ What is sent, and when:
 * **When you open the setup wizard**: a request for your plan and conversion progress. Saving a new category selection sends the selected category IDs.
 * **When you open the ArtInAR dashboard from WordPress**: a request for a one-time sign-in link.
 
-On your product pages the plugin loads nothing from ArtInAR and sends nothing. The button and QR code only link to the AR preview page on artinar.app. When a visitor opens that page, their browser loads the page and the 3D model from artinar.app, and the phone's own AR viewer (AR Quick Look on iOS, Scene Viewer on Android) shows it.
+On your product pages:
 
-The QR-code library (`qr-code-styling`) is bundled with the plugin and served from your own site.
+* **Counts.** When the button or QR code comes into view, and when a visitor opens the 3D view or AR, the visitor's browser sends a count to artinar.app: the short code of the artwork and what happened (for example "seen" or "opened AR"). The first time in 30 days that a browser sees or opens an artwork is sent as a separate count, so the dashboard can count visitors rather than page views; the browser keeps that list itself. On the order confirmation page, the artworks in the order that were seen or opened in that browser are counted with the price of the order line. No cookies, no visitor ID and nothing else about the visitor is sent; ArtInAR stores only totals per artwork and day, which you see in your ArtInAR dashboard.
+* **Sales after a 3D view.** When a visitor sees the button of an artwork, and when they open it in 3D or AR, the plugin stores the product ID and the time in the visitor's own browser (localStorage, 30 days; the list itself is never sent). On the order confirmation page, for each ordered artwork the visitor saw or viewed, the browser sends whether it was viewed in 3D, the short code of the artwork, the price of that order line and the currency to artinar.app. No order number, customer details or anything else about the order or the visitor is sent. Switch it off under Settings → Art In AR → Count sales after a 3D view.
+* **The 3D view.** On a computer, the popup shows the AR preview page from artinar.app inside the page, which loads the 3D model from artinar.app.
+* **Living product image** (only when you switch it on, with the "3D model" display): on a computer, the visitor's browser downloads the artwork's 3D model from artinar.app once the page has loaded.
+* **AR.** On a phone, the button opens the 3D model from artinar.app in the phone's own AR viewer (AR Quick Look on iOS, Scene Viewer on Android, which is run by Google). With "Open AR straight away on phones" switched off, it opens the AR preview page on artinar.app instead.
+
+The QR-code library (`qr-code-styling`) is bundled with the plugin and served from your own site. So are, for the living product image, Google's `<model-viewer>` 4.4.0 (Apache-2.0, https://github.com/google/model-viewer, unmodified `dist/model-viewer.min.js` from the npm package `@google/model-viewer`) and the Basis Universal texture transcoder from three.js 0.183.2 (Apache-2.0, https://github.com/BinomialLLC/basis_universal); see `assets/js/vendor/README.txt`. Neither loads anything from a third-party CDN.
 
 ArtInAR terms of use: https://artinar.app/terms
 ArtInAR privacy policy: https://artinar.app/privacy

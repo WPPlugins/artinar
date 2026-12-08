@@ -6,6 +6,87 @@
  * the real front-end script picks it up through its own MutationObserver. What
  * the merchant sees here is literally what the shop renders.
  */
+
+/**
+ * Tabs on the settings screen.
+ *
+ * The tab links are real URLs (?tab=…), so the page works without this script.
+ * With it, a click switches panels in place: every panel stays in the one form,
+ * so saving on one tab keeps the settings on the others. The address bar and
+ * the form's return address follow the open tab, so saving lands back on it.
+ */
+( function () {
+	'use strict';
+
+	var links = document.querySelectorAll( '[data-artinar-tab-link]' );
+	var panels = document.querySelectorAll( '[data-artinar-panel]' );
+	var layout = document.querySelector( '.artinar-settings-layout' );
+	var referer = document.querySelector( '.artinar-settings-form input[name="_wp_http_referer"]' );
+	if ( ! links.length || ! panels.length ) {
+		return;
+	}
+
+	function urlFor( tab ) {
+		var url = new URL( window.location.href );
+		url.searchParams.set( 'tab', tab );
+		url.searchParams.delete( 'settings-updated' );
+		return url;
+	}
+
+	function show( tab ) {
+		var hasPreview = false;
+
+		Array.prototype.forEach.call( panels, function ( panel ) {
+			var active = panel.getAttribute( 'data-artinar-panel' ) === tab;
+			panel.hidden = ! active;
+			if ( active ) {
+				hasPreview = '1' === panel.getAttribute( 'data-artinar-preview' );
+			}
+		} );
+
+		Array.prototype.forEach.call( links, function ( link ) {
+			var active = link.getAttribute( 'data-artinar-tab-link' ) === tab;
+			link.classList.toggle( 'nav-tab-active', active );
+			if ( active ) {
+				link.setAttribute( 'aria-current', 'page' );
+			} else {
+				link.removeAttribute( 'aria-current' );
+			}
+		} );
+
+		if ( layout ) {
+			layout.classList.toggle( 'artinar-no-preview', ! hasPreview );
+		}
+
+		var url = urlFor( tab );
+		if ( referer ) {
+			referer.value = url.pathname + url.search;
+		}
+		return url;
+	}
+
+	Array.prototype.forEach.call( links, function ( link ) {
+		link.addEventListener( 'click', function ( event ) {
+			if ( event.metaKey || event.ctrlKey || event.shiftKey || 1 === event.button ) {
+				return; // Opening in a new tab or window: leave it to the browser.
+			}
+			event.preventDefault();
+			var url = show( link.getAttribute( 'data-artinar-tab-link' ) );
+			window.history.replaceState( null, '', url );
+		} );
+	} );
+
+	// A field the browser flags as invalid on submit may sit on a hidden tab;
+	// open that tab first so the message is visible.
+	Array.prototype.forEach.call( panels, function ( panel ) {
+		panel.addEventListener( 'invalid', function () {
+			if ( panel.hidden ) {
+				show( panel.getAttribute( 'data-artinar-panel' ) );
+			}
+		}, true );
+	} );
+} )();
+
 ( function () {
 	'use strict';
 
@@ -36,6 +117,8 @@
 		var container = document.createElement( 'div' );
 		container.className = 'art-in-ar-container';
 		container.setAttribute( 'data-preview', config.previewUrl );
+		// The popup is shown opened, so its styling can be judged at a glance.
+		container.setAttribute( 'data-qr-open', '1' );
 
 		Object.keys( fields ).forEach( function ( option ) {
 			var input = document.getElementById( option );

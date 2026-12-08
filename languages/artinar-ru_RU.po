@@ -3,10 +3,9 @@
 # This file is distributed under the same license as the ArtInAR package.
 msgid ""
 msgstr ""
-"Project-Id-Version: AR for WooCommerce – Augmented Reality & 3D Product "
-"Viewer for Art (ArtInAR) 1.15\n"
+"Project-Id-Version: AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR) 1.15\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artinar\n"
-"POT-Creation-Date: 2026-09-01T09:04:48+00:00\n"
+"POT-Creation-Date: 2026-11-27T16:00:53+00:00\n"
 "PO-Revision-Date: 2026-07-26 12:00+0000\n"
 "Last-Translator: ArtInAR\n"
 "Language-Team: Russian\n"
@@ -14,24 +13,18 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Domain: artinar\n"
 
 #. Plugin Name of the plugin
 #: artinar.php
-msgid ""
-"AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR)"
+msgid "AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR)"
 msgstr ""
 
 #. Description of the plugin
 #: artinar.php
-msgid ""
-"Convert 2D paintings into realistic 3D canvas models that customers can "
-"preview on their wall in Augmented Reality."
-msgstr ""
-"Преобразуйте 2D-картины в реалистичные 3D-модели холстов, которые покупатели "
-"смогут увидеть на своей стене в дополненной реальности (AR)."
+msgid "Convert 2D paintings into realistic 3D canvas models that customers can preview on their wall in Augmented Reality."
+msgstr "Преобразуйте 2D-картины в реалистичные 3D-модели холстов, которые покупатели смогут увидеть на своей стене в дополненной реальности (AR)."
 
 #. Author of the plugin
 #: artinar.php
@@ -47,545 +40,625 @@ msgstr ""
 msgid "Setup"
 msgstr "Настройка"
 
-#: includes/class-plugin.php:276 includes/class-plugin.php:895
-#: includes/class-plugin.php:1291 includes/class-setup-wizard.php:1438
+#: includes/class-plugin.php:395 includes/class-plugin.php:1287
+#: includes/class-plugin.php:1828 includes/class-setup-wizard.php:1499
 msgid "View on your wall"
 msgstr "Посмотреть на своей стене"
 
-#: includes/class-plugin.php:277 includes/class-plugin.php:906
-#: includes/class-plugin.php:1292
+#: includes/class-plugin.php:396 includes/class-plugin.php:1298
+#: includes/class-plugin.php:1829
 msgid "For the best experience, view this product in 3D on your phone."
 msgstr "Для наилучшего результата откройте этот товар в 3D на телефоне."
 
-#: includes/class-plugin.php:279 includes/class-plugin.php:952
-#: includes/class-plugin.php:1296
+#: includes/class-plugin.php:398 includes/class-plugin.php:1391
+#: includes/class-plugin.php:1833
 msgid "See this artwork on your own wall"
 msgstr "Посмотрите эту работу на своей стене"
 
-#: includes/class-plugin.php:280 includes/class-plugin.php:963
-#: includes/class-plugin.php:1297
+#: includes/class-plugin.php:399 includes/class-plugin.php:1402
+#: includes/class-plugin.php:1834
 msgid "Scan the code with your phone to view it in your room."
 msgstr "Отсканируйте код телефоном, чтобы увидеть её в вашей комнате."
 
-#: includes/class-plugin.php:869 includes/class-plugin.php:1342
+#: includes/class-plugin.php:417
+msgid "Close"
+msgstr "Закрыть"
+
+#: includes/class-plugin.php:421
+msgid "The artwork in 3D"
+msgstr "Работа в 3D"
+
+#. translators: %s: link to the ArtInAR website.
+#: includes/class-plugin.php:631
+#, php-format
+msgid "3D and AR by %s"
+msgstr "3D и AR от %s"
+
+#: includes/class-plugin.php:1261 includes/class-plugin.php:1880
 msgid "Art In AR settings"
 msgstr "Настройки Art In AR"
 
-#: includes/class-plugin.php:871
+#: includes/class-plugin.php:1263
 msgid "Configure the meta keys and UI texts."
 msgstr "Настройте meta key и тексты интерфейса."
 
-#: includes/class-plugin.php:878
+#: includes/class-plugin.php:1270
 msgid "Preview URL meta key"
 msgstr "Meta key URL предпросмотра"
 
-#: includes/class-plugin.php:889 includes/class-setup-wizard.php:1466
+#: includes/class-plugin.php:1281 includes/class-setup-wizard.php:1527
 msgid "Button text"
 msgstr "Текст кнопки"
 
-#: includes/class-plugin.php:900
+#: includes/class-plugin.php:1292
 msgid "Fallback text"
 msgstr "Запасной текст"
 
-#: includes/class-plugin.php:910
+#: includes/class-plugin.php:1302
 msgid "Automatically display via hook"
 msgstr "Отображать автоматически через хук"
 
-#: includes/class-plugin.php:911
+#: includes/class-plugin.php:1303
 msgid "Hook position"
 msgstr "Позиция хука"
 
-#: includes/class-plugin.php:914
+#: includes/class-plugin.php:1306
+msgid "Credit ArtInAR"
+msgstr "Упоминать ArtInAR"
+
+#: includes/class-plugin.php:1313
+msgid "Shows a small \"3D and AR by ArtInAR\" link under the button. Off unless you switch it on; thank you if you do."
+msgstr "Показывает небольшую ссылку «3D и AR от ArtInAR» под кнопкой. Выключено, пока вы её не включите; спасибо, если включите."
+
+#: includes/class-plugin.php:1318
+msgid "Count sales after a 3D view"
+msgstr "Считать продажи после просмотра в 3D"
+
+#: includes/class-plugin.php:1325
+msgid "Shows in your ArtInAR dashboard how many artworks were bought after a visitor viewed them in 3D or AR, and for how much, compared with visitors who only saw the button. The visitor's browser remembers for 30 days which artworks were seen and viewed; only counts and the price of the artwork are sent."
+msgstr "Показывает в панели ArtInAR, сколько работ было куплено после того, как посетитель посмотрел их в 3D или AR, и на какую сумму, в сравнении с посетителями, которые только видели кнопку. Браузер посетителя 30 дней помнит, какие работы были показаны и какие просмотрены в 3D; отправляются только счётчики и цена работы."
+
+#: includes/class-plugin.php:1330
 msgid "QR code"
 msgstr "QR-код"
 
-#: includes/class-plugin.php:919
+#: includes/class-plugin.php:1335
 msgid "Show QR on desktop/unsupported"
 msgstr "Показывать QR на десктопе и в неподдерживаемых браузерах"
 
-#: includes/class-plugin.php:922
+#: includes/class-plugin.php:1338
+msgid "QR on desktop"
+msgstr "QR на компьютере"
+
+#: includes/class-plugin.php:1344
+msgid "In a popup, the product page shows only the button; the code appears once a visitor clicks it. The live preview shows the button with the popup opened underneath."
+msgstr "Во всплывающем окне на странице товара видна только кнопка; код появляется после нажатия. Живой предпросмотр показывает кнопку и открытое окно под ней."
+
+#: includes/class-plugin.php:1349
 msgid "Also show the button on desktop"
 msgstr "Показывать кнопку и на компьютере"
 
-#: includes/class-plugin.php:929
-msgid ""
-"The button opens the same preview page on the computer itself, in 3D. Useful "
-"next to the code for visitors who do not want to reach for their phone."
-msgstr "Кнопка открывает ту же страницу предпросмотра прямо на компьютере, в 3D. Полезна рядом с кодом для посетителей, которые не хотят браться за телефон."
+#: includes/class-plugin.php:1356
+msgid "With the code on the page, adds a button that opens the artwork in 3D in a popup on the computer itself. With the code in a popup, the 3D view is always next to the code."
+msgstr "С кодом на странице: добавляет кнопку, которая открывает работу в 3D в окне прямо на компьютере. С кодом в окне 3D-просмотр всегда находится рядом с кодом."
 
-#: includes/class-plugin.php:934
+#: includes/class-plugin.php:1361
+msgid "Open AR straight away on phones"
+msgstr "Сразу открывать AR на телефонах"
+
+#: includes/class-plugin.php:1368
+msgid "A tap on the button puts the artwork on the wall right away, with the phone's own AR viewer. Switch this off to show the preview page with tips first."
+msgstr "Нажатие на кнопку сразу вешает работу на стену с помощью встроенного AR-просмотра телефона. Отключите, чтобы сначала показывать страницу предпросмотра с подсказками."
+
+#: includes/class-plugin.php:1373
 msgid "Also show the QR on phones"
 msgstr "Показывать QR-код и на телефонах"
 
-#: includes/class-plugin.php:941
-msgid ""
-"Off by default: a phone can open AR itself, so the code is mainly there to "
-"hand the artwork to someone standing next to you."
+#: includes/class-plugin.php:1380
+msgid "Off by default: a phone can open AR itself, so the code is mainly there to hand the artwork to someone standing next to you."
 msgstr "По умолчанию выключено: телефон и сам откроет AR, поэтому код нужен в основном для того, чтобы передать работу тому, кто стоит рядом."
 
-#: includes/class-plugin.php:946
+#: includes/class-plugin.php:1385
 msgid "QR title"
 msgstr "Заголовок QR"
 
-#: includes/class-plugin.php:957
+#: includes/class-plugin.php:1396
 msgid "QR note"
 msgstr "Примечание к QR"
 
-#: includes/class-plugin.php:968
+#: includes/class-plugin.php:1407
 msgid "QR shape"
 msgstr "Форма QR"
 
-#: includes/class-plugin.php:976
+#: includes/class-plugin.php:1415
 msgid "QR size"
 msgstr "Размер QR"
 
-#: includes/class-plugin.php:984
+#: includes/class-plugin.php:1423
 msgid "QR colour"
 msgstr "Цвет QR"
 
-#: includes/class-plugin.php:992
+#: includes/class-plugin.php:1431
 msgid "Second QR colour"
 msgstr "Второй цвет QR-кода"
 
-#: includes/class-plugin.php:999
-msgid ""
-"Optional. Fills the code with a diagonal gradient from the QR colour to this "
-"one. The corner markers stay a flat colour, because that is what a camera "
-"locks onto first."
+#: includes/class-plugin.php:1438
+msgid "Optional. Fills the code with a diagonal gradient from the QR colour to this one. The corner markers stay a flat colour, because that is what a camera locks onto first."
 msgstr "Необязательно. Заливает код диагональным градиентом от цвета QR к этому цвету. Угловые метки остаются одноцветными, потому что именно их камера находит первыми."
 
-#: includes/class-plugin.php:1004
+#: includes/class-plugin.php:1443
 msgid "Corner marker colour"
 msgstr "Цвет угловых меток"
 
-#: includes/class-plugin.php:1011
-msgid ""
-"Optional. The three squares in the corners of the code. Leave empty to keep "
-"them the same colour as the rest."
+#: includes/class-plugin.php:1450
+msgid "Optional. The three squares in the corners of the code. Leave empty to keep them the same colour as the rest."
 msgstr "Необязательно. Три квадрата в углах кода. Оставьте пустым, чтобы они были того же цвета, что и остальное."
 
-#: includes/class-plugin.php:1016
+#: includes/class-plugin.php:1455
 msgid "QR background"
 msgstr "Фон QR"
 
-#: includes/class-plugin.php:1024
+#: includes/class-plugin.php:1463
 msgid "Logo in the QR code"
 msgstr "Логотип в QR-коде"
 
-#: includes/class-plugin.php:1033
+#: includes/class-plugin.php:1472
 msgid "QR card"
 msgstr "Карточка QR-кода"
 
-#: includes/class-plugin.php:1035
-msgid ""
-"The card the code sits in. Leave a colour empty to keep the default: a white "
-"card with a hairline border and a soft shadow."
+#: includes/class-plugin.php:1474
+msgid "The card the code sits in. Leave a colour empty to keep the default: a white card with a hairline border and a soft shadow."
 msgstr "Карточка, в которой находится код. Оставьте цвет пустым, чтобы сохранить значение по умолчанию: белую карточку с тонкой рамкой и мягкой тенью."
 
-#: includes/class-plugin.php:1042
+#: includes/class-plugin.php:1481
 msgid "Card layout"
 msgstr "Расположение карточки"
 
-#: includes/class-plugin.php:1050
+#: includes/class-plugin.php:1489
 msgid "Card alignment"
 msgstr "Выравнивание карточки"
 
-#: includes/class-plugin.php:1058
+#: includes/class-plugin.php:1497
 msgid "Card background"
 msgstr "Фон карточки"
 
-#: includes/class-plugin.php:1066
+#: includes/class-plugin.php:1505
 msgid "Card text colour"
 msgstr "Цвет текста карточки"
 
-#: includes/class-plugin.php:1073
-msgid ""
-"The title and the note. Empty means the text colour your theme already uses."
+#: includes/class-plugin.php:1512
+msgid "The title and the note. Empty means the text colour your theme already uses."
 msgstr "Заголовок и примечание. Пусто означает цвет текста, который уже использует ваша тема."
 
-#: includes/class-plugin.php:1078
+#: includes/class-plugin.php:1517
 msgid "Card border"
 msgstr "Рамка карточки"
 
-#: includes/class-plugin.php:1086
+#: includes/class-plugin.php:1525
 msgid "Card corner radius"
 msgstr "Скругление углов карточки"
 
-#: includes/class-plugin.php:1094
+#: includes/class-plugin.php:1533
 msgid "Card shadow"
 msgstr "Тень карточки"
 
-#: includes/class-plugin.php:1101
+#: includes/class-plugin.php:1540
 msgid "Switch off for a flat card that sits quietly inside a minimal theme."
 msgstr "Отключите, чтобы получить плоскую карточку, спокойно вписывающуюся в минималистичную тему."
 
-#: includes/class-plugin.php:1106
+#: includes/class-plugin.php:1545
 msgid "Pulsing ring around the code"
 msgstr "Пульсирующее кольцо вокруг кода"
 
-#: includes/class-plugin.php:1113
-msgid ""
-"A slow ring that draws the eye to the code. Visitors who ask their system "
-"for less motion never see it either way."
+#: includes/class-plugin.php:1552
+msgid "A slow ring that draws the eye to the code. Visitors who ask their system for less motion never see it either way."
 msgstr "Медленное кольцо, которое привлекает взгляд к коду. Посетители, попросившие систему уменьшить анимацию, его всё равно не увидят."
 
-#: includes/class-plugin.php:1119
+#: includes/class-plugin.php:1558
 msgid "Appearance"
 msgstr "Оформление"
 
-#: includes/class-plugin.php:1121
-msgid ""
-"How the AR button looks in your shop. Every setting here can be overridden "
-"per placement with a shortcode attribute."
-msgstr ""
-"Как выглядит кнопка AR в вашем магазине. Любую настройку можно "
-"переопределить для конкретного места атрибутом шорткода."
+#: includes/class-plugin.php:1560
+msgid "How the AR button looks in your shop. Every setting here can be overridden per placement with a shortcode attribute."
+msgstr "Как выглядит кнопка AR в вашем магазине. Любую настройку можно переопределить для конкретного места атрибутом шорткода."
 
-#: includes/class-plugin.php:1128
+#: includes/class-plugin.php:1567
 msgid "Button style"
 msgstr "Стиль кнопки"
 
-#: includes/class-plugin.php:1136
+#: includes/class-plugin.php:1575
 msgid "Button width"
 msgstr "Ширина кнопки"
 
-#: includes/class-plugin.php:1144
+#: includes/class-plugin.php:1583
 msgid "Accent colour"
 msgstr "Акцентный цвет"
 
-#: includes/class-plugin.php:1152
+#: includes/class-plugin.php:1591
 msgid "Show AR icon on the button"
 msgstr "Показывать значок AR на кнопке"
 
-#: includes/class-plugin.php:1169
+#: includes/class-plugin.php:1603 includes/class-plugin.php:1612
+msgid "Living product image"
+msgstr ""
+
+#: includes/class-plugin.php:1605
+msgid "Brings the main product photo to life on a computer: as the mouse moves over it, the artwork tilts gently towards it and catches the light, and settles back when the mouse leaves. The photo loads as usual first; the effect only starts once the page has finished loading. Phones, tablets and visitors who ask their system for less motion keep the plain photo."
+msgstr ""
+
+#: includes/class-plugin.php:1619
+msgid "Off unless you switch it on."
+msgstr ""
+
+#: includes/class-plugin.php:1624 includes/class-setup-wizard.php:1257
+msgid "Display"
+msgstr "Отображение"
+
+#: includes/class-plugin.php:1632
+msgid "Strength"
+msgstr ""
+
+#: includes/class-plugin.php:1640
+msgid "Image selector"
+msgstr ""
+
+#. translators: %s: the HTML attribute a theme can put on its own image container.
+#: includes/class-plugin.php:1649
+#, php-format
+msgid "Optional. The CSS selector of the main product image; the first match is used. Empty means the standard WooCommerce product gallery. A theme can also put %s on its own image container instead."
+msgstr ""
+
+#: includes/class-plugin.php:1662
 msgid "Art In AR"
 msgstr "Art In AR"
 
-#: includes/class-plugin.php:1243
-msgid ""
-"A visitor on a computer cannot open AR, so they get a code to scan with "
-"their phone. Everything here can also be set per placement with a shortcode "
-"attribute."
+#: includes/class-plugin.php:1736
+msgid "A visitor on a computer cannot open AR, so they get a code to scan with their phone. Everything here can also be set per placement with a shortcode attribute."
 msgstr "Посетитель за компьютером не может открыть AR, поэтому он получает код для сканирования телефоном. Всё это можно задать и для каждого размещения отдельно — атрибутом шорткода."
 
-#: includes/class-plugin.php:1246
-msgid ""
-"Live preview — how the card looks on a computer. Changes show here before "
-"you save."
+#: includes/class-plugin.php:1741
+msgid "Live preview — how the card looks on a computer. Changes show here before you save."
 msgstr "Живой предпросмотр — так карточка выглядит на компьютере. Изменения видны здесь ещё до сохранения."
 
-#: includes/class-plugin.php:1343
+#: includes/class-plugin.php:1760
+msgid "Soft"
+msgstr "Мягкий"
+
+#: includes/class-plugin.php:1761
+msgid "Minimal"
+msgstr "Минимализм"
+
+#: includes/class-plugin.php:1762
+msgid "Bold"
+msgstr "Яркий"
+
+#: includes/class-plugin.php:1763
+msgid "Dark"
+msgstr "Тёмный"
+
+#: includes/class-plugin.php:1764
+msgid "Classic"
+msgstr "Классический"
+
+#: includes/class-plugin.php:1768
+msgid "House style"
+msgstr "Фирменный стиль"
+
+#: includes/class-plugin.php:1769
+msgid "Pick your brand colour and a style. That fills in the colour and card settings below in one go; you can still fine-tune each of them."
+msgstr "Выберите цвет бренда и стиль. Это сразу заполнит настройки цвета и карточки ниже; каждую из них можно затем подправить."
+
+#: includes/class-plugin.php:1773
+msgid "Brand colour"
+msgstr "Цвет бренда"
+
+#: includes/class-plugin.php:1881
 msgid "Run setup wizard"
 msgstr "Запустить мастер настройки"
 
-#: includes/class-plugin.php:1361
+#: includes/class-plugin.php:1899
 msgid "Shortcode"
 msgstr "Шорткод"
 
 #. translators: %s: the shortcode tag users can place to render the AR buttons.
-#: includes/class-plugin.php:1363
+#: includes/class-plugin.php:1901
 #, php-format
-msgid ""
-"Use the %s shortcode to place the buttons manually — on a product page, or "
-"anywhere else if you name a product."
-msgstr ""
-"Используйте шорткод %s, чтобы разместить кнопки вручную — на странице товара "
-"или где угодно ещё, если укажете товар."
+msgid "Use the %s shortcode to place the buttons manually — on a product page, or anywhere else if you name a product."
+msgstr "Используйте шорткод %s, чтобы разместить кнопки вручную — на странице товара или где угодно ещё, если укажете товар."
 
-#: includes/class-plugin.php:1366
-msgid ""
-"Product to show, so the shortcode also works on pages, posts and templates. "
-"Defaults to the current product."
-msgstr ""
-"Товар для показа, чтобы шорткод работал и на страницах, в записях и "
-"шаблонах. По умолчанию — текущий товар."
+#: includes/class-plugin.php:1904
+msgid "Product to show, so the shortcode also works on pages, posts and templates. Defaults to the current product."
+msgstr "Товар для показа, чтобы шорткод работал и на страницах, в записях и шаблонах. По умолчанию — текущий товар."
 
-#: includes/class-plugin.php:1367
+#: includes/class-plugin.php:1905
 msgid "Button label for this placement."
 msgstr "Надпись на кнопке для этого места."
 
-#: includes/class-plugin.php:1368
+#: includes/class-plugin.php:1906
 msgid "theme, filled or outline."
 msgstr "theme, filled или outline."
 
-#: includes/class-plugin.php:1369
+#: includes/class-plugin.php:1907
 msgid "Accent colour as a hex code, for example #4f39f6."
 msgstr "Акцентный цвет в виде HEX-кода, например #4f39f6."
 
-#: includes/class-plugin.php:1370
+#: includes/class-plugin.php:1908
 msgid "full or auto."
 msgstr "full или auto."
 
-#: includes/class-plugin.php:1371
+#: includes/class-plugin.php:1909
 msgid "yes or no — show the AR icon on the button."
 msgstr "yes или no — показывать значок AR на кнопке."
 
-#: includes/class-plugin.php:1372
+#: includes/class-plugin.php:1910
 msgid "yes or no — show the QR code on desktop."
 msgstr "yes или no — показывать QR-код на компьютере."
 
-#: includes/class-plugin.php:1373
+#: includes/class-plugin.php:1911
 msgid "Heading above the QR code."
 msgstr "Заголовок над QR-кодом."
 
-#: includes/class-plugin.php:1374
+#: includes/class-plugin.php:1912
 msgid "Text below the QR code."
 msgstr "Текст под QR-кодом."
 
-#: includes/class-plugin.php:1376
-msgid ""
-"yes or no — also show the button on a computer, opening the preview in 3D."
+#: includes/class-plugin.php:1914
+msgid "yes or no — also show the button on a computer, opening the preview in 3D."
 msgstr "yes или no — показывать кнопку и на компьютере; она открывает предпросмотр в 3D."
 
-#: includes/class-plugin.php:1377
+#: includes/class-plugin.php:1915
 msgid "yes or no — also show the code on a phone."
 msgstr "yes или no — показывать код и на телефоне."
 
-#: includes/class-plugin.php:1378
+#: includes/class-plugin.php:1916
 msgid "rounded, square, dots or classy."
 msgstr "rounded, square, dots или classy."
 
-#: includes/class-plugin.php:1379
+#: includes/class-plugin.php:1917
 msgid "Displayed size of the code in pixels, 120 to 400."
 msgstr "Отображаемый размер кода в пикселях, от 120 до 400."
 
-#: includes/class-plugin.php:1380
+#: includes/class-plugin.php:1918
 msgid "Colour of the code as a hex value."
 msgstr "Цвет кода в шестнадцатеричном виде."
 
-#: includes/class-plugin.php:1381
+#: includes/class-plugin.php:1919
 msgid "Second hex colour, turning the code into a gradient."
 msgstr "Второй шестнадцатеричный цвет, превращающий код в градиент."
 
-#: includes/class-plugin.php:1382
+#: includes/class-plugin.php:1920
 msgid "Hex colour of the three corner markers."
 msgstr "Шестнадцатеричный цвет трёх угловых меток."
 
-#: includes/class-plugin.php:1383
+#: includes/class-plugin.php:1921
 msgid "Hex colour behind the code, or transparent."
 msgstr "Шестнадцатеричный цвет за кодом или transparent."
 
-#: includes/class-plugin.php:1384
+#: includes/class-plugin.php:1922
 msgid "Image URL for the logo in the middle of the code."
 msgstr "URL изображения логотипа в центре кода."
 
-#: includes/class-plugin.php:1385
+#: includes/class-plugin.php:1923
 msgid "auto, stacked or row."
 msgstr "auto, stacked или row."
 
-#: includes/class-plugin.php:1386
+#: includes/class-plugin.php:1924
 msgid "auto, start, center or end."
 msgstr "auto, start, center или end."
 
-#: includes/class-plugin.php:1387
+#: includes/class-plugin.php:1925
+msgid "popup or inline — the code behind the button, or straight on the page."
+msgstr "popup или inline — код за кнопкой или прямо на странице."
+
+#: includes/class-plugin.php:1926
 msgid "Card background as a hex colour, or transparent."
 msgstr "Фон карточки в шестнадцатеричном виде или transparent."
 
-#: includes/class-plugin.php:1388
+#: includes/class-plugin.php:1927
 msgid "Card text colour as a hex value."
 msgstr "Цвет текста карточки в шестнадцатеричном виде."
 
-#: includes/class-plugin.php:1389
+#: includes/class-plugin.php:1928
 msgid "Card border as a hex colour, or none."
 msgstr "Рамка карточки в шестнадцатеричном виде или none."
 
-#: includes/class-plugin.php:1390
+#: includes/class-plugin.php:1929
 msgid "Card corner radius in pixels, 0 to 32."
 msgstr "Скругление углов карточки в пикселях, от 0 до 32."
 
-#: includes/class-plugin.php:1391
+#: includes/class-plugin.php:1930
 msgid "yes or no — the soft shadow under the card."
 msgstr "yes или no — мягкая тень под карточкой."
 
-#: includes/class-plugin.php:1392
+#: includes/class-plugin.php:1931
 msgid "yes or no — the pulsing ring around the code."
 msgstr "yes или no — пульсирующее кольцо вокруг кода."
 
-#: includes/class-plugin.php:1394
+#: includes/class-plugin.php:1933
 msgid "Text shown when neither AR nor the QR code is available."
 msgstr "Текст, который показывается, когда недоступны ни AR, ни QR-код."
 
-#: includes/class-plugin.php:1395
+#: includes/class-plugin.php:1934
 msgid "Extra CSS classes on the wrapper."
 msgstr "Дополнительные CSS-классы на обёртке."
 
-#: includes/class-plugin.php:1399
+#: includes/class-plugin.php:1938
 msgid "Attribute"
 msgstr "Атрибут"
 
-#: includes/class-plugin.php:1399
+#: includes/class-plugin.php:1938
 msgid "Description"
 msgstr "Описание"
 
-#: includes/class-plugin.php:1405
+#: includes/class-plugin.php:1944
 msgid "Example:"
 msgstr "Пример:"
 
-#: includes/class-plugin.php:1449
+#: includes/class-plugin.php:1992
 msgid "Enable"
 msgstr "Включить"
 
-#: includes/class-plugin.php:1466
+#: includes/class-plugin.php:2009
 msgid "Leave empty to use your theme's own colours."
 msgstr "Оставьте пустым, чтобы использовать цвета вашей темы."
 
-#: includes/class-plugin.php:1497 includes/class-setup-wizard.php:1442
+#: includes/class-plugin.php:2040 includes/class-setup-wizard.php:1503
 msgid "Before the Add to cart button"
 msgstr "Перед кнопкой «Добавить в корзину»"
 
-#: includes/class-plugin.php:1498 includes/class-setup-wizard.php:1443
+#: includes/class-plugin.php:2041 includes/class-setup-wizard.php:1504
 msgid "After the Add to cart button"
 msgstr "После кнопки «Добавить в корзину»"
 
-#: includes/class-plugin.php:1499 includes/class-setup-wizard.php:1444
+#: includes/class-plugin.php:2042 includes/class-setup-wizard.php:1505
 msgid "Product summary (below title)"
 msgstr "Краткое описание товара (под названием)"
 
-#: includes/class-plugin.php:1512
+#: includes/class-plugin.php:2055
 msgid "Follow the theme"
 msgstr "Как в теме"
 
-#: includes/class-plugin.php:1513
+#: includes/class-plugin.php:2056
 msgid "Filled with the accent colour"
 msgstr "Заливка акцентным цветом"
 
-#: includes/class-plugin.php:1514
+#: includes/class-plugin.php:2057
 msgid "Outlined in the accent colour"
 msgstr "Контур акцентным цветом"
 
-#: includes/class-plugin.php:1527
+#: includes/class-plugin.php:2070
 msgid "Full width"
 msgstr "Во всю ширину"
 
-#: includes/class-plugin.php:1528
+#: includes/class-plugin.php:2071
 msgid "Fit the text"
 msgstr "По ширине текста"
 
-#: includes/class-plugin.php:1541
+#: includes/class-plugin.php:2084
 msgid "Rounded"
 msgstr "Скруглённый"
 
-#: includes/class-plugin.php:1542
+#: includes/class-plugin.php:2085
 msgid "Square"
 msgstr "Квадратный"
 
-#: includes/class-plugin.php:1543
+#: includes/class-plugin.php:2086
 msgid "Dots"
 msgstr "Точки"
 
-#: includes/class-plugin.php:1544
+#: includes/class-plugin.php:2087
 msgid "Classy"
 msgstr "Изящный"
 
-#: includes/class-plugin.php:1557
+#: includes/class-plugin.php:2100
 msgid "Automatic — side by side, stacked on narrow screens"
 msgstr "Автоматически — рядом, друг под другом на узких экранах"
 
-#: includes/class-plugin.php:1558
+#: includes/class-plugin.php:2101
 msgid "Always stacked"
 msgstr "Всегда друг под другом"
 
-#: includes/class-plugin.php:1559
+#: includes/class-plugin.php:2102
 msgid "Always side by side"
 msgstr "Всегда рядом"
 
-#: includes/class-plugin.php:1572
+#: includes/class-plugin.php:2115
+msgid "In a popup, behind the button"
+msgstr "Во всплывающем окне, за кнопкой"
+
+#: includes/class-plugin.php:2116
+msgid "Straight on the product page"
+msgstr "Прямо на странице товара"
+
+#: includes/class-plugin.php:2133
 msgid "Follow the layout"
 msgstr "Следовать расположению"
 
-#: includes/class-plugin.php:1573
+#: includes/class-plugin.php:2134
 msgid "Left"
 msgstr "Слева"
 
-#: includes/class-plugin.php:1574
+#: includes/class-plugin.php:2135
 msgid "Centred"
 msgstr "По центру"
 
-#: includes/class-plugin.php:1575
+#: includes/class-plugin.php:2136
 msgid "Right"
 msgstr "Справа"
 
-#: includes/class-plugin.php:1595 includes/class-plugin.php:1641
+#: includes/class-plugin.php:2149
+msgid "Light tilt — the photo itself, for every product"
+msgstr ""
+
+#: includes/class-plugin.php:2150
+msgid "3D model — the artwork's own model, once it has loaded"
+msgstr ""
+
+#: includes/class-plugin.php:2153
+msgid "The 3D model shows the real canvas, edges and all, and costs the visitor a download of a few megabytes in the background. Products without a model, or whose model cannot load, get the light tilt instead."
+msgstr ""
+
+#: includes/class-plugin.php:2171
+msgid "degrees"
+msgstr ""
+
+#. translators: %d: the default tilt in degrees.
+#: includes/class-plugin.php:2174
+#, php-format
+msgid "How far the artwork tilts at most, from 2 to 15 degrees. %d is a calm default."
+msgstr ""
+
+#: includes/class-plugin.php:2192 includes/class-plugin.php:2238
 msgid "pixels"
 msgstr "пикселей"
 
-#: includes/class-plugin.php:1597
+#: includes/class-plugin.php:2194
 msgid "Zero gives a hard-edged card."
 msgstr "Ноль даёт карточку с острыми углами."
 
-#: includes/class-plugin.php:1610
-msgid ""
-"A hex colour, or the word \"transparent\" to drop the card onto the page "
-"itself. Empty means white."
+#: includes/class-plugin.php:2207
+msgid "A hex colour, or the word \"transparent\" to drop the card onto the page itself. Empty means white."
 msgstr "Шестнадцатеричный цвет или слово \"transparent\", чтобы карточка легла прямо на страницу. Пусто означает белый."
 
-#: includes/class-plugin.php:1623
-msgid ""
-"A hex colour, or the word \"none\" for a card without a border. Empty keeps "
-"the default hairline."
+#: includes/class-plugin.php:2220
+msgid "A hex colour, or the word \"none\" for a card without a border. Empty keeps the default hairline."
 msgstr "Шестнадцатеричный цвет или слово \"none\" для карточки без рамки. Пусто сохраняет тонкую линию по умолчанию."
 
-#: includes/class-plugin.php:1643
-msgid ""
-"How large the code appears on screen. On narrow screens it shrinks to fit "
-"regardless."
-msgstr ""
-"Насколько крупным код выводится на экране. На узких экранах он всё равно "
-"уменьшается."
+#: includes/class-plugin.php:2240
+msgid "How large the code appears on screen. On narrow screens it shrinks to fit regardless."
+msgstr "Насколько крупным код выводится на экране. На узких экранах он всё равно уменьшается."
 
-#: includes/class-plugin.php:1656
-msgid ""
-"Leave empty to follow the accent colour under Appearance, which falls back "
-"to black."
-msgstr ""
-"Оставьте пустым, чтобы использовать акцентный цвет из раздела «Оформление», "
-"который по умолчанию чёрный."
+#: includes/class-plugin.php:2253
+msgid "Leave empty to follow the accent colour on the Button tab, which falls back to black."
+msgstr "Оставьте пустым, чтобы использовать акцентный цвет с вкладки «Кнопка», который по умолчанию чёрный."
 
-#: includes/class-plugin.php:1670
-msgid ""
-"A hex colour, or the word \"transparent\" to let the card behind the code "
-"show through. Empty means white."
-msgstr ""
-"Шестнадцатеричный цвет или слово \"transparent\", чтобы просвечивала "
-"карточка за кодом. Пусто — значит белый."
+#: includes/class-plugin.php:2267
+msgid "A hex colour, or the word \"transparent\" to let the card behind the code show through. Empty means white."
+msgstr "Шестнадцатеричный цвет или слово \"transparent\", чтобы просвечивала карточка за кодом. Пусто — значит белый."
 
-#: includes/class-plugin.php:1686
+#: includes/class-plugin.php:2283
 msgid "Choose image"
 msgstr "Выбрать изображение"
 
-#: includes/class-plugin.php:1695
+#: includes/class-plugin.php:2292
 msgid "Use my site logo"
 msgstr "Использовать логотип моего сайта"
 
-#: includes/class-plugin.php:1699
+#: includes/class-plugin.php:2296
 msgid "Remove"
 msgstr "Удалить"
 
-#: includes/class-plugin.php:1700
-msgid ""
-"Optional. A small logo in the middle of the code; error correction is raised "
-"automatically so it still scans. Keep it simple and square — a busy logo "
-"costs scanning reliability."
-msgstr ""
-"Необязательно. Небольшой логотип в центре кода; уровень коррекции ошибок "
-"повышается автоматически, чтобы код по-прежнему считывался. Выбирайте "
-"простой и квадратный — сложный логотип снижает надёжность сканирования."
+#: includes/class-plugin.php:2297
+msgid "Optional. A small logo in the middle of the code; error correction is raised automatically so it still scans. Keep it simple and square — a busy logo costs scanning reliability."
+msgstr "Необязательно. Небольшой логотип в центре кода; уровень коррекции ошибок повышается автоматически, чтобы код по-прежнему считывался. Выбирайте простой и квадратный — сложный логотип снижает надёжность сканирования."
 
-#: includes/class-plugin.php:1729
-msgid ""
-"The background is transparent, so scannability depends on whatever sits "
-"behind the code. Keep that surface light and plain."
-msgstr ""
-"Фон прозрачный, поэтому считываемость зависит от того, что находится за "
-"кодом. Эта поверхность должна быть светлой и однотонной."
+#: includes/class-plugin.php:2326
+msgid "The background is transparent, so scannability depends on whatever sits behind the code. Keep that surface light and plain."
+msgstr "Фон прозрачный, поэтому считываемость зависит от того, что находится за кодом. Эта поверхность должна быть светлой и однотонной."
 
-#: includes/class-plugin.php:1741
-msgid ""
-"This colour combination is too light for many phone cameras to read. Pick a "
-"darker code colour or a lighter background."
-msgstr ""
-"Это сочетание цветов слишком светлое для многих камер телефонов. Выберите "
-"более тёмный цвет кода или более светлый фон."
+#: includes/class-plugin.php:2338
+msgid "This colour combination is too light for many phone cameras to read. Pick a darker code colour or a lighter background."
+msgstr "Это сочетание цветов слишком светлое для многих камер телефонов. Выберите более тёмный цвет кода или более светлый фон."
 
 #: includes/class-product-status.php:126 includes/class-product-status.php:130
 msgid "AR"
@@ -596,11 +669,8 @@ msgid "ArtInAR"
 msgstr "ArtInAR"
 
 #: includes/class-product-status.php:199
-msgid ""
-"This product has an AR preview and shows the “View on your wall” button."
-msgstr ""
-"У этого товара есть AR-предпросмотр, и отображается кнопка «Посмотреть на "
-"своей стене»."
+msgid "This product has an AR preview and shows the “View on your wall” button."
+msgstr "У этого товара есть AR-предпросмотр, и отображается кнопка «Посмотреть на своей стене»."
 
 #: includes/class-product-status.php:200
 msgid "The platform is generating the 3D model for this product."
@@ -611,20 +681,12 @@ msgid "This product is queued for 3D generation on the platform."
 msgstr "Этот товар в очереди на создание 3D-модели на платформе."
 
 #: includes/class-product-status.php:202
-msgid ""
-"3D generation failed for this product. Please retry from your ArtInAR "
-"dashboard."
-msgstr ""
-"Не удалось создать 3D-модель для этого товара. Повторите попытку из панели "
-"управления ArtInAR."
+msgid "3D generation failed for this product. Please retry from your ArtInAR dashboard."
+msgstr "Не удалось создать 3D-модель для этого товара. Повторите попытку из панели управления ArtInAR."
 
 #: includes/class-product-status.php:206
-msgid ""
-"No AR preview yet. Products are converted automatically once your store is "
-"connected — check that this product has an image."
-msgstr ""
-"AR-предпросмотра пока нет. Товары преобразуются автоматически после "
-"подключения магазина — проверьте, есть ли у этого товара изображение."
+msgid "No AR preview yet. Products are converted automatically once your store is connected — check that this product has an image."
+msgstr "AR-предпросмотра пока нет. Товары преобразуются автоматически после подключения магазина — проверьте, есть ли у этого товара изображение."
 
 #: includes/class-product-status.php:227
 msgid "AR ready"
@@ -651,12 +713,8 @@ msgid "Enjoying ArtInAR?"
 msgstr "Нравится ArtInAR?"
 
 #: includes/class-review-request.php:128
-msgid ""
-"If ArtInAR helps sell your art, a quick review helps other galleries and "
-"artists discover it. It only takes a minute."
-msgstr ""
-"Если ArtInAR помогает продавать ваши работы, короткий отзыв поможет другим "
-"галереям и художникам узнать о нём. Это займёт всего минуту."
+msgid "If ArtInAR helps sell your art, a quick review helps other galleries and artists discover it. It only takes a minute."
+msgstr "Если ArtInAR помогает продавать ваши работы, короткий отзыв поможет другим галереям и художникам узнать о нём. Это займёт всего минуту."
 
 #: includes/class-review-request.php:130
 msgid "Leave a review"
@@ -670,122 +728,106 @@ msgstr "Я уже оставил(а)"
 msgid "Maybe later"
 msgstr "Возможно, позже"
 
-#: includes/class-review-request.php:143 includes/class-setup-wizard.php:660
-#: includes/class-setup-wizard.php:1052 includes/class-setup-wizard.php:1674
+#: includes/class-review-request.php:143 includes/class-setup-wizard.php:230
+#: includes/class-setup-wizard.php:721 includes/class-setup-wizard.php:1113
+#: includes/class-setup-wizard.php:1735
 msgid "You are not allowed to do this."
 msgstr "У вас нет прав для выполнения этого действия."
 
-#: includes/class-setup-wizard.php:123 includes/class-setup-wizard.php:124
-#: includes/class-setup-wizard.php:1206
+#: includes/class-setup-wizard.php:130 includes/class-setup-wizard.php:131
+#: includes/class-setup-wizard.php:155 includes/class-setup-wizard.php:1267
 msgid "ArtInAR setup"
 msgstr "Настройка ArtInAR"
 
 #. translators: %s: link to start the setup wizard.
-#: includes/class-setup-wizard.php:187
+#: includes/class-setup-wizard.php:215
 #, php-format
-msgid ""
-"ArtInAR is almost ready. %s to connect your store and start showing artwork "
-"in AR."
-msgstr ""
-"ArtInAR почти готов. %s, чтобы подключить магазин и начать показывать работы "
-"в AR."
+msgid "ArtInAR is almost ready. %s to connect your store and start showing artwork in AR."
+msgstr "ArtInAR почти готов. %s, чтобы подключить магазин и начать показывать работы в AR."
 
-#: includes/class-setup-wizard.php:188
+#: includes/class-setup-wizard.php:216
 msgid "Run the setup wizard"
 msgstr "Запустите мастер настройки"
 
-#: includes/class-setup-wizard.php:293 includes/class-setup-wizard.php:450
+#: includes/class-setup-wizard.php:219 includes/class-setup-wizard.php:1102
+msgid "Dismiss"
+msgstr "Скрыть"
+
+#: includes/class-setup-wizard.php:340 includes/class-setup-wizard.php:547
 msgid "Connect your store first."
 msgstr "Сначала подключите магазин."
 
-#: includes/class-setup-wizard.php:331
-msgid ""
-"That email address does not look valid. Leave it empty to connect without an "
-"account."
-msgstr ""
-"Этот адрес почты выглядит неверным. Оставьте поле пустым, чтобы подключиться "
-"без аккаунта."
+#: includes/class-setup-wizard.php:378
+msgid "That email address does not look valid. Leave it empty to connect without an account."
+msgstr "Этот адрес почты выглядит неверным. Оставьте поле пустым, чтобы подключиться без аккаунта."
 
-#: includes/class-setup-wizard.php:341
+#: includes/class-setup-wizard.php:388
 msgid "WooCommerce must be active to connect."
 msgstr "Для подключения необходимо, чтобы WooCommerce был активен."
 
-#: includes/class-setup-wizard.php:369
+#: includes/class-setup-wizard.php:416
 msgid "Connection failed: the server did not return an access token."
 msgstr "Не удалось подключиться: сервер не вернул токен доступа."
 
-#: includes/class-setup-wizard.php:446
+#: includes/class-setup-wizard.php:517
+msgid "The store was not connected. Please approve the request in WooCommerce to continue."
+msgstr "Магазин не подключён. Подтвердите запрос в WooCommerce, чтобы продолжить."
+
+#: includes/class-setup-wizard.php:848
+msgid "Your store is no longer connected to ArtInAR. Please connect it again."
+msgstr "Ваш магазин больше не подключён к ArtInAR. Подключите его снова."
+
+#: includes/class-setup-wizard.php:543
 msgid "Please enter a valid email address."
 msgstr "Введите корректный адрес электронной почты."
 
 #. translators: %d: HTTP status code.
-#: includes/class-setup-wizard.php:574
+#: includes/class-setup-wizard.php:671
 #, php-format
 msgid "The server returned an error (HTTP %d)."
 msgstr "Сервер вернул ошибку (HTTP %d)."
 
-#: includes/class-setup-wizard.php:608
-msgid "Could not create a WooCommerce API key."
-msgstr "Не удалось создать ключ WooCommerce API."
-
-#: includes/class-setup-wizard.php:687 includes/class-setup-wizard.php:736
+#: includes/class-setup-wizard.php:748 includes/class-setup-wizard.php:797
 msgid "Your store is not connected yet."
 msgstr "Ваш магазин ещё не подключён."
 
-#: includes/class-setup-wizard.php:707
+#: includes/class-setup-wizard.php:768
 msgid "The dashboard login link could not be created."
 msgstr "Не удалось создать ссылку для входа в панель управления."
 
-#: includes/class-setup-wizard.php:730
+#: includes/class-setup-wizard.php:791
 msgid "The ArtInAR status could not be retrieved."
 msgstr "Не удалось получить статус ArtInAR."
 
-#: includes/class-setup-wizard.php:821
+#: includes/class-setup-wizard.php:882
 msgid "No products have AR yet — connect your store to start converting."
-msgstr ""
-"Пока ни у одного товара нет AR — подключите магазин, чтобы начать "
-"преобразование."
+msgstr "Пока ни у одного товара нет AR — подключите магазин, чтобы начать преобразование."
 
-#: includes/class-setup-wizard.php:833
-msgid ""
-"Reading your products is taking longer than expected. If this doesn’t clear "
-"up, reconnect your store from the wizard."
-msgstr ""
-"Чтение ваших товаров занимает больше времени, чем обычно. Если это не "
-"пройдёт, подключите магазин заново из мастера настройки."
+#: includes/class-setup-wizard.php:894
+msgid "Reading your products is taking longer than expected. If this doesn’t clear up, reconnect your store from the wizard."
+msgstr "Чтение ваших товаров занимает больше времени, чем обычно. Если это не пройдёт, подключите магазин заново из мастера настройки."
 
-#: includes/class-setup-wizard.php:834
+#: includes/class-setup-wizard.php:895
 msgid "Your products could not be read."
 msgstr "Не удалось прочитать ваши товары."
 
 #. translators: %d: number of artworks waiting.
-#: includes/class-setup-wizard.php:856
+#: includes/class-setup-wizard.php:917
 #, php-format
-msgid ""
-"%d artwork has been waiting to be converted for a while now. Get in touch so "
-"we can look into it."
-msgid_plural ""
-"%d artworks have been waiting to be converted for a while now. Get in touch "
-"so we can look into it."
-msgstr[0] ""
-"%d работа уже давно ждёт преобразования. Свяжитесь с нами, и мы разберёмся."
-msgstr[1] ""
-"%d работы уже давно ждут преобразования. Свяжитесь с нами, и мы разберёмся."
-msgstr[2] ""
-"%d работ уже давно ждут преобразования. Свяжитесь с нами, и мы разберёмся."
+msgid "%d artwork has been waiting to be converted for a while now. Get in touch so we can look into it."
+msgid_plural "%d artworks have been waiting to be converted for a while now. Get in touch so we can look into it."
+msgstr[0] "%d работа уже давно ждёт преобразования. Свяжитесь с нами, и мы разберёмся."
+msgstr[1] "%d работы уже давно ждут преобразования. Свяжитесь с нами, и мы разберёмся."
+msgstr[2] "%d работ уже давно ждут преобразования. Свяжитесь с нами, и мы разберёмся."
 
 #. translators: %1$d: artworks converted so far. %2$d: total artworks.
-#: includes/class-setup-wizard.php:873
+#: includes/class-setup-wizard.php:934
 #, php-format
-msgid ""
-"Converting your artwork to 3D: %1$d of %2$d done. The AR button appears on "
-"each product as its model is ready."
-msgstr ""
-"Ваши работы преобразуются в 3D: готово %1$d из %2$d. Кнопка AR появляется у "
-"каждого товара, как только его модель готова."
+msgid "Converting your artwork to 3D: %1$d of %2$d done. The AR button appears on each product as its model is ready."
+msgstr "Ваши работы преобразуются в 3D: готово %1$d из %2$d. Кнопка AR появляется у каждого товара, как только его модель готова."
 
 #. translators: %d: number of products.
-#: includes/class-setup-wizard.php:886 includes/class-setup-wizard.php:951
+#: includes/class-setup-wizard.php:947 includes/class-setup-wizard.php:1012
 #, php-format
 msgid "%d product already has an AR preview."
 msgid_plural "%d products already have an AR preview."
@@ -794,450 +836,320 @@ msgstr[1] "%d товара уже имеют AR-предпросмотр."
 msgstr[2] "%d товаров уже имеют AR-предпросмотр."
 
 #. translators: %d: number of products.
-#: includes/class-setup-wizard.php:900
+#: includes/class-setup-wizard.php:961
 #, php-format
-msgid ""
-"%d product has no usable image, so no 3D model could be made. Add a product "
-"image and it is converted automatically."
-msgid_plural ""
-"%d products have no usable image, so no 3D models could be made. Add product "
-"images and they are converted automatically."
-msgstr[0] ""
-"У %d товара нет пригодного изображения, поэтому 3D-модель создать не "
-"удалось. Добавьте изображение товара — он будет преобразован автоматически."
-msgstr[1] ""
-"У %d товаров нет пригодного изображения, поэтому 3D-модели создать не "
-"удалось. Добавьте изображения товаров — они будут преобразованы "
-"автоматически."
-msgstr[2] ""
-"У %d товаров нет пригодного изображения, поэтому 3D-модели создать не "
-"удалось. Добавьте изображения товаров — они будут преобразованы "
-"автоматически."
+msgid "%d product has no usable image, so no 3D model could be made. Add a product image and it is converted automatically."
+msgid_plural "%d products have no usable image, so no 3D models could be made. Add product images and they are converted automatically."
+msgstr[0] "У %d товара нет пригодного изображения, поэтому 3D-модель создать не удалось. Добавьте изображение товара — он будет преобразован автоматически."
+msgstr[1] "У %d товаров нет пригодного изображения, поэтому 3D-модели создать не удалось. Добавьте изображения товаров — они будут преобразованы автоматически."
+msgstr[2] "У %d товаров нет пригодного изображения, поэтому 3D-модели создать не удалось. Добавьте изображения товаров — они будут преобразованы автоматически."
 
 #. translators: %d: number of products.
-#: includes/class-setup-wizard.php:917
+#: includes/class-setup-wizard.php:978
 #, php-format
-msgid ""
-"Converting %d product to 3D did not succeed. Get in touch and we’ll look "
-"into it."
-msgid_plural ""
-"Converting %d products to 3D did not succeed. Get in touch and we’ll look "
-"into it."
-msgstr[0] ""
-"Не удалось преобразовать %d товар в 3D. Свяжитесь с нами, и мы разберёмся."
-msgstr[1] ""
-"Не удалось преобразовать %d товара в 3D. Свяжитесь с нами, и мы разберёмся."
-msgstr[2] ""
-"Не удалось преобразовать %d товаров в 3D. Свяжитесь с нами, и мы разберёмся."
+msgid "Converting %d product to 3D did not succeed. Get in touch and we’ll look into it."
+msgid_plural "Converting %d products to 3D did not succeed. Get in touch and we’ll look into it."
+msgstr[0] "Не удалось преобразовать %d товар в 3D. Свяжитесь с нами, и мы разберёмся."
+msgstr[1] "Не удалось преобразовать %d товара в 3D. Свяжитесь с нами, и мы разберёмся."
+msgstr[2] "Не удалось преобразовать %d товаров в 3D. Свяжитесь с нами, и мы разберёмся."
 
-#: includes/class-setup-wizard.php:935
-msgid ""
-"No products came through from your shop. Check the category selection in the "
-"wizard — with none ticked, every product is included."
-msgstr ""
-"Из вашего магазина не поступило ни одного товара. Проверьте выбор категорий "
-"в мастере настройки — если ничего не отмечено, берутся все товары."
+#: includes/class-setup-wizard.php:996
+msgid "No products came through from your shop. Check the category selection in the wizard — with none ticked, every product is included."
+msgstr "Из вашего магазина не поступило ни одного товара. Проверьте выбор категорий в мастере настройки — если ничего не отмечено, берутся все товары."
 
-#: includes/class-setup-wizard.php:961
-msgid ""
-"Your artwork is being converted to 3D right now. This usually takes a few "
-"minutes; the AR button appears on each product as its model is ready."
-msgstr ""
-"Ваши работы сейчас преобразуются в 3D. Обычно это занимает несколько минут; "
-"кнопка AR появляется у каждого товара, как только его модель готова."
+#: includes/class-setup-wizard.php:1022
+msgid "Your artwork is being converted to 3D right now. This usually takes a few minutes; the AR button appears on each product as its model is ready."
+msgstr "Ваши работы сейчас преобразуются в 3D. Обычно это занимает несколько минут; кнопка AR появляется у каждого товара, как только его модель готова."
 
-#: includes/class-setup-wizard.php:968
-msgid ""
-"No products have AR yet. If you just connected your store, conversion may "
-"still be starting — check again in a few minutes."
-msgstr ""
-"Пока ни у одного товара нет AR. Если вы только что подключили магазин, "
-"преобразование может ещё только начинаться — проверьте снова через несколько "
-"минут."
+#: includes/class-setup-wizard.php:1029
+msgid "No products have AR yet. If you just connected your store, conversion may still be starting — check again in a few minutes."
+msgstr "Пока ни у одного товара нет AR. Если вы только что подключили магазин, преобразование может ещё только начинаться — проверьте снова через несколько минут."
 
 #. translators: %s: plan name, e.g. Demo.
-#: includes/class-setup-wizard.php:1021
+#: includes/class-setup-wizard.php:1082
 #, php-format
 msgid "Your ArtInAR %s plan is full."
 msgstr "Ваш тариф ArtInAR %s заполнен."
 
 #. translators: %1$d: number of products skipped. %2$d: product limit of the current plan.
-#: includes/class-setup-wizard.php:1029
+#: includes/class-setup-wizard.php:1090
 #, php-format
-msgid ""
-"%1$d artwork was not given an AR preview because your plan holds %2$d "
-"products."
-msgid_plural ""
-"%1$d artworks were not given an AR preview because your plan holds %2$d "
-"products."
-msgstr[0] ""
-"%1$d работа не получила AR-предпросмотр, так как ваш тариф вмещает %2$d "
-"товаров."
-msgstr[1] ""
-"%1$d работы не получили AR-предпросмотр, так как ваш тариф вмещает %2$d "
-"товаров."
-msgstr[2] ""
-"%1$d работ не получили AR-предпросмотр, так как ваш тариф вмещает %2$d "
-"товаров."
+msgid "%1$d artwork was not given an AR preview because your plan holds %2$d products."
+msgid_plural "%1$d artworks were not given an AR preview because your plan holds %2$d products."
+msgstr[0] "%1$d работа не получила AR-предпросмотр, так как ваш тариф вмещает %2$d товаров."
+msgstr[1] "%1$d работы не получили AR-предпросмотр, так как ваш тариф вмещает %2$d товаров."
+msgstr[2] "%1$d работ не получили AR-предпросмотр, так как ваш тариф вмещает %2$d товаров."
 
-#: includes/class-setup-wizard.php:1040
+#: includes/class-setup-wizard.php:1101
 msgid "Upgrade your plan"
 msgstr "Повысить тариф"
 
-#: includes/class-setup-wizard.php:1041
-msgid "Dismiss"
-msgstr "Скрыть"
-
-#: includes/class-setup-wizard.php:1194
+#: includes/class-setup-wizard.php:1255
 msgid "Welcome"
 msgstr "Добро пожаловать"
 
-#: includes/class-setup-wizard.php:1195
+#: includes/class-setup-wizard.php:1256
 msgid "Connect"
 msgstr "Подключить"
 
-#: includes/class-setup-wizard.php:1196
-msgid "Display"
-msgstr "Отображение"
-
-#: includes/class-setup-wizard.php:1197
+#: includes/class-setup-wizard.php:1258
 msgid "Done"
 msgstr "Готово"
 
-#: includes/class-setup-wizard.php:1256
+#: includes/class-setup-wizard.php:1317
 msgid "Show your art on your customers’ walls"
 msgstr "Покажите свои работы на стенах ваших покупателей"
 
-#: includes/class-setup-wizard.php:1257
-msgid ""
-"ArtInAR turns your product images into realistic 3D canvases that customers "
-"can preview at true scale in their own room — straight from their phone, no "
-"app required. This wizard connects your store and gets the AR button live."
-msgstr ""
-"ArtInAR превращает изображения ваших товаров в реалистичные 3D-холсты, "
-"которые покупатели могут увидеть в натуральную величину в своей комнате — "
-"прямо с телефона, без установки приложения. Этот мастер подключит ваш "
-"магазин и активирует кнопку AR."
+#: includes/class-setup-wizard.php:1318
+msgid "ArtInAR turns your product images into realistic 3D canvases that customers can preview at true scale in their own room — straight from their phone, no app required. This wizard connects your store and gets the AR button live."
+msgstr "ArtInAR превращает изображения ваших товаров в реалистичные 3D-холсты, которые покупатели могут увидеть в натуральную величину в своей комнате — прямо с телефона, без установки приложения. Этот мастер подключит ваш магазин и активирует кнопку AR."
 
 #. translators: %d: number of artworks the free plan covers.
-#: includes/class-setup-wizard.php:1261
+#: includes/class-setup-wizard.php:1322
 #, php-format
 msgid "Your first %d artworks are free — no account, no credit card."
 msgstr "Первые %d работ бесплатно — без аккаунта и без банковской карты."
 
-#: includes/class-setup-wizard.php:1269
+#: includes/class-setup-wizard.php:1330
 msgid "Connect — link this store in one click and pick which products get AR."
-msgstr ""
-"Подключить — подключите магазин одним щелчком и выберите, каким товарам "
-"добавить AR."
+msgstr "Подключить — подключите магазин одним щелчком и выберите, каким товарам добавить AR."
 
-#: includes/class-setup-wizard.php:1270
+#: includes/class-setup-wizard.php:1331
 msgid "Display — choose where the AR button appears and what it says."
-msgstr ""
-"Отображение — выберите, где появляется кнопка AR и что на ней написано."
+msgstr "Отображение — выберите, где появляется кнопка AR и что на ней написано."
 
-#: includes/class-setup-wizard.php:1271
+#: includes/class-setup-wizard.php:1332
 msgid "Done — watch your artwork turn into 3D; the button goes live by itself."
-msgstr ""
-"Готово — наблюдайте, как ваши работы становятся 3D; кнопка появляется сама."
+msgstr "Готово — наблюдайте, как ваши работы становятся 3D; кнопка появляется сама."
 
-#: includes/class-setup-wizard.php:1273
+#: includes/class-setup-wizard.php:1334
 msgid "Get started"
 msgstr "Начать"
 
-#: includes/class-setup-wizard.php:1285
+#: includes/class-setup-wizard.php:1346
 msgid "Your store is connected"
 msgstr "Ваш магазин подключён"
 
 #. translators: %s: connected email address.
-#: includes/class-setup-wizard.php:1290
+#: includes/class-setup-wizard.php:1351
 #, php-format
 msgid "Connected as %s. You can continue, or reconnect with a different email."
-msgstr ""
-"Подключено как %s. Вы можете продолжить или переподключиться с другой "
-"электронной почтой."
+msgstr "Подключено как %s. Вы можете продолжить или переподключиться с другой электронной почтой."
 
-#: includes/class-setup-wizard.php:1294
-msgid ""
-"Connected without an account. You can continue, or add an email address "
-"below to get access to your dashboard."
-msgstr ""
-"Подключено без аккаунта. Можно продолжить или добавить ниже адрес почты, "
-"чтобы получить доступ к панели."
+#: includes/class-setup-wizard.php:1355
+msgid "Connected without an account. You can continue, or add an email address below to get access to your dashboard."
+msgstr "Подключено без аккаунта. Можно продолжить или добавить ниже адрес почты, чтобы получить доступ к панели."
 
-#: includes/class-setup-wizard.php:1304
+#: includes/class-setup-wizard.php:1365
 msgid "Save and convert these products"
 msgstr "Сохранить и преобразовать эти товары"
 
-#: includes/class-setup-wizard.php:1308
+#: includes/class-setup-wizard.php:1369
 msgid "Continue"
 msgstr "Продолжить"
 
-#: includes/class-setup-wizard.php:1323
+#: includes/class-setup-wizard.php:1384
 msgid "Connect your store"
 msgstr "Подключите ваш магазин"
 
 #. translators: %d: number of artworks the free plan covers.
-#: includes/class-setup-wizard.php:1327
+#: includes/class-setup-wizard.php:1388
 #, php-format
-msgid ""
-"This gives ArtInAR permission to read your product images and write the "
-"finished 3D models back to WooCommerce. Without it there is nothing to "
-"convert. One click sets up the secure connection — no keys to copy, no "
-"account to create and no payment. Your first %d artworks are free."
-msgstr ""
-"Это даёт ArtInAR доступ к чтению изображений ваших товаров и записи готовых "
-"3D-моделей обратно в WooCommerce. Без него преобразовывать нечего. Один "
-"щелчок настраивает защищённое подключение — не нужно копировать ключи, "
-"создавать аккаунт или платить. Первые %d работ бесплатны."
+msgid "This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. WooCommerce will ask you to approve the connection on the next screen, so there are no keys to copy, no account to create and no payment. Your first %d artworks are free."
+msgstr "Это позволяет ArtInAR читать изображения ваших товаров и записывать готовые 3D-модели обратно в WooCommerce. Без этого разрешения конвертировать нечего. На следующем экране WooCommerce попросит подтвердить подключение: не нужно копировать ключи, создавать аккаунт или платить. Ваши первые %d работ бесплатны."
 
-#: includes/class-setup-wizard.php:1333
-msgid ""
-"WooCommerce is not active. Please activate WooCommerce before connecting."
+#: includes/class-setup-wizard.php:1394
+msgid "WooCommerce is not active. Please activate WooCommerce before connecting."
 msgstr "WooCommerce не активен. Активируйте WooCommerce перед подключением."
 
-#: includes/class-setup-wizard.php:1350
-msgid "Connect my store"
-msgstr "Подключить магазин"
+#: includes/class-setup-wizard.php:1411
+msgid "Approve and connect"
+msgstr "Подтвердить и подключить"
 
-#: includes/class-setup-wizard.php:1351
+#: includes/class-setup-wizard.php:1412
 msgid "Skip for now"
 msgstr "Пропустить пока"
 
-#: includes/class-setup-wizard.php:1358
+#: includes/class-setup-wizard.php:1419
 msgid "Optional: add an email address"
 msgstr "Необязательно: добавить адрес электронной почты"
 
-#: includes/class-setup-wizard.php:1359
-msgid ""
-"You only need this to open the ArtInAR dashboard, upload artwork by hand or "
-"move to a paid plan. You can add it whenever you like — nothing is lost by "
-"leaving it empty now."
-msgstr ""
-"Это нужно только для входа в панель ArtInAR, загрузки работ вручную или "
-"перехода на платный план. Вы можете добавить адрес когда угодно — оставив "
-"поле пустым, вы ничего не теряете."
+#: includes/class-setup-wizard.php:1420
+msgid "You only need this to open the ArtInAR dashboard, upload artwork by hand or move to a paid plan. You can add it whenever you like — nothing is lost by leaving it empty now."
+msgstr "Это нужно только для входа в панель ArtInAR, загрузки работ вручную или перехода на платный план. Вы можете добавить адрес когда угодно — оставив поле пустым, вы ничего не теряете."
 
-#: includes/class-setup-wizard.php:1360
+#: includes/class-setup-wizard.php:1421
 msgid "Email address"
 msgstr "Адрес электронной почты"
 
-#: includes/class-setup-wizard.php:1362
+#: includes/class-setup-wizard.php:1423
 msgid "Connect and open my dashboard"
 msgstr "Подключить и открыть панель"
 
-#: includes/class-setup-wizard.php:1384
+#: includes/class-setup-wizard.php:1445
 msgid "Which products should get AR?"
 msgstr "Каким товарам добавить AR?"
 
-#: includes/class-setup-wizard.php:1391
-msgid ""
-"Part of your connection, not a separate step. Save this and the products you "
-"tick are sent to ArtInAR and converted; anything already converted stays as "
-"it is."
-msgstr ""
-"Это часть подключения, а не отдельный шаг. После сохранения отмеченные "
-"товары отправляются в ArtInAR и преобразуются; уже преобразованное остаётся "
-"как есть."
+#: includes/class-setup-wizard.php:1452
+msgid "Part of your connection, not a separate step. Save this and the products you tick are sent to ArtInAR and converted; anything already converted stays as it is."
+msgstr "Это часть подключения, а не отдельный шаг. После сохранения отмеченные товары отправляются в ArtInAR и преобразуются; уже преобразованное остаётся как есть."
 
 #. translators: %d: number of artworks the free plan covers.
-#: includes/class-setup-wizard.php:1394
+#: includes/class-setup-wizard.php:1455
 #, php-format
-msgid ""
-"Part of connecting, not a separate step. The moment your store is linked we "
-"start converting, so this decides what goes first — only the products you "
-"tick are sent to ArtInAR. The free plan covers %d artworks, so this is where "
-"you make sure those go to the work you actually want to show."
-msgstr ""
-"Это часть подключения, а не отдельный шаг. Преобразование начинается сразу "
-"после подключения магазина, поэтому здесь вы решаете, что пойдёт первым: в "
-"ArtInAR отправляются только отмеченные товары. Бесплатный тариф покрывает %d "
-"работ, и здесь вы следите, чтобы они достались тем работам, которые вы "
-"действительно хотите показать."
+msgid "Part of connecting, not a separate step. The moment your store is linked we start converting, so this decides what goes first — only the products you tick are sent to ArtInAR. The free plan covers %d artworks, so this is where you make sure those go to the work you actually want to show."
+msgstr "Это часть подключения, а не отдельный шаг. Преобразование начинается сразу после подключения магазина, поэтому здесь вы решаете, что пойдёт первым: в ArtInAR отправляются только отмеченные товары. Бесплатный тариф покрывает %d работ, и здесь вы следите, чтобы они достались тем работам, которые вы действительно хотите показать."
 
 #. translators: %1$s: product category name. %2$d: number of products in that category.
-#: includes/class-setup-wizard.php:1403
+#: includes/class-setup-wizard.php:1464
 #, php-format
 msgid "%1$s (%2$d products)"
 msgstr "%1$s (%2$d товаров)"
 
 #. translators: %d: maximum number of categories listed.
-#: includes/class-setup-wizard.php:1416
+#: includes/class-setup-wizard.php:1477
 #, php-format
 msgid "Showing the first %d categories."
 msgstr "Показаны первые %d категорий."
 
-#: includes/class-setup-wizard.php:1422
+#: includes/class-setup-wizard.php:1483
 msgid "Tick nothing to convert every product in your store."
 msgstr "Ничего не отмечайте, чтобы преобразовать все товары магазина."
 
-#: includes/class-setup-wizard.php:1447
+#: includes/class-setup-wizard.php:1508
 msgid "How the button appears"
 msgstr "Как отображается кнопка"
 
-#: includes/class-setup-wizard.php:1448
-msgid ""
-"This is about the “View on your wall” button on your product pages: where it "
-"sits and what it says. It has no effect on which artwork gets converted, and "
-"you can change all of it later from the settings page."
-msgstr ""
-"Здесь речь о кнопке «Посмотреть на своей стене» на страницах товаров: где "
-"она стоит и что на ней написано. На то, какие работы преобразуются, это не "
-"влияет, и всё можно изменить позже на странице настроек."
+#: includes/class-setup-wizard.php:1509
+msgid "This is about the “View on your wall” button on your product pages: where it sits and what it says. It has no effect on which artwork gets converted, and you can change all of it later from the settings page."
+msgstr "Здесь речь о кнопке «Посмотреть на своей стене» на страницах товаров: где она стоит и что на ней написано. На то, какие работы преобразуются, это не влияет, и всё можно изменить позже на странице настроек."
 
-#: includes/class-setup-wizard.php:1455
+#: includes/class-setup-wizard.php:1516
 msgid "Automatic display"
 msgstr "Автоматическое отображение"
 
-#: includes/class-setup-wizard.php:1456
+#: includes/class-setup-wizard.php:1517
 msgid "Show the button automatically on product pages"
 msgstr "Показывать кнопку автоматически на страницах товаров"
 
-#: includes/class-setup-wizard.php:1459
+#: includes/class-setup-wizard.php:1520
 msgid "Button position"
 msgstr "Позиция кнопки"
 
-#: includes/class-setup-wizard.php:1469
+#: includes/class-setup-wizard.php:1530
 msgid "Desktop QR code"
 msgstr "QR-код для десктопа"
 
-#: includes/class-setup-wizard.php:1470
+#: includes/class-setup-wizard.php:1531
 msgid "Show a QR code on desktop so visitors can open AR on their phone"
-msgstr ""
-"Показывать QR-код на десктопе, чтобы посетители могли открыть AR на телефоне"
+msgstr "Показывать QR-код на десктопе, чтобы посетители могли открыть AR на телефоне"
 
-#: includes/class-setup-wizard.php:1475
+#: includes/class-setup-wizard.php:1536
 msgid "Save and continue"
 msgstr "Сохранить и продолжить"
 
-#: includes/class-setup-wizard.php:1492
+#: includes/class-setup-wizard.php:1553
 msgid "One step to go"
 msgstr "Остался один шаг"
 
-#: includes/class-setup-wizard.php:1496
+#: includes/class-setup-wizard.php:1557
 msgid "Almost there"
 msgstr "Почти готово"
 
-#: includes/class-setup-wizard.php:1500
+#: includes/class-setup-wizard.php:1561
 msgid "Nearly set up"
 msgstr "Настройка почти завершена"
 
-#: includes/class-setup-wizard.php:1506
+#: includes/class-setup-wizard.php:1567
 msgid "Set up — with artwork left over"
 msgstr "Настроено — но часть работ не вошла"
 
-#: includes/class-setup-wizard.php:1509
+#: includes/class-setup-wizard.php:1570
 msgid "You’re all set"
 msgstr "Всё готово"
 
-#: includes/class-setup-wizard.php:1528
-msgid ""
-"This page shows where your store stands. You can reopen it any time from "
-"Settings → Art In AR."
-msgstr ""
-"На этой странице видно, как обстоят дела у вашего магазина. Её можно открыть "
-"в любой момент через Настройки → Art In AR."
+#: includes/class-setup-wizard.php:1589
+msgid "This page shows where your store stands. You can reopen it any time from Settings → Art In AR."
+msgstr "На этой странице видно, как обстоят дела у вашего магазина. Её можно открыть в любой момент через Настройки → Art In AR."
 
-#: includes/class-setup-wizard.php:1532
+#: includes/class-setup-wizard.php:1593
 msgid "Store connected to ArtInAR."
 msgstr "Магазин подключён к ArtInAR."
 
-#: includes/class-setup-wizard.php:1533
+#: includes/class-setup-wizard.php:1594
 msgid "Store not connected yet — you can connect later from the wizard."
-msgstr ""
-"Магазин ещё не подключён — вы можете подключить его позже из мастера "
-"настройки."
+msgstr "Магазин ещё не подключён — вы можете подключить его позже из мастера настройки."
 
 #. translators: %1$s: plan name. %2$d: products in use. %3$d: product limit.
-#: includes/class-setup-wizard.php:1541
+#: includes/class-setup-wizard.php:1602
 #, php-format
 msgid "%1$s plan — %2$d of %3$d products in use."
 msgstr "Тариф %1$s — используется %2$d из %3$d товаров."
 
-#: includes/class-setup-wizard.php:1553
+#: includes/class-setup-wizard.php:1614
 msgid "Check again"
 msgstr "Проверить снова"
 
 #. translators: %d: number of products skipped.
-#: includes/class-setup-wizard.php:1560
+#: includes/class-setup-wizard.php:1621
 #, php-format
-msgid ""
-"%d artwork could not be added because your plan is full. Upgrade to give it "
-"an AR preview too."
-msgid_plural ""
-"%d artworks could not be added because your plan is full. Upgrade to give "
-"them an AR preview too."
-msgstr[0] ""
-"%d работу не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, "
-"чтобы дать ей AR-предпросмотр."
-msgstr[1] ""
-"%d работы не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, "
-"чтобы дать им AR-предпросмотр."
-msgstr[2] ""
-"%d работ не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, "
-"чтобы дать им AR-предпросмотр."
+msgid "%d artwork could not be added because your plan is full. Upgrade to give it an AR preview too."
+msgid_plural "%d artworks could not be added because your plan is full. Upgrade to give them an AR preview too."
+msgstr[0] "%d работу не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, чтобы дать ей AR-предпросмотр."
+msgstr[1] "%d работы не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, чтобы дать им AR-предпросмотр."
+msgstr[2] "%d работ не удалось добавить, так как ваш тариф заполнен. Повысьте тариф, чтобы дать им AR-предпросмотр."
 
-#: includes/class-setup-wizard.php:1579
+#: includes/class-setup-wizard.php:1640
 msgid "Want to reach your artwork from anywhere?"
 msgstr "Хотите иметь доступ к работам откуда угодно?"
 
-#: includes/class-setup-wizard.php:1580
-msgid ""
-"Add an email address and you can sign in to the ArtInAR dashboard from any "
-"device, upload artwork by hand and move to a bigger plan. Everything you "
-"have now stays as it is."
-msgstr ""
-"Добавьте адрес почты — и вы сможете входить в панель ArtInAR с любого "
-"устройства, загружать работы вручную и перейти на более крупный план. Всё, "
-"что есть сейчас, останется на месте."
+#: includes/class-setup-wizard.php:1641
+msgid "Add an email address and you can sign in to the ArtInAR dashboard from any device, upload artwork by hand and move to a bigger plan. Everything you have now stays as it is."
+msgstr "Добавьте адрес почты — и вы сможете входить в панель ArtInAR с любого устройства, загружать работы вручную и перейти на более крупный план. Всё, что есть сейчас, останется на месте."
 
-#: includes/class-setup-wizard.php:1584
+#: includes/class-setup-wizard.php:1645
 msgid "you@yourgallery.com"
 msgstr "you@yourgallery.com"
 
-#: includes/class-setup-wizard.php:1585
+#: includes/class-setup-wizard.php:1646
 msgid "Add email address"
 msgstr "Добавить адрес эл. почты"
 
-#: includes/class-setup-wizard.php:1600
+#: includes/class-setup-wizard.php:1661
 msgid "Choose your plan"
 msgstr "Выберите тариф"
 
-#: includes/class-setup-wizard.php:1601 includes/class-setup-wizard.php:1603
+#: includes/class-setup-wizard.php:1662 includes/class-setup-wizard.php:1664
 msgid "Open ArtInAR dashboard"
 msgstr "Открыть панель управления ArtInAR"
 
-#: includes/class-setup-wizard.php:1605
+#: includes/class-setup-wizard.php:1666
 msgid "View plans"
 msgstr "Посмотреть тарифы"
 
-#: includes/class-setup-wizard.php:1609
+#: includes/class-setup-wizard.php:1670
 msgid "Go to settings"
 msgstr "Перейти к настройкам"
 
-#: includes/class-setup-wizard.php:1645
+#: includes/class-setup-wizard.php:1706
 msgid "What a paid plan adds"
 msgstr "Что даёт платный тариф"
 
 #. translators: %d: number of artworks the current plan covers.
-#: includes/class-setup-wizard.php:1651
+#: includes/class-setup-wizard.php:1712
 #, php-format
 msgid "Room for your whole collection instead of the first %d works."
 msgstr "Место для всей коллекции, а не только для первых %d работ."
 
-#: includes/class-setup-wizard.php:1655
-msgid ""
-"From the Starter plan up, the ArtInAR credit disappears from the AR preview "
-"page — it becomes entirely yours."
-msgstr ""
-"Начиная с тарифа Starter упоминание ArtInAR исчезает со страницы AR-"
-"предпросмотра — она становится полностью вашей."
+#: includes/class-setup-wizard.php:1716
+msgid "From the Starter plan up, the ArtInAR credit disappears from the AR preview page — it becomes entirely yours."
+msgstr "Начиная с тарифа Starter упоминание ArtInAR исчезает со страницы AR-предпросмотра — она становится полностью вашей."
 
-#: includes/class-setup-wizard.php:1659
+#: includes/class-setup-wizard.php:1720
 msgid "Compare the plans"
 msgstr "Сравнить тарифы"
 
-#: includes/class-setup-wizard.php:1662
+#: includes/class-setup-wizard.php:1723
 msgid "Keep it simple"
 msgstr "Оставить как есть"
 
@@ -1246,9 +1158,7 @@ msgid "ArtInAR — image for the 3D model"
 msgstr "ArtInAR — изображение для 3D-модели"
 
 #: includes/class-source-image.php:112
-msgid ""
-"Pick the photo of the artwork itself. A photo of the artwork hanging in a "
-"room makes for a poor 3D model."
+msgid "Pick the photo of the artwork itself. A photo of the artwork hanging in a room makes for a poor 3D model."
 msgstr "Выберите фотографию самой работы. Снимок работы, висящей в комнате, даёт плохую 3D-модель."
 
 #: includes/class-source-image.php:120
@@ -1277,34 +1187,38 @@ msgstr "3D-модель создаётся заново автоматическ
 msgid "%1$d × %2$d"
 msgstr "%1$d × %2$d"
 
-#: includes/class-plugin.php
-msgid "House style"
-msgstr "Фирменный стиль"
+#~ msgid "Could not create a WooCommerce API key."
+#~ msgstr "Не удалось создать ключ WooCommerce API."
+
+#, php-format
+#~ msgid "This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. One click sets up the secure connection — no keys to copy, no account to create and no payment. Your first %d artworks are free."
+#~ msgstr "Это даёт ArtInAR доступ к чтению изображений ваших товаров и записи готовых 3D-моделей обратно в WooCommerce. Без него преобразовывать нечего. Один щелчок настраивает защищённое подключение — не нужно копировать ключи, создавать аккаунт или платить. Первые %d работ бесплатны."
+
+#~ msgid "Connect my store"
+#~ msgstr "Подключить магазин"
+
+#~ msgid "Or view it in 3D on this screen"
+#~ msgstr "Или посмотрите в 3D на этом экране"
+
+#~ msgid "Opens the same preview page on the computer itself, in 3D, for visitors who do not want to reach for their phone. With the code in a popup this is a link below the code; with the code on the page it is the button."
+#~ msgstr "Открывает ту же страницу предпросмотра на самом компьютере, в 3D, для посетителей, которые не хотят доставать телефон. Если код во всплывающем окне, это ссылка под кодом; если код на странице, это кнопка."
 
 #: includes/class-plugin.php
-msgid "Pick your brand colour and a style. That fills in the colour and card settings below in one go; you can still fine-tune each of them."
-msgstr "Выберите цвет бренда и стиль. Это сразу заполнит настройки цвета и карточки ниже; каждую из них можно затем подправить."
+msgid "Button"
+msgstr "Кнопка"
 
 #: includes/class-plugin.php
-msgid "Brand colour"
-msgstr "Цвет бренда"
+msgid "Phones & desktop"
+msgstr "Телефон и компьютер"
 
 #: includes/class-plugin.php
-msgid "Soft"
-msgstr "Мягкий"
+msgid "Advanced"
+msgstr "Дополнительно"
 
 #: includes/class-plugin.php
-msgid "Minimal"
-msgstr "Минимализм"
+msgid "What visitors see on a phone and on a computer. A phone opens AR itself; a computer cannot, so it shows a code to scan or the artwork in 3D."
+msgstr "Что видят посетители на телефоне и на компьютере. Телефон сам открывает AR; компьютер этого не умеет, поэтому показывает код для сканирования или работу в 3D."
 
 #: includes/class-plugin.php
-msgid "Bold"
-msgstr "Яркий"
-
-#: includes/class-plugin.php
-msgid "Dark"
-msgstr "Тёмный"
-
-#: includes/class-plugin.php
-msgid "Classic"
-msgstr "Классический"
+msgid "Technical settings and what the plugin shares. Most shops never need to change these."
+msgstr "Технические настройки и то, чем делится плагин. Большинству магазинов их никогда не нужно менять."

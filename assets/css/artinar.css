@@ -259,6 +259,129 @@
   --artinar-qr-text:right;
 }
 
+/* The popup that holds the card when the code waits behind the button. The
+   dialog is the surface; the card inside drops its own frame. */
+.art-in-ar-dialog{
+  box-sizing:border-box;
+  width:calc(100vw - 32px);
+  max-width:400px;
+  max-height:calc(100vh - 32px);
+  overflow:auto;
+  margin:auto;
+  padding:32px 24px 24px;
+  border:0;
+  border-radius:var(--artinar-dialog-radius, 12px);
+  background:var(--artinar-dialog-bg, #fff);
+  color:var(--artinar-dialog-text, #111);
+  box-shadow:0 24px 64px rgba(0,0,0,0.28);
+}
+.art-in-ar-dialog::backdrop{
+  background:rgba(0,0,0,0.5);
+}
+.art-in-ar-dialog[open]{
+  animation:artinar-dialog-in .18s ease-out;
+}
+@keyframes artinar-dialog-in{
+  from{ opacity:0; transform:translateY(8px); }
+  to{ opacity:1; transform:none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .art-in-ar-dialog[open]{ animation:none; }
+}
+html:has(.art-in-ar-dialog:modal){
+  overflow:hidden;
+}
+.art-in-ar-dialog-close{
+  position:absolute;
+  top:8px;
+  right:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  min-height:0;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:inherit;
+  opacity:0.6;
+  cursor:pointer;
+  box-shadow:none;
+}
+.art-in-ar-dialog-close:hover,
+.art-in-ar-dialog-close:focus{
+  background:transparent;
+  color:inherit;
+  opacity:1;
+}
+.art-in-ar-dialog-close:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:2px;
+}
+.art-in-ar-dialog-content{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+}
+.art-in-ar-qr--in-dialog{
+  border:0;
+  border-radius:0;
+  padding:0;
+  background:transparent;
+  color:inherit;
+  box-shadow:none;
+}
+/* With the artwork in 3D: the viewer takes the room, the code sits beside it,
+   or below it on a narrow screen. */
+.art-in-ar-dialog--viewer{
+  max-width:980px;
+}
+.art-in-ar-dialog--viewer .art-in-ar-dialog-content{
+  flex-direction:row;
+  align-items:center;
+  gap:24px;
+}
+.art-in-ar-viewer{
+  flex:1 1 auto;
+  min-width:0;
+  width:100%;
+  height:min(70vh, 620px);
+  border:0;
+  border-radius:calc(var(--artinar-dialog-radius, 12px) * 0.75);
+  background:#fff;
+}
+.art-in-ar-dialog--viewer .art-in-ar-qr--in-dialog{
+  flex:0 0 220px;
+}
+.art-in-ar-dialog--viewer-only{
+  max-width:820px;
+}
+@media (max-width: 720px){
+  .art-in-ar-dialog--viewer .art-in-ar-dialog-content{
+    flex-direction:column;
+  }
+  .art-in-ar-viewer{
+    height:min(56vh, 480px);
+  }
+  .art-in-ar-dialog--viewer .art-in-ar-qr--in-dialog{
+    flex:0 0 auto;
+  }
+}
+/* The settings screen shows the popup opened, in the flow of the page. */
+.art-in-ar-dialog--static{
+  position:relative;
+  margin:12px 0 0;
+  max-height:none;
+  box-shadow:0 0 0 1px rgba(0,0,0,0.10), 0 8px 24px rgba(0,0,0,0.10);
+  animation:none;
+}
+.art-in-ar-dialog--static .art-in-ar-dialog-close{
+  pointer-events:none;
+}
+
 /* Model Viewer Custom Button Styles */
 .artinar-ar-button {
   background-color: #000;
@@ -297,4 +420,17 @@ model-viewer[ar-status='hidden'] .artinar-ar-button {
 .artinar-ar-button:focus-visible {
   outline: 2px solid #000;
   outline-offset: 2px;
+}
+
+/* The optional credit under the button: small and quiet, never competing with it. */
+.art-in-ar-credit {
+	margin: 6px 0 0;
+	font-size: 11px;
+	line-height: 1.4;
+	opacity: 0.6;
+}
+.art-in-ar-credit a {
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
 }

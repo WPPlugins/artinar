@@ -25,6 +25,13 @@
 
 	var QR_LAYOUTS = ['auto', 'stacked', 'row'];
 	var QR_ALIGNMENTS = ['auto', 'start', 'center', 'end'];
+	var QR_DISPLAYS = ['popup', 'inline'];
+
+	var CLOSE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+	// Without a native modal dialog there is no focus trap and no Escape, so
+	// such a browser gets the card on the page instead.
+	var SUPPORTS_DIALOG = typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal === 'function';
 
 	// Corner radius of the card, in CSS pixels. Zero is a deliberate choice
 	// (a hard-edged card), so it has to stay reachable.
@@ -115,8 +122,12 @@
 			qrPulse: readBool(container, 'qr-pulse', config.qrPulse, true),
 			qrLayout: readChoice(container, 'qr-layout', config.qrLayout, QR_LAYOUTS, 'auto'),
 			qrAlign: readChoice(container, 'qr-align', config.qrAlign, QR_ALIGNMENTS, 'auto'),
+			qrDisplay: readChoice(container, 'qr-display', config.qrDisplay, QR_DISPLAYS, 'popup'),
+			// The settings screen shows the popup opened, in the flow of the page.
+			qrOpen: container.getAttribute('data-qr-open') === '1',
 			desktopButton: readBool(container, 'desktop-button', config.desktopButton),
 			mobileQR: readBool(container, 'mobile-qr', config.mobileQR),
+			directAr: readBool(container, 'direct-ar', config.directAr, true),
 			style: readChoice(container, 'style', config.buttonStyle, STYLES, 'theme'),
 			width: readChoice(container, 'width', config.buttonWidth, WIDTHS, 'full'),
 			accent: readText(container, 'color', config.accentColor, ''),
@@ -143,6 +154,170 @@
 		});
 
 		return map;
+	}
+
+	/**
+	 * Tag a preview link with where the visit came from: the button, the QR code
+	 * or the 3D viewer. The platform counts visits per source.
+	 */
+	function withSource(url, source, extra) {
+		try {
+			var parsed = new URL(url, window.location.href);
+			parsed.searchParams.set('src', source);
+			Object.keys(extra || {}).forEach(function (key) {
+				parsed.searchParams.set(key, extra[key]);
+			});
+			return parsed.toString();
+		} catch (e) {
+			return url;
+		}
+	}
+
+	/**
+	 * The short code at the end of a preview link, which identifies the artwork
+	 * to the platform.
+	 */
+	function codeOf(url) {
+		try {
+			var segments = new URL(url, window.location.href).pathname.split('/').filter(Boolean);
+			var code = segments[segments.length - 1] || '';
+			return /^[A-Za-z0-9]{3,16}$/.test(code) ? code : '';
+		} catch (e) {
+			return '';
+		}
+	}
+
+	/**
+	 * Count what a visitor did with the button. A beacon, because a click often
+	 * leaves the page right away; and plain text, so the browser sends it without
+	 * asking the platform first. Counting never gets in the visitor's way.
+	 */
+	function report(url, event) {
+		var code = codeOf(url);
+		if (!code || !config.eventsUrl || !navigator.sendBeacon) return;
+		try {
+			navigator.sendBeacon(config.eventsUrl, new Blob([JSON.stringify({ c: code, e: event })], { type: 'text/plain' }));
+		} catch (e) {
+			/* Ignore: the button works without the count. */
+		}
+	}
+
+	/**
+	 * Remember in this browser when this artwork was last seen or opened, and say
+	 * whether that is the first time in 30 days. That turns page views into
+	 * visitors, so the dashboard can compare how often visitors buy with and
+	 * without a 3D view. Stays in the visitor's own browser; only the count is sent.
+	 */
+	function rememberFirst(key, product) {
+		try {
+			var list = JSON.parse(window.localStorage.getItem(key) || '{}');
+			var now = Date.now();
+			Object.keys(list).forEach(function (id) {
+				if (now - list[id] > 2592e6) delete list[id];
+			});
+			var first = !list[product];
+			list[product] = now;
+			window.localStorage.setItem(key, JSON.stringify(list));
+			return first;
+		} catch (e) {
+			/* Private mode or storage switched off: count nothing extra. */
+			return false;
+		}
+	}
+
+	/**
+	 * Remember that the artwork was opened in 3D or AR, so the order confirmation
+	 * page can tell whether a sale followed a 3D view.
+	 */
+	function rememberViewed(container) {
+		var product = container.getAttribute('data-product') || '';
+		if (!config.trackSales || !/^\d+$/.test(product)) return;
+		if (rememberFirst('artinar_viewed', product)) {
+			report(container.getAttribute('data-preview') || '', 'viewer');
+		}
+	}
+
+	/**
+	 * Remember that the visitor saw the button, so a sale without a 3D view
+	 * counts towards the comparison.
+	 */
+	function rememberSeen(container, url) {
+		var product = container.getAttribute('data-product') || '';
+		if (!config.trackSales || !/^\d+$/.test(product)) return;
+		if (rememberFirst('artinar_seen', product)) {
+			report(url, 'visitor');
+		}
+	}
+
+	// Each artwork counts as seen once per page view, also when a variation
+	// switch rebuilds its button.
+	var seen = {};
+
+	function reportWhenSeen(container) {
+		if (typeof IntersectionObserver === 'undefined') return;
+		var observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (!entry.isIntersecting) return;
+				observer.disconnect();
+				var url = container.getAttribute('data-preview') || '';
+				var code = codeOf(url);
+				if (!code || seen[code]) return;
+				seen[code] = true;
+				report(url, 'impression');
+				rememberSeen(container, url);
+			});
+		}, { threshold: 0.5 });
+		observer.observe(container);
+	}
+
+	/**
+	 * The GLB and USDZ files of the artwork, from "glb|usdz".
+	 */
+	function readModels(raw) {
+		var parts = (raw || '').split('|');
+		var decode = function (value) {
+			try {
+				return decodeURIComponent(value || '');
+			} catch (e) {
+				return '';
+			}
+		};
+		var glb = decode(parts[0]);
+		var usdz = decode(parts[1]);
+		return {
+			glb: /^https:\/\//.test(glb) ? glb : '',
+			usdz: /^https:\/\//.test(usdz) ? usdz : ''
+		};
+	}
+
+	/**
+	 * Put the artwork on the wall with the phone's own AR viewer, without the
+	 * preview page in between. On an iPhone that is Quick Look, which needs a
+	 * link with an image in it; on Android it is Scene Viewer, which falls back
+	 * to the preview page when it is not installed. The scale stays locked: the
+	 * artwork has its real size, and pinching would only make that a lie.
+	 */
+	function openDirectAr(models, device, fallbackUrl, title) {
+		if (device.isIOS && models.usdz) {
+			var anchor = document.createElement('a');
+			anchor.setAttribute('rel', 'ar');
+			anchor.href = models.usdz + '#allowsContentScaling=0';
+			anchor.appendChild(document.createElement('img'));
+			document.body.appendChild(anchor);
+			anchor.click();
+			anchor.remove();
+			return true;
+		}
+		if (device.isAndroid && models.glb) {
+			var params = 'file=' + encodeURIComponent(models.glb) +
+				'&mode=ar_preferred&resizable=false&enable_vertical_placement=true' +
+				(title ? '&title=' + encodeURIComponent(title) : '');
+			window.location.href = 'intent://arvr.google.com/scene-viewer/1.0?' + params +
+				'#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;' +
+				'S.browser_fallback_url=' + encodeURIComponent(fallbackUrl) + ';end;';
+			return true;
+		}
+		return false;
 	}
 
 	function createButton(url, settings) {
@@ -291,11 +466,17 @@
 	 * classes the stylesheet reads. Anything left empty is simply not set, so
 	 * the stylesheet's own default applies.
 	 */
-	function applyCardStyling(wrap, settings) {
+	function applyCardStyling(wrap, settings, inDialog) {
 		var classes = ['art-in-ar-qr'];
 
 		if (settings.qrLayout && settings.qrLayout !== 'auto') {
 			classes.push('art-in-ar-qr--' + settings.qrLayout);
+		} else if (inDialog) {
+			// A popup is a narrow column, whatever the width of the screen.
+			classes.push('art-in-ar-qr--stacked');
+		}
+		if (inDialog) {
+			classes.push('art-in-ar-qr--in-dialog');
 		}
 		if (settings.qrAlign && settings.qrAlign !== 'auto') {
 			classes.push('art-in-ar-qr--align-' + settings.qrAlign);
@@ -323,9 +504,9 @@
 		}
 	}
 
-	function buildQRCard(url, settings) {
+	function buildQRCard(url, settings, inDialog) {
 		var wrap = document.createElement('div');
-		applyCardStyling(wrap, settings);
+		applyCardStyling(wrap, settings, inDialog);
 
 		var body = document.createElement('div');
 		body.className = 'art-in-ar-qr-body';
@@ -368,11 +549,96 @@
 		return wrap;
 	}
 
+	/**
+	 * The popup that holds the QR card. The dialog is the surface, so it takes
+	 * over the card's background, text colour and corners; the card inside is
+	 * drawn without its own frame. The code itself is only drawn on first open.
+	 */
+	function buildQRDialog(url, settings, withQR) {
+		var dialog = document.createElement('dialog');
+		dialog.className = 'art-in-ar-dialog art-in-ar-dialog--viewer' + (withQR === false ? ' art-in-ar-dialog--viewer-only' : '');
+		dialog.setAttribute('aria-label', settings.qrTitle || settings.buttonText || '');
+
+		if (settings.qrCardBackground && settings.qrCardBackground !== 'transparent') {
+			dialog.style.setProperty('--artinar-dialog-bg', settings.qrCardBackground);
+		}
+		if (settings.qrCardText) {
+			dialog.style.setProperty('--artinar-dialog-text', settings.qrCardText);
+		}
+		if (typeof settings.qrCardRadius === 'number') {
+			dialog.style.setProperty('--artinar-dialog-radius', settings.qrCardRadius + 'px');
+		}
+
+		var close = document.createElement('button');
+		close.type = 'button';
+		close.className = 'art-in-ar-dialog-close';
+		close.setAttribute('aria-label', config.closeLabel || 'Close');
+		close.innerHTML = CLOSE_ICON;
+		close.addEventListener('click', function () {
+			dialog.close();
+		});
+		dialog.appendChild(close);
+
+		var content = document.createElement('div');
+		content.className = 'art-in-ar-dialog-content';
+		dialog.appendChild(content);
+
+		var filled = false;
+		dialog.__artinarFill = function () {
+			if (filled) return;
+			filled = true;
+			// The artwork in 3D on this screen, so nobody has to reach for a
+			// phone just to see it; the code next to it is for their own wall.
+			var viewer = document.createElement('iframe');
+			viewer.className = 'art-in-ar-viewer';
+			viewer.src = withSource(url, 'viewer', { embed: '1' });
+			viewer.title = config.viewerLabel || 'The artwork in 3D';
+			viewer.setAttribute('allow', 'xr-spatial-tracking; fullscreen');
+			viewer.setAttribute('loading', 'lazy');
+			content.appendChild(viewer);
+			if (withQR !== false) {
+				content.appendChild(buildQRCard(withSource(url, 'qr'), settings, true));
+			}
+		};
+
+		// A click on the backdrop lands on the dialog element itself.
+		dialog.addEventListener('click', function (event) {
+			if (event.target === dialog) dialog.close();
+		});
+
+		return dialog;
+	}
+
+	/**
+	 * The desktop button in popup mode. It stays a real link to the preview
+	 * page, so opening it in a new tab still leads somewhere useful.
+	 */
+	function createDialogButton(url, settings, dialog, container) {
+		var button = createButton(url, settings);
+		button.setAttribute('aria-haspopup', 'dialog');
+
+		button.addEventListener('click', function (event) {
+			if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+			event.preventDefault();
+			dialog.__artinarFill();
+			if (!dialog.open) {
+				dialog.showModal();
+				report(url, 'open_3d');
+				rememberViewed(container);
+			}
+		});
+
+		return button;
+	}
+
 	function detectDevice() {
 		var ua = navigator.userAgent || '';
 		return {
 			isIOS: /iPad|iPhone|iPod/.test(ua) && !window.MSStream,
-			isAndroid: /android/i.test(ua)
+			isAndroid: /android/i.test(ua),
+			// The browsers inside Instagram, Facebook and the like cannot open AR;
+			// the preview page knows how to lead the visitor out of them.
+			isInApp: /FBAN|FBAV|Instagram|Line\/|LinkedInApp|Pinterest|Snapchat|TikTok|Twitter/i.test(ua)
 		};
 	}
 
@@ -406,6 +672,8 @@
 		if (oldBtn) oldBtn.remove();
 		var oldQR = container.querySelector('.art-in-ar-qr');
 		if (oldQR) oldQR.remove();
+		var oldDialog = container.querySelector('.art-in-ar-dialog');
+		if (oldDialog) oldDialog.remove();
 
 		if (!isSafeUrl(previewUrl)) {
 			message.textContent = '';
@@ -422,12 +690,52 @@
 		var showButton = isPhone || settings.desktopButton;
 		var showQR = isPhone ? settings.mobileQR : settings.enableQR;
 
-		if (showButton) {
-			container.insertBefore(createButton(previewUrl, settings), container.firstChild);
+		if (showButton || showQR) {
+			reportWhenSeen(container);
+		}
+
+		// On a computer the code can wait behind the button, so the product
+		// page stays calm until a visitor asks for it.
+		if (!isPhone && showQR && settings.qrDisplay === 'popup' && SUPPORTS_DIALOG) {
+			var dialog = buildQRDialog(previewUrl, settings, true);
+			container.insertBefore(createDialogButton(previewUrl, settings, dialog, container), container.firstChild);
+			container.appendChild(dialog);
+
+			if (settings.qrOpen) {
+				dialog.classList.add('art-in-ar-dialog--static');
+				dialog.__artinarFill();
+				// Not show(): that would pull the focus out of the field being edited.
+				dialog.setAttribute('open', '');
+			}
+
+			message.textContent = '';
+			return;
+		}
+
+		if (showButton && !isPhone && SUPPORTS_DIALOG) {
+			// The code is already on the page; the button opens the artwork in 3D.
+			var viewerDialog = buildQRDialog(previewUrl, settings, false);
+			container.insertBefore(createDialogButton(previewUrl, settings, viewerDialog, container), container.firstChild);
+			container.appendChild(viewerDialog);
+		} else if (showButton) {
+			var button = createButton(withSource(previewUrl, 'button'), settings);
+			var models = readModels(container.getAttribute('data-models'));
+			button.addEventListener('click', function (event) {
+				if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+				// Direct AR or the preview page: either way the visitor sees the artwork.
+				rememberViewed(container);
+				if (!isPhone || !settings.directAr || device.isInApp) return;
+				var title = document.title || '';
+				if (openDirectAr(models, device, button.href, title)) {
+					event.preventDefault();
+					report(previewUrl, 'open_ar');
+				}
+			});
+			container.insertBefore(button, container.firstChild);
 		}
 
 		if (showQR) {
-			container.appendChild(buildQRCard(previewUrl, settings));
+			container.appendChild(buildQRCard(withSource(previewUrl, 'qr'), settings));
 		}
 
 		message.textContent = showButton || showQR ? '' : settings.fallbackText;
@@ -461,14 +769,27 @@
 
 			container.__artinarBound = true;
 			var originalPreview = container.getAttribute('data-preview') || '';
+			var originalModels = container.getAttribute('data-models') || '';
+			var variationModels = {};
+			(container.getAttribute('data-variation-models') || '').split(',').forEach(function (pair) {
+				var separator = pair.indexOf(':');
+				if (separator === -1) return;
+				try {
+					variationModels[pair.slice(0, separator)] = decodeURIComponent(pair.slice(separator + 1));
+				} catch (e) {
+					/* Skip a malformed pair: that size falls back to the preview page. */
+				}
+			});
 
 			$form.on('found_variation', function (event, variation) {
 				container.setAttribute('data-preview', variations[variation.variation_id] || originalPreview);
+				container.setAttribute('data-models', variationModels[variation.variation_id] || '');
 				reinitContainer(container);
 			});
 
 			$form.on('reset_data', function () {
 				container.setAttribute('data-preview', originalPreview);
+				container.setAttribute('data-models', originalModels);
 				reinitContainer(container);
 			});
 		});
