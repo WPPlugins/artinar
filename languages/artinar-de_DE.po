@@ -280,15 +280,15 @@ msgstr "AR-Symbol auf der Schaltfläche anzeigen"
 
 #: includes/class-plugin.php:1603 includes/class-plugin.php:1612
 msgid "Living product image"
-msgstr ""
+msgstr "Lebendiges Produktbild"
 
 #: includes/class-plugin.php:1605
 msgid "Brings the main product photo to life on a computer: as the mouse moves over it, the artwork tilts gently towards it and catches the light, and settles back when the mouse leaves. The photo loads as usual first; the effect only starts once the page has finished loading. Phones, tablets and visitors who ask their system for less motion keep the plain photo."
-msgstr ""
+msgstr "Erweckt das Hauptproduktfoto auf dem Computer zum Leben: Wenn sich die Maus darüber bewegt, neigt sich das Kunstwerk sanft zu ihr hin und fängt das Licht ein; verlässt die Maus das Bild, kehrt es in Ruhe zurück. Das Foto lädt zuerst wie gewohnt; der Effekt startet erst, wenn die Seite fertig geladen ist. Smartphones, Tablets und Besucher, die in ihrem System weniger Bewegung wünschen, sehen das normale Foto."
 
 #: includes/class-plugin.php:1619
 msgid "Off unless you switch it on."
-msgstr ""
+msgstr "Aus, bis Sie es einschalten."
 
 #: includes/class-plugin.php:1624 includes/class-setup-wizard.php:1257
 msgid "Display"
@@ -296,17 +296,17 @@ msgstr "Anzeige"
 
 #: includes/class-plugin.php:1632
 msgid "Strength"
-msgstr ""
+msgstr "Stärke"
 
 #: includes/class-plugin.php:1640
 msgid "Image selector"
-msgstr ""
+msgstr "Bild-Selektor"
 
 #. translators: %s: the HTML attribute a theme can put on its own image container.
 #: includes/class-plugin.php:1649
 #, php-format
 msgid "Optional. The CSS selector of the main product image; the first match is used. Empty means the standard WooCommerce product gallery. A theme can also put %s on its own image container instead."
-msgstr ""
+msgstr "Optional. Der CSS-Selektor des Hauptproduktbilds; der erste Treffer wird verwendet. Leer bedeutet die normale WooCommerce-Produktgalerie. Ein Theme kann stattdessen auch %s an seinen eigenen Bildcontainer setzen."
 
 #: includes/class-plugin.php:1662
 msgid "Art In AR"
@@ -588,25 +588,25 @@ msgstr "Rechts"
 
 #: includes/class-plugin.php:2149
 msgid "Light tilt — the photo itself, for every product"
-msgstr ""
+msgstr "Leichte Neigung – das Foto selbst, für jedes Produkt"
 
 #: includes/class-plugin.php:2150
 msgid "3D model — the artwork's own model, once it has loaded"
-msgstr ""
+msgstr "3D-Modell – das eigene Modell des Kunstwerks, sobald es geladen ist"
 
 #: includes/class-plugin.php:2153
 msgid "The 3D model shows the real canvas, edges and all, and costs the visitor a download of a few megabytes in the background. Products without a model, or whose model cannot load, get the light tilt instead."
-msgstr ""
+msgstr "Das 3D-Modell zeigt die echte Leinwand samt Kanten und kostet den Besucher im Hintergrund einen Download von einigen Megabyte. Produkte ohne Modell oder deren Modell nicht laden kann, erhalten stattdessen die leichte Neigung."
 
 #: includes/class-plugin.php:2171
 msgid "degrees"
-msgstr ""
+msgstr "Grad"
 
 #. translators: %d: the default tilt in degrees.
 #: includes/class-plugin.php:2174
 #, php-format
 msgid "How far the artwork tilts at most, from 2 to 15 degrees. %d is a calm default."
-msgstr ""
+msgstr "Wie weit sich das Kunstwerk höchstens neigt, von 2 bis 15 Grad. %d ist ein ruhiger Standardwert."
 
 #: includes/class-plugin.php:2192 includes/class-plugin.php:2238
 msgid "pixels"
@@ -1181,22 +1181,6 @@ msgstr "Das 3D-Modell wird automatisch neu erstellt, nachdem du das Produkt aktu
 msgid "%1$d × %2$d"
 msgstr "%1$d × %2$d"
 
-#~ msgid "Could not create a WooCommerce API key."
-#~ msgstr "Es konnte kein WooCommerce API-Schlüssel erstellt werden."
-
-#, php-format
-#~ msgid "This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. One click sets up the secure connection — no keys to copy, no account to create and no payment. Your first %d artworks are free."
-#~ msgstr "Damit erhält ArtInAR die Erlaubnis, Ihre Produktbilder zu lesen und die fertigen 3D-Modelle zurück in WooCommerce zu schreiben. Ohne das gibt es nichts umzuwandeln. Ein Klick richtet die sichere Verbindung ein — keine Schlüssel zum Kopieren, kein Konto und keine Zahlung. Ihre ersten %d Kunstwerke sind kostenlos."
-
-#~ msgid "Connect my store"
-#~ msgstr "Shop verbinden"
-
-#~ msgid "Or view it in 3D on this screen"
-#~ msgstr "Oder in 3D auf diesem Bildschirm ansehen"
-
-#~ msgid "Opens the same preview page on the computer itself, in 3D, for visitors who do not want to reach for their phone. With the code in a popup this is a link below the code; with the code on the page it is the button."
-#~ msgstr "Öffnet dieselbe Vorschauseite auf dem Computer selbst, in 3D, für Besucher, die nicht zum Handy greifen möchten. Mit dem Code im Popup ist dies ein Link unter dem Code; mit dem Code auf der Seite ist es der Button."
-
 #: includes/class-plugin.php
 msgid "Button"
 msgstr "Button"
@@ -1216,3 +1200,120 @@ msgstr "Was Besucher auf einem Smartphone und auf einem Computer sehen. Ein Smar
 #: includes/class-plugin.php
 msgid "Technical settings and what the plugin shares. Most shops never need to change these."
 msgstr "Technische Einstellungen und was das Plugin teilt. Die meisten Shops müssen hier nie etwas ändern."
+
+#: includes/class-first-model.php
+msgid "Your artwork is ready in 3D"
+msgstr "Dein Kunstwerk ist in 3D bereit"
+
+#. translators: %s: product name.
+#: includes/class-first-model.php
+#, php-format
+msgid "Scan the code with your phone and hang “%s” on your own wall — exactly what your visitors will see."
+msgstr "Scanne den Code mit deinem Handy und häng „%s“ an deine eigene Wand – genau das, was deine Besucher sehen."
+
+#: includes/class-first-model.php
+msgid "View in 3D on this computer"
+msgstr "In 3D auf diesem Computer ansehen"
+
+#: includes/class-first-model.php
+msgid "See it in your shop"
+msgstr "Im Shop ansehen"
+
+#: includes/class-first-model.php
+msgid "Done, I’ve seen it"
+msgstr "Fertig, ich habe es gesehen"
+
+#: includes/class-first-model.php
+msgid "This page refreshes by itself until your first artwork is ready."
+msgstr "Diese Seite aktualisiert sich selbst, bis dein erstes Kunstwerk bereit ist."
+
+#. translators: %s: email address.
+#: includes/class-first-model.php
+#, php-format
+msgid "Thanks! We’ll let you know at %s when visitors view your artwork in 3D."
+msgstr "Danke! Wir informieren dich unter %s, wenn Besucher dein Kunstwerk in 3D ansehen."
+
+#: includes/class-first-model.php
+msgid "Email me"
+msgstr "Schreib mir"
+
+#: includes/class-first-model.php
+msgid "Want to know when visitors hang it on their wall?"
+msgstr "Möchtest du wissen, wann Besucher es an ihre Wand hängen?"
+
+#: includes/class-first-model.php
+msgid "Leave your email address and we’ll tell you when visitors view your artwork in 3D. You can then also sign in to the ArtInAR dashboard from anywhere."
+msgstr "Hinterlasse deine E-Mail-Adresse, dann sagen wir dir, wenn Besucher dein Kunstwerk in 3D ansehen. Außerdem kannst du dich dann von überall im ArtInAR-Dashboard anmelden."
+
+#: includes/class-product-status.php
+msgid "Your plan is full, so this artwork has no AR button. Upgrade to give it one."
+msgstr "Dein Tarif ist voll, deshalb hat dieses Kunstwerk keinen AR-Button. Mit einem Upgrade bekommt es einen."
+
+#: includes/class-product-status.php
+msgid "Bigger plan needed"
+msgstr "Größerer Tarif nötig"
+
+#: includes/class-product-status.php
+msgid "This artwork falls outside your ArtInAR plan, so it has no AR button. Upgrade, or choose in your ArtInAR dashboard which artworks get 3D."
+msgstr "Dieses Kunstwerk liegt außerhalb deines ArtInAR-Tarifs und hat daher keinen AR-Button. Mach ein Upgrade oder wähle im ArtInAR-Dashboard, welche Werke in 3D erscheinen."
+
+#: includes/class-product-status.php
+msgid "The shop has no size for this artwork, so it was estimated from the photo. Enter the real size for a true-to-scale AR view."
+msgstr "Im Shop ist für dieses Kunstwerk keine Größe angegeben, daher wurde sie anhand des Fotos geschätzt. Gib die echte Größe ein für AR in Originalgröße."
+
+#. translators: %s: estimated size, e.g. 60 × 80 cm.
+#: includes/class-product-status.php
+#, php-format
+msgid "Estimated: %s"
+msgstr "Geschätzt: %s"
+
+#: includes/class-product-status.php
+msgid "Estimated size"
+msgstr "Geschätzte Größe"
+
+#. translators: %s: estimated size, e.g. 60 × 80 cm.
+#: includes/class-product-status.php
+#, php-format
+msgid "Size estimated from the photo: %s"
+msgstr "Größe anhand des Fotos geschätzt: %s"
+
+#. translators: 1: WooCommerce field for the width, e.g. Width. 2: field for the height, e.g. Height.
+#: includes/class-product-status.php
+#, php-format
+msgid "For a true-to-scale view, enter the real size under Product data → Shipping → Dimensions: “%1$s” for the width and “%2$s” for the height. The AR view updates by itself after saving."
+msgstr "Für die Originalgröße gib die echte Größe unter Produktdaten → Versand → Abmessungen ein: „%1$s“ für die Breite und „%2$s“ für die Höhe. Die AR-Ansicht passt sich nach dem Speichern von selbst an."
+
+#: includes/class-product-status.php
+msgid "The size of this artwork was estimated from the photo. Enter the real size under Product data → Shipping → Dimensions for a true-to-scale view."
+msgstr "Die Größe dieses Kunstwerks wurde anhand des Fotos geschätzt. Gib die echte Größe unter Produktdaten → Versand → Abmessungen ein, für Originalgröße."
+
+#: includes/class-product-status.php
+msgctxt "WooCommerce dimension field"
+msgid "Length"
+msgstr "Länge"
+
+#: includes/class-product-status.php
+msgctxt "WooCommerce dimension field"
+msgid "Width"
+msgstr "Breite"
+
+#: includes/class-product-status.php
+msgctxt "WooCommerce dimension field"
+msgid "Height"
+msgstr "Höhe"
+
+#~ msgid "Could not create a WooCommerce API key."
+#~ msgstr "Es konnte kein WooCommerce API-Schlüssel erstellt werden."
+
+#, php-format
+#~ msgid "This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. One click sets up the secure connection — no keys to copy, no account to create and no payment. Your first %d artworks are free."
+#~ msgstr "Damit erhält ArtInAR die Erlaubnis, Ihre Produktbilder zu lesen und die fertigen 3D-Modelle zurück in WooCommerce zu schreiben. Ohne das gibt es nichts umzuwandeln. Ein Klick richtet die sichere Verbindung ein — keine Schlüssel zum Kopieren, kein Konto und keine Zahlung. Ihre ersten %d Kunstwerke sind kostenlos."
+
+#~ msgid "Connect my store"
+#~ msgstr "Shop verbinden"
+
+#~ msgid "Or view it in 3D on this screen"
+#~ msgstr "Oder in 3D auf diesem Bildschirm ansehen"
+
+#~ msgid "Opens the same preview page on the computer itself, in 3D, for visitors who do not want to reach for their phone. With the code in a popup this is a link below the code; with the code on the page it is the button."
+#~ msgstr "Öffnet dieselbe Vorschauseite auf dem Computer selbst, in 3D, für Besucher, die nicht zum Handy greifen möchten. Mit dem Code im Popup ist dies ein Link unter dem Code; mit dem Code auf der Seite ist es der Button."

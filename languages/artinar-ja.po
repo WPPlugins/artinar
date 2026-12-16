@@ -280,15 +280,15 @@ msgstr "ボタンにARアイコンを表示"
 
 #: includes/class-plugin.php:1603 includes/class-plugin.php:1612
 msgid "Living product image"
-msgstr ""
+msgstr "動く商品画像"
 
 #: includes/class-plugin.php:1605
 msgid "Brings the main product photo to life on a computer: as the mouse moves over it, the artwork tilts gently towards it and catches the light, and settles back when the mouse leaves. The photo loads as usual first; the effect only starts once the page has finished loading. Phones, tablets and visitors who ask their system for less motion keep the plain photo."
-msgstr ""
+msgstr "パソコンで商品のメイン写真に動きを加えます。マウスを重ねると作品がそちらへゆっくり傾いて光をとらえ、マウスが離れると元に戻ります。写真はまず通常どおり読み込まれ、効果はページの読み込みが終わってから始まります。スマートフォン、タブレット、システムで動きを減らす設定にしている訪問者には通常の写真が表示されます。"
 
 #: includes/class-plugin.php:1619
 msgid "Off unless you switch it on."
-msgstr ""
+msgstr "オンにするまではオフです。"
 
 #: includes/class-plugin.php:1624 includes/class-setup-wizard.php:1257
 msgid "Display"
@@ -296,17 +296,17 @@ msgstr "表示"
 
 #: includes/class-plugin.php:1632
 msgid "Strength"
-msgstr ""
+msgstr "強さ"
 
 #: includes/class-plugin.php:1640
 msgid "Image selector"
-msgstr ""
+msgstr "画像セレクター"
 
 #. translators: %s: the HTML attribute a theme can put on its own image container.
 #: includes/class-plugin.php:1649
 #, php-format
 msgid "Optional. The CSS selector of the main product image; the first match is used. Empty means the standard WooCommerce product gallery. A theme can also put %s on its own image container instead."
-msgstr ""
+msgstr "任意。商品メイン画像の CSS セレクターです。最初に一致したものが使われます。空欄の場合は WooCommerce の標準の商品ギャラリーです。テーマ側で独自の画像コンテナに %s を付けることもできます。"
 
 #: includes/class-plugin.php:1662
 msgid "Art In AR"
@@ -588,25 +588,25 @@ msgstr "右"
 
 #: includes/class-plugin.php:2149
 msgid "Light tilt — the photo itself, for every product"
-msgstr ""
+msgstr "軽い傾き — 写真そのもの、すべての商品で"
 
 #: includes/class-plugin.php:2150
 msgid "3D model — the artwork's own model, once it has loaded"
-msgstr ""
+msgstr "3D モデル — 作品自身のモデル、読み込み後に"
 
 #: includes/class-plugin.php:2153
 msgid "The 3D model shows the real canvas, edges and all, and costs the visitor a download of a few megabytes in the background. Products without a model, or whose model cannot load, get the light tilt instead."
-msgstr ""
+msgstr "3D モデルはキャンバスの縁まで実物どおりに表示し、訪問者はバックグラウンドで数メガバイトをダウンロードします。モデルのない商品や、モデルを読み込めない商品には軽い傾きが使われます。"
 
 #: includes/class-plugin.php:2171
 msgid "degrees"
-msgstr ""
+msgstr "度"
 
 #. translators: %d: the default tilt in degrees.
 #: includes/class-plugin.php:2174
 #, php-format
 msgid "How far the artwork tilts at most, from 2 to 15 degrees. %d is a calm default."
-msgstr ""
+msgstr "作品が傾く最大の角度（2〜15度）。%d が落ち着いた初期値です。"
 
 #: includes/class-plugin.php:2192 includes/class-plugin.php:2238
 msgid "pixels"
@@ -1175,22 +1175,6 @@ msgstr "商品を更新すると、3D モデルは自動的に作り直されま
 msgid "%1$d × %2$d"
 msgstr "%1$d × %2$d"
 
-#~ msgid "Could not create a WooCommerce API key."
-#~ msgstr "WooCommerce API キーを作成できませんでした。"
-
-#, php-format
-#~ msgid "This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. One click sets up the secure connection — no keys to copy, no account to create and no payment. Your first %d artworks are free."
-#~ msgstr "これにより ArtInAR が商品画像を読み取り、完成した3Dモデルを WooCommerce に書き戻せるようになります。これがないと変換するものがありません。ワンクリックで安全な接続が設定され、キーのコピーもアカウント作成も支払いも不要です。最初の%d作品は無料です。"
-
-#~ msgid "Connect my store"
-#~ msgstr "ストアを接続する"
-
-#~ msgid "Or view it in 3D on this screen"
-#~ msgstr "この画面で3D表示する"
-
-#~ msgid "Opens the same preview page on the computer itself, in 3D, for visitors who do not want to reach for their phone. With the code in a popup this is a link below the code; with the code on the page it is the button."
-#~ msgstr "スマートフォンを取り出したくない訪問者のために、同じプレビューページをパソコン上で3D表示します。コードがポップアップ内の場合はコードの下のリンクに、ページ上の場合はボタンになります。"
-
 #: includes/class-plugin.php
 msgid "Button"
 msgstr "ボタン"
@@ -1210,3 +1194,120 @@ msgstr "スマートフォンとパソコンで訪問者に表示される内容
 #: includes/class-plugin.php
 msgid "Technical settings and what the plugin shares. Most shops never need to change these."
 msgstr "技術的な設定と、プラグインが共有する情報です。ほとんどのストアでは変更する必要はありません。"
+
+#: includes/class-first-model.php
+msgid "Your artwork is ready in 3D"
+msgstr "作品の3Dが完成しました"
+
+#. translators: %s: product name.
+#: includes/class-first-model.php
+#, php-format
+msgid "Scan the code with your phone and hang “%s” on your own wall — exactly what your visitors will see."
+msgstr "スマートフォンでコードを読み取り、「%s」をご自身の壁に掛けてみてください。訪問者が見るのとまったく同じです。"
+
+#: includes/class-first-model.php
+msgid "View in 3D on this computer"
+msgstr "このパソコンで3D表示"
+
+#: includes/class-first-model.php
+msgid "See it in your shop"
+msgstr "ショップで見る"
+
+#: includes/class-first-model.php
+msgid "Done, I’ve seen it"
+msgstr "確認しました"
+
+#: includes/class-first-model.php
+msgid "This page refreshes by itself until your first artwork is ready."
+msgstr "最初の作品が完成するまで、このページは自動的に更新されます。"
+
+#. translators: %s: email address.
+#: includes/class-first-model.php
+#, php-format
+msgid "Thanks! We’ll let you know at %s when visitors view your artwork in 3D."
+msgstr "ありがとうございます！訪問者が作品を3Dで見たら、%s にお知らせします。"
+
+#: includes/class-first-model.php
+msgid "Email me"
+msgstr "メールで受け取る"
+
+#: includes/class-first-model.php
+msgid "Want to know when visitors hang it on their wall?"
+msgstr "訪問者が壁に掛けたときに知りたいですか？"
+
+#: includes/class-first-model.php
+msgid "Leave your email address and we’ll tell you when visitors view your artwork in 3D. You can then also sign in to the ArtInAR dashboard from anywhere."
+msgstr "メールアドレスを登録すると、訪問者が作品を3Dで見たときにお知らせします。どこからでもArtInARダッシュボードにログインできるようにもなります。"
+
+#: includes/class-product-status.php
+msgid "Your plan is full, so this artwork has no AR button. Upgrade to give it one."
+msgstr "プランの上限に達しているため、この作品にはARボタンがありません。アップグレードすると表示されます。"
+
+#: includes/class-product-status.php
+msgid "Bigger plan needed"
+msgstr "上位プランが必要"
+
+#: includes/class-product-status.php
+msgid "This artwork falls outside your ArtInAR plan, so it has no AR button. Upgrade, or choose in your ArtInAR dashboard which artworks get 3D."
+msgstr "この作品はArtInARのプランの対象外のため、ARボタンがありません。アップグレードするか、ArtInARダッシュボードで3D表示する作品を選んでください。"
+
+#: includes/class-product-status.php
+msgid "The shop has no size for this artwork, so it was estimated from the photo. Enter the real size for a true-to-scale AR view."
+msgstr "ショップにこの作品のサイズがないため、写真から推定しました。実寸どおりのAR表示には実際のサイズを入力してください。"
+
+#. translators: %s: estimated size, e.g. 60 × 80 cm.
+#: includes/class-product-status.php
+#, php-format
+msgid "Estimated: %s"
+msgstr "推定: %s"
+
+#: includes/class-product-status.php
+msgid "Estimated size"
+msgstr "推定サイズ"
+
+#. translators: %s: estimated size, e.g. 60 × 80 cm.
+#: includes/class-product-status.php
+#, php-format
+msgid "Size estimated from the photo: %s"
+msgstr "写真から推定したサイズ: %s"
+
+#. translators: 1: WooCommerce field for the width, e.g. Width. 2: field for the height, e.g. Height.
+#: includes/class-product-status.php
+#, php-format
+msgid "For a true-to-scale view, enter the real size under Product data → Shipping → Dimensions: “%1$s” for the width and “%2$s” for the height. The AR view updates by itself after saving."
+msgstr "実寸で表示するには、商品データ → 配送 → 寸法 に実際のサイズを入力してください（幅は「%1$s」、高さは「%2$s」）。保存するとAR表示は自動で更新されます。"
+
+#: includes/class-product-status.php
+msgid "The size of this artwork was estimated from the photo. Enter the real size under Product data → Shipping → Dimensions for a true-to-scale view."
+msgstr "この作品のサイズは写真から推定されています。実寸で表示するには、商品データ → 配送 → 寸法 に実際のサイズを入力してください。"
+
+#: includes/class-product-status.php
+msgctxt "WooCommerce dimension field"
+msgid "Length"
+msgstr "長さ"
+
+#: includes/class-product-status.php
+msgctxt "WooCommerce dimension field"
+msgid "Width"
+msgstr "幅"
+
+#: includes/class-product-status.php
+msgctxt "WooCommerce dimension field"
+msgid "Height"
+msgstr "高さ"
+
+#~ msgid "Could not create a WooCommerce API key."
+#~ msgstr "WooCommerce API キーを作成できませんでした。"
+
+#, php-format
+#~ msgid "This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. One click sets up the secure connection — no keys to copy, no account to create and no payment. Your first %d artworks are free."
+#~ msgstr "これにより ArtInAR が商品画像を読み取り、完成した3Dモデルを WooCommerce に書き戻せるようになります。これがないと変換するものがありません。ワンクリックで安全な接続が設定され、キーのコピーもアカウント作成も支払いも不要です。最初の%d作品は無料です。"
+
+#~ msgid "Connect my store"
+#~ msgstr "ストアを接続する"
+
+#~ msgid "Or view it in 3D on this screen"
+#~ msgstr "この画面で3D表示する"
+
+#~ msgid "Opens the same preview page on the computer itself, in 3D, for visitors who do not want to reach for their phone. With the code in a popup this is a link below the code; with the code on the page it is the button."
+#~ msgstr "スマートフォンを取り出したくない訪問者のために、同じプレビューページをパソコン上で3D表示します。コードがポップアップ内の場合はコードの下のリンクに、ページ上の場合はボタンになります。"

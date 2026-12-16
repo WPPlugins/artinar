@@ -4,17 +4,17 @@ Tags: augmented reality, woocommerce, wall art, 3d product viewer, view in room
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.22
+Stable tag: 1.23
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Let buyers see paintings, prints and photos on their own wall in AR, at true scale. No app needed. Free for your first 25 artworks.
+Let buyers see paintings, prints and photos on their own wall in AR, at true scale. No app needed. Free for 3 artworks.
 
 == Description ==
 
 **Your customer points their phone at the wall, and your painting hangs there at its real size.** ArtInAR adds a "View on your wall" button to your WooCommerce product pages. One tap opens real augmented reality on the visitor's phone, right in the browser, with no app to install.
 
-**Free for your first 25 artworks. No account, no credit card, no time limit.** Activate the plugin, approve the connection once, and your artwork appears in AR. Paid plans only start when your catalogue outgrows the free plan.
+**Free for 3 artworks. No account, no credit card, no time limit.** Activate the plugin, approve the connection once, and your artwork appears in AR. Paid plans only start when you want AR on more of your catalogue.
 
 = The problem it solves =
 
@@ -81,9 +81,9 @@ ArtInAR runs on real art shops, including [Amersfoort Art](https://amersfoortart
 
 = Pricing =
 
-The **free plan covers 25 artworks**, has no end date and needs no credit card. The AR previews stay live in your shop. No account and no email address are needed to start. An email address is optional and only needed to sign in to the ArtInAR dashboard from elsewhere, to upload artwork by hand, or to move to a paid plan.
+The **free plan covers 3 artworks**, has no end date and needs no credit card. The AR previews stay live in your shop. No account and no email address are needed to start. An email address is optional and only needed to sign in to the ArtInAR dashboard from elsewhere, to upload artwork by hand, or to move to a paid plan.
 
-Paid plans cover larger catalogues, from 25 up to 1,000 artworks. See [artinar.app](https://artinar.app/) for current plans and prices.
+Paid plans cover larger catalogues, from 250 up to 5,000 artworks. See [artinar.app](https://artinar.app/) for current plans and prices.
 
 = Languages =
 
@@ -117,7 +117,7 @@ No. Activate the plugin, approve the connection once in the setup wizard and you
 
 = Is ArtInAR free? =
 
-Yes, for up to 25 artworks. The free plan has no end date and needs no credit card, and its AR previews stay live on your product pages. The plugin itself is free and open source (GPL). Larger catalogues need a paid plan on the ArtInAR service, because the 3D models are generated and hosted there. See [artinar.app](https://artinar.app/) for current plans.
+Yes, for 3 artworks. The free plan has no end date and needs no credit card, and its AR previews stay live on your product pages. The plugin itself is free and open source (GPL). Larger catalogues need a paid plan on the ArtInAR service, because the 3D models are generated and hosted there. See [artinar.app](https://artinar.app/) for current plans.
 
 = What happens when I have more artworks than my plan covers? =
 
@@ -141,7 +141,7 @@ By default, ArtInAR compares each product photo's proportions with the product's
 
 = Which of my products are converted to 3D? =
 
-The ones in the product categories you tick in the setup wizard. Conversion starts by itself the moment you connect. Tick nothing and every product in your store is included. Because the free plan covers 25 artworks, choosing the category that holds your work makes sure those 25 go to the right products.
+The ones in the product categories you tick in the setup wizard. Conversion starts by itself the moment you connect. Tick nothing and every product in your store is included. Because the free plan covers 3 artworks, choosing the category that holds your work makes sure they go to the right products. Within it, ArtInAR picks artworks with a photo and a size first, newest first, and you can choose other ones in your ArtInAR dashboard under Products. Artworks beyond your plan are paused, not deleted: their 3D button comes back when you move to a larger plan.
 
 = How do I change which products get AR? =
 
@@ -244,6 +244,14 @@ The plugin adds no ads, no tracking scripts and no external scripts to your prod
 6. Match your shop: style the button and QR code with a live preview, or place them anywhere with a shortcode.
 
 == Changelog ==
+= 1.23 =
+* **See your first artwork in AR right away.** As soon as the first 3D model is ready, a card appears on the dashboard, the plugins screen, your products and the setup wizard's last step, with a QR code to scan with your phone and hang the artwork on your own wall. Your own scans are not counted as visitors.
+* **Keep access to your dashboard.** The same card asks for your email address, so you can sign in to your ArtInAR dashboard later and see what your visitors do. Optional, as before.
+* **The setup wizard waits with you.** While the first models are being made, its last step refreshes by itself and shows the card the moment one is ready.
+* **Clear when an artwork is outside your plan.** The AR column in Products shows "Bigger plan needed" for artworks your plan does not cover, linking to the plans, and the product's ArtInAR box explains it. These artworks are paused, not deleted: they come back when you move to a larger plan.
+* **Missing sizes no longer stop AR.** When a product has no width or height, ArtInAR now estimates the size from the photo instead of skipping the artwork. The AR column shows the estimate ("Estimated: 60 × 80 cm"), and the product's ArtInAR box tells you which WooCommerce dimension fields to fill in for a true-to-scale view.
+* The free plan now covers 3 artworks, and the setup wizard says so before you connect. Existing stores keep their 3 best artworks in AR (chosen first, then finished, most viewed and newest); the rest are paused, not deleted. Choose which ones in your ArtInAR dashboard under Products.
+
 = 1.22 =
 * **Tidier settings.** Settings → Art In AR is now split into tabs: Button, Phones & desktop, QR code, Living product image and Advanced. The live preview stays beside the form while you adjust the button, what phones and computers show, and the QR card. Saving keeps you on the tab you were on, and nothing about your existing settings changes.
 * **See the artwork in 3D without a phone.** On a computer the "View on your wall" button now opens a popup with the artwork in 3D, to turn and zoom right there, with the QR code next to it for visitors who want it on their own wall. Close it with the cross, Escape or a click next to it.
@@ -378,6 +386,9 @@ Initial release.
 
 
 == Upgrade Notice ==
+= 1.23 =
+See your first artwork in AR on your own wall straight from wp-admin, and see in the product list which artworks are outside your plan or have an estimated size.
+
 = 1.22 =
 Visitors on a computer now see the artwork in 3D in a popup, phones open AR in one tap, and your dashboard shows how visitors use the button and what sells after a 3D view.
 

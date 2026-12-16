@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AR for WooCommerce – Augmented Reality & 3D Product Viewer for Art (ArtInAR)
  * Description: Convert 2D paintings into realistic 3D canvas models that customers can preview on their wall in Augmented Reality.
- * Version: 1.22
+ * Version: 1.23
  * Author: Roesware
  * Author URI: https://roesware.nl
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * WC requires at least: 5.0
- * WC tested up to: 11.1
+ * WC tested up to: 11.3
  *
  * @package ArtInAR
  */
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ARTINAR_VERSION', '1.22' );
+define( 'ARTINAR_VERSION', '1.23' );
 define( 'ARTINAR_FILE', __FILE__ );
 define( 'ARTINAR_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -34,7 +34,7 @@ define( 'ARTINAR_DIR', plugin_dir_path( __FILE__ ) );
  *
  * Must match PLAN_DEMO_MAX_PRODUCTS on the platform.
  */
-define( 'ARTINAR_FREE_LIMIT', 5 );
+define( 'ARTINAR_FREE_LIMIT', 3 );
 
 // Base URL of the ArtInAR (Wall) back-end. Override in wp-config.php if needed.
 if ( ! defined( 'ARTINAR_API_BASE' ) ) {
@@ -75,6 +75,7 @@ require_once ARTINAR_DIR . 'includes/class-setup-wizard.php';
 require_once ARTINAR_DIR . 'includes/class-product-status.php';
 require_once ARTINAR_DIR . 'includes/class-source-image.php';
 require_once ARTINAR_DIR . 'includes/class-review-request.php';
+require_once ARTINAR_DIR . 'includes/class-first-model.php';
 
 // Bootstrap.
 add_action(
@@ -87,6 +88,7 @@ add_action(
 			\ArtInAR\Product_Status::instance();
 			\ArtInAR\Source_Image::instance();
 			\ArtInAR\Review_Request::instance();
+			\ArtInAR\First_Model::instance();
 		}
 	}
 );

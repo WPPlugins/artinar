@@ -565,7 +565,7 @@ class Setup_Wizard {
 		update_option( 'artinar_connected_email', $email );
 		update_option( 'artinar_claimed', ! empty( $response['claimed'] ) ? 1 : 0 );
 
-		wp_safe_redirect( $this->step_url( 'ready' ) );
+		wp_safe_redirect( add_query_arg( 'artinar_claimed', '1', $this->step_url( 'ready' ) ) );
 		exit;
 	}
 
@@ -736,7 +736,7 @@ class Setup_Wizard {
 	 *
 	 * @return string
 	 */
-	private function dashboard_login_url( string $intent = '' ): string {
+	public static function dashboard_login_url( string $intent = '' ): string {
 		$url = admin_url( 'admin-post.php?action=artinar_dashboard_login' );
 		if ( 'subscribe' === $intent ) {
 			$url = add_query_arg( 'intent', 'subscribe', $url );
@@ -1633,6 +1633,41 @@ class Setup_Wizard {
 	}
 
 	/**
+	 * Whether the store is connected but nobody can be reached: no email address yet.
+	 *
+	 * @return bool
+	 */
+	public static function needs_email(): bool {
+		return 1 === (int) get_option( 'artinar_connected', 0 ) && ! (int) get_option( 'artinar_claimed', 1 );
+	}
+
+	/**
+	 * The email form that turns the anonymous account into one the merchant can sign in to.
+	 *
+	 * @param string $heading Bold first line.
+	 * @param string $body    Why it is worth it.
+	 * @return void
+	 */
+	public static function render_claim_form( string $heading, string $body ): void {
+		$action = add_query_arg(
+			array(
+				'page' => self::PAGE,
+				'step' => 'connect',
+			),
+			admin_url( self::PARENT )
+		);
+
+		echo '<p><strong>' . esc_html( $heading ) . '</strong></p>';
+		echo '<p>' . esc_html( $body ) . '</p>';
+		echo '<form method="post" action="' . esc_url( $action ) . '">';
+		wp_nonce_field( 'artinar_wizard' );
+		echo '<input type="hidden" name="artinar_wizard_action" value="claim" />';
+		echo '<input type="email" name="artinar_email" required class="regular-text" placeholder="' . esc_attr__( 'you@yourgallery.com', 'artinar' ) . '" /> ';
+		echo '<button type="submit" class="button button-primary">' . esc_html__( 'Email me', 'artinar' ) . '</button>';
+		echo '</form>';
+	}
+
+	/**
 	 * Final step.
 	 *
 	 * @return void
@@ -1670,10 +1705,26 @@ class Setup_Wizard {
 		}
 		echo '</ul>';
 
+		// Het moment waar het om draait: het eigen werk aan de eigen muur. Zodra er
+		// één klaar is, staat het hier met een QR-code; dat hoeft dan niet ook nog als
+		// melding elders in wp-admin.
+		$ready = $connected && $ar_count > 0 ? First_Model::ready_product() : null;
+		if ( null !== $ready ) {
+			First_Model::render_card( $ready );
+			First_Model::mark_seen();
+		}
+
 		// The preview URLs land in WordPress by themselves as each model finishes, so
 		// reloading this page is enough to watch them arrive — no dashboard needed.
 		if ( $progress['busy'] ) {
 			echo '<p><a class="button" href="' . esc_url( $this->step_url( 'ready' ) ) . '">' . esc_html__( 'Check again', 'artinar' ) . '</a></p>';
+
+			// Wachten op het eerste model: de pagina kijkt zelf, zodat het werk vanzelf
+			// verschijnt terwijl de winkelier nog kijkt.
+			if ( null === $ready ) {
+				echo '<p class="description">' . esc_html__( 'This page refreshes by itself until your first artwork is ready.', 'artinar' ) . '</p>';
+				wp_print_inline_script_tag( 'setTimeout(function(){window.location.reload();},20000);' );
+			}
 		}
 
 		if ( $full ) {
@@ -1697,17 +1748,25 @@ class Setup_Wizard {
 		// elsewhere and no way to upgrade. This is the moment to offer it: the merchant
 		// has just seen the setup succeed, which is a far better moment than the
 		// blank form they started with.
-		if ( $connected && ! (int) get_option( 'artinar_claimed', 1 ) ) {
+		// Staat het eerste werk hierboven al in de kaart, dan zit de vraag daar: op
+		// het moment dat de winkelier zijn werk aan de muur ziet hangen.
+		if ( null === $ready && self::needs_email() ) {
 			echo '<div class="artinar-claim">';
-			echo '<p><strong>' . esc_html__( 'Want to reach your artwork from anywhere?', 'artinar' ) . '</strong></p>';
-			echo '<p>' . esc_html__( 'Add an email address and you can sign in to the ArtInAR dashboard from any device, upload artwork by hand and move to a bigger plan. Everything you have now stays as it is.', 'artinar' ) . '</p>';
-			echo '<form method="post" action="' . esc_url( $this->step_url( 'connect' ) ) . '">';
-			wp_nonce_field( 'artinar_wizard' );
-			echo '<input type="hidden" name="artinar_wizard_action" value="claim" />';
-			echo '<input type="email" name="artinar_email" class="regular-text" placeholder="' . esc_attr__( 'you@yourgallery.com', 'artinar' ) . '" /> ';
-			echo '<button type="submit" class="button">' . esc_html__( 'Add email address', 'artinar' ) . '</button>';
-			echo '</form>';
+			self::render_claim_form(
+				__( 'Want to reach your artwork from anywhere?', 'artinar' ),
+				__( 'Add an email address and you can sign in to the ArtInAR dashboard from any device, upload artwork by hand and move to a bigger plan. Everything you have now stays as it is.', 'artinar' )
+			);
 			echo '</div>';
+		}
+
+		if ( isset( $_GET['artinar_claimed'] ) && (int) get_option( 'artinar_claimed', 1 ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			echo '<p class="artinar-ok">' . esc_html(
+				sprintf(
+					/* translators: %s: email address. */
+					__( 'Thanks! We’ll let you know at %s when visitors view your artwork in 3D.', 'artinar' ),
+					(string) get_option( 'artinar_connected_email', '' )
+				)
+			) . '</p>';
 		}
 
 		// When connected, log the owner straight into the dashboard; otherwise link plainly.
@@ -1829,6 +1888,7 @@ class Setup_Wizard {
 			.artinar-actions{margin-top:24px;}
 			.artinar-highlight{display:inline-block;background:#edf7ed;border:1px solid #c3e6c3;color:#1e4620;border-radius:6px;padding:8px 12px;font-weight:600;}
 			.artinar-warning{background:#fcf9e8;border-left:4px solid #dba617;padding:10px 12px;margin:16px 0 0;}
+			.artinar-ok{background:#edfaef;border-left:4px solid #00a32a;padding:10px 12px;margin:16px 0 0;}
 			.artinar-list,.artinar-checklist{margin:12px 0 0;padding:0;list-style:none;}
 			.artinar-list li,.artinar-checklist li{padding:6px 0 6px 26px;position:relative;}
 			.artinar-list li:before,.artinar-checklist li.ok:before{content:"";position:absolute;left:2px;top:11px;width:12px;height:7px;border-left:2px solid #2271b1;border-bottom:2px solid #2271b1;transform:rotate(-45deg);}

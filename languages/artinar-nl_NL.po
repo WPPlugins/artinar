@@ -1181,22 +1181,6 @@ msgstr "Het 3D-model wordt automatisch opnieuw gemaakt nadat je het product bijw
 msgid "%1$d × %2$d"
 msgstr "%1$d × %2$d"
 
-#~ msgid "Could not create a WooCommerce API key."
-#~ msgstr "Kon geen WooCommerce API-sleutel aanmaken."
-
-#, php-format
-#~ msgid "This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. One click sets up the secure connection — no keys to copy, no account to create and no payment. Your first %d artworks are free."
-#~ msgstr "Dit geeft ArtInAR toestemming om je productafbeeldingen te lezen en de voltooide 3D-modellen terug te schrijven naar WooCommerce. Zonder dat valt er niets om te zetten. Eén klik zet de beveiligde verbinding op — geen sleutels om te kopiëren, geen account om aan te maken en geen betaling. Je eerste %d kunstwerken zijn gratis."
-
-#~ msgid "Connect my store"
-#~ msgstr "Verbind mijn winkel"
-
-#~ msgid "Or view it in 3D on this screen"
-#~ msgstr "Of bekijk het in 3D op dit scherm"
-
-#~ msgid "Opens the same preview page on the computer itself, in 3D, for visitors who do not want to reach for their phone. With the code in a popup this is a link below the code; with the code on the page it is the button."
-#~ msgstr "Opent dezelfde previewpagina op de computer zelf, in 3D, voor bezoekers die niet naar hun telefoon willen grijpen. Met de code in een popup is dit een link onder de code; met de code op de pagina is het de knop."
-
 #: includes/class-plugin.php
 msgid "Button"
 msgstr "Knop"
@@ -1216,3 +1200,120 @@ msgstr "Wat bezoekers zien op een telefoon en op een computer. Een telefoon open
 #: includes/class-plugin.php
 msgid "Technical settings and what the plugin shares. Most shops never need to change these."
 msgstr "Technische instellingen en wat de plugin deelt. De meeste winkels hoeven hier nooit iets aan te veranderen."
+
+#: includes/class-first-model.php
+msgid "Your artwork is ready in 3D"
+msgstr "Je kunstwerk staat klaar in 3D"
+
+#. translators: %s: product name.
+#: includes/class-first-model.php
+#, php-format
+msgid "Scan the code with your phone and hang “%s” on your own wall — exactly what your visitors will see."
+msgstr "Scan de code met je telefoon en hang „%s” aan je eigen muur — precies wat je bezoekers zien."
+
+#: includes/class-first-model.php
+msgid "View in 3D on this computer"
+msgstr "Bekijk in 3D op deze computer"
+
+#: includes/class-first-model.php
+msgid "See it in your shop"
+msgstr "Bekijk het in je winkel"
+
+#: includes/class-first-model.php
+msgid "Done, I’ve seen it"
+msgstr "Klaar, ik heb het gezien"
+
+#: includes/class-first-model.php
+msgid "This page refreshes by itself until your first artwork is ready."
+msgstr "Deze pagina ververst zichzelf tot je eerste kunstwerk klaar is."
+
+#. translators: %s: email address.
+#: includes/class-first-model.php
+#, php-format
+msgid "Thanks! We’ll let you know at %s when visitors view your artwork in 3D."
+msgstr "Bedankt! We laten je via %s weten wanneer bezoekers je werk in 3D bekijken."
+
+#: includes/class-first-model.php
+msgid "Email me"
+msgstr "Mail me"
+
+#: includes/class-first-model.php
+msgid "Want to know when visitors hang it on their wall?"
+msgstr "Wil je weten wanneer bezoekers het aan hun muur hangen?"
+
+#: includes/class-first-model.php
+msgid "Leave your email address and we’ll tell you when visitors view your artwork in 3D. You can then also sign in to the ArtInAR dashboard from anywhere."
+msgstr "Laat je e-mailadres achter, dan laten we je weten wanneer bezoekers je werk in 3D bekijken. Je kunt dan ook overal inloggen op het ArtInAR-dashboard."
+
+#: includes/class-product-status.php
+msgid "Your plan is full, so this artwork has no AR button. Upgrade to give it one."
+msgstr "Je plan is vol, daarom heeft dit werk geen AR-knop. Upgrade om het er een te geven."
+
+#: includes/class-product-status.php
+msgid "Bigger plan needed"
+msgstr "Groter plan nodig"
+
+#: includes/class-product-status.php
+msgid "This artwork falls outside your ArtInAR plan, so it has no AR button. Upgrade, or choose in your ArtInAR dashboard which artworks get 3D."
+msgstr "Dit werk valt buiten je ArtInAR-plan en heeft daarom geen AR-knop. Upgrade, of kies in je ArtInAR-dashboard welke werken in 3D staan."
+
+#: includes/class-product-status.php
+msgid "The shop has no size for this artwork, so it was estimated from the photo. Enter the real size for a true-to-scale AR view."
+msgstr "Er staat in de winkel geen maat bij dit werk, daarom is die geschat uit de foto. Vul de echte maat in voor AR op ware grootte."
+
+#. translators: %s: estimated size, e.g. 60 × 80 cm.
+#: includes/class-product-status.php
+#, php-format
+msgid "Estimated: %s"
+msgstr "Geschat: %s"
+
+#: includes/class-product-status.php
+msgid "Estimated size"
+msgstr "Geschatte maat"
+
+#. translators: %s: estimated size, e.g. 60 × 80 cm.
+#: includes/class-product-status.php
+#, php-format
+msgid "Size estimated from the photo: %s"
+msgstr "Maat geschat uit de foto: %s"
+
+#. translators: 1: WooCommerce field for the width, e.g. Width. 2: field for the height, e.g. Height.
+#: includes/class-product-status.php
+#, php-format
+msgid "For a true-to-scale view, enter the real size under Product data → Shipping → Dimensions: “%1$s” for the width and “%2$s” for the height. The AR view updates by itself after saving."
+msgstr "Vul voor ware grootte de echte maat in bij Productgegevens → Verzending → Afmetingen: „%1$s” voor de breedte en „%2$s” voor de hoogte. De AR-weergave past zich na het opslaan vanzelf aan."
+
+#: includes/class-product-status.php
+msgid "The size of this artwork was estimated from the photo. Enter the real size under Product data → Shipping → Dimensions for a true-to-scale view."
+msgstr "De maat van dit werk is geschat uit de foto. Vul de echte maat in bij Productgegevens → Verzending → Afmetingen voor ware grootte."
+
+#: includes/class-product-status.php
+msgctxt "WooCommerce dimension field"
+msgid "Length"
+msgstr "Lengte"
+
+#: includes/class-product-status.php
+msgctxt "WooCommerce dimension field"
+msgid "Width"
+msgstr "Breedte"
+
+#: includes/class-product-status.php
+msgctxt "WooCommerce dimension field"
+msgid "Height"
+msgstr "Hoogte"
+
+#~ msgid "Could not create a WooCommerce API key."
+#~ msgstr "Kon geen WooCommerce API-sleutel aanmaken."
+
+#, php-format
+#~ msgid "This gives ArtInAR permission to read your product images and write the finished 3D models back to WooCommerce. Without it there is nothing to convert. One click sets up the secure connection — no keys to copy, no account to create and no payment. Your first %d artworks are free."
+#~ msgstr "Dit geeft ArtInAR toestemming om je productafbeeldingen te lezen en de voltooide 3D-modellen terug te schrijven naar WooCommerce. Zonder dat valt er niets om te zetten. Eén klik zet de beveiligde verbinding op — geen sleutels om te kopiëren, geen account om aan te maken en geen betaling. Je eerste %d kunstwerken zijn gratis."
+
+#~ msgid "Connect my store"
+#~ msgstr "Verbind mijn winkel"
+
+#~ msgid "Or view it in 3D on this screen"
+#~ msgstr "Of bekijk het in 3D op dit scherm"
+
+#~ msgid "Opens the same preview page on the computer itself, in 3D, for visitors who do not want to reach for their phone. With the code in a popup this is a link below the code; with the code on the page it is the button."
+#~ msgstr "Opent dezelfde previewpagina op de computer zelf, in 3D, voor bezoekers die niet naar hun telefoon willen grijpen. Met de code in een popup is dit een link onder de code; met de code op de pagina is het de knop."

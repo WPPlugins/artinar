@@ -25,11 +25,13 @@
  *     "statuses": {
  *       "12": { "state": "ready",      "preview_url": "https://…" },
  *       "34": { "state": "processing" },
- *       "56": { "state": "failed",     "message": "…optional…" }
+ *       "56": { "state": "failed",     "message": "…optional…" },
+ *       "78": { "state": "none",       "outside_plan": true }
  *     }
  *   }
  *
  * Allowed "state" values: queued, processing, ready, failed, none.
+ * "outside_plan" marks a product without AR because the plan is full.
  * Any product id not present in the response falls back to the local rule.
  *
  * @package ArtInAR
@@ -193,7 +195,7 @@ class Product_Status {
 	 */
 	public function render_meta_box( $post ): void {
 		$status = $this->status_for( (int) $post->ID );
-		echo '<p>' . wp_kses_post( $this->badge( (int) $post->ID ) ) . '</p>';
+		echo '<p>' . wp_kses_post( $this->badge( (int) $post->ID, false ) ) . '</p>';
 
 		$descriptions = array(
 			'ready'      => __( 'This product has an AR preview and shows the “View on your wall” button.', 'artinar' ),
@@ -206,8 +208,38 @@ class Product_Status {
 			'none'       => __( 'No AR preview yet. Products are converted automatically once your store is connected — check that this product has an image.', 'artinar' ),
 		);
 		$state        = $status['state'];
+		if ( ! empty( $status['outside_plan'] ) ) {
+			echo '<p class="description">' . esc_html__( 'This artwork falls outside your ArtInAR plan, so it has no AR button. Upgrade, or choose in your ArtInAR dashboard which artworks get 3D.', 'artinar' ) . '</p>';
+			echo '<p><a class="button button-primary" href="' . esc_url( Setup_Wizard::dashboard_login_url( 'subscribe' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Upgrade your plan', 'artinar' ) . '</a></p>';
+
+			return;
+		}
 		if ( isset( $descriptions[ $state ] ) ) {
 			echo '<p class="description">' . esc_html( $descriptions[ $state ] ) . '</p>';
+		}
+		if ( 'ready' === $state && ! empty( $status['dimensions_estimated'] ) ) {
+			echo '<div class="artinar-ar-estimated">';
+			if ( isset( $status['estimated_size'] ) ) {
+				$size = $status['estimated_size'];
+				echo '<p><strong>' . esc_html(
+					sprintf(
+						/* translators: %s: estimated size, e.g. 60 × 80 cm. */
+						__( 'Size estimated from the photo: %s', 'artinar' ),
+						$this->format_size( $size )
+					)
+				) . '</strong></p>';
+				echo '<p>' . esc_html(
+					sprintf(
+						/* translators: 1: WooCommerce field for the width, e.g. Width. 2: field for the height, e.g. Height. */
+						__( 'For a true-to-scale view, enter the real size under Product data → Shipping → Dimensions: “%1$s” for the width and “%2$s” for the height. The AR view updates by itself after saving.', 'artinar' ),
+						$this->field_label( $size['width_field'] ),
+						$this->field_label( $size['height_field'] )
+					)
+				) . '</p>';
+			} else {
+				echo '<p>' . esc_html__( 'The size of this artwork was estimated from the photo. Enter the real size under Product data → Shipping → Dimensions for a true-to-scale view.', 'artinar' ) . '</p>';
+			}
+			echo '</div>';
 		}
 		if ( 'failed' === $state && ! empty( $status['message'] ) ) {
 			echo '<p class="description">' . esc_html( (string) $status['message'] ) . '</p>';
@@ -217,10 +249,11 @@ class Product_Status {
 	/**
 	 * Build the HTML badge for a product's status.
 	 *
-	 * @param int $product_id Product id.
+	 * @param int  $product_id Product id.
+	 * @param bool $with_hint  Show the estimated-size hint below the badge (the list; the editor explains it in full).
 	 * @return string
 	 */
-	private function badge( int $product_id ): string {
+	private function badge( int $product_id, bool $with_hint = true ): string {
 		$status = $this->status_for( $product_id );
 		$map    = array(
 			'ready'      => array(
@@ -251,12 +284,38 @@ class Product_Status {
 		);
 		$info   = $map[ $status['state'] ] ?? $map['none'];
 
-		return sprintf(
+		// Geen AR omdat het plan vol is, niet omdat er iets mis is: zeg dat, en maak
+		// er de weg naar een groter plan van.
+		if ( ! empty( $status['outside_plan'] ) ) {
+			return sprintf(
+				'<a class="artinar-ar-badge artinar-ar-outside" href="%1$s" target="_blank" rel="noopener" title="%2$s"><span class="dashicons dashicons-lock" aria-hidden="true"></span>%3$s</a>',
+				esc_url( Setup_Wizard::dashboard_login_url( 'subscribe' ) ),
+				esc_attr__( 'Your plan is full, so this artwork has no AR button. Upgrade to give it one.', 'artinar' ),
+				esc_html__( 'Bigger plan needed', 'artinar' )
+			);
+		}
+
+		$badge = sprintf(
 			'<span class="artinar-ar-badge artinar-ar-%1$s"><span class="dashicons dashicons-%2$s" aria-hidden="true"></span>%3$s</span>',
 			esc_attr( $info['class'] ),
 			esc_attr( $info['icon'] ),
 			esc_html( $info['label'] )
 		);
+
+		// Werkt wel, maar op een geschatte maat: zeg het hier al, niet pas in het product.
+		if ( $with_hint && 'ready' === $status['state'] && ! empty( $status['dimensions_estimated'] ) ) {
+			$badge .= sprintf(
+				'<br><a class="artinar-ar-hint" href="%1$s" title="%2$s">%3$s</a>',
+				esc_url( (string) get_edit_post_link( $product_id ) ),
+				esc_attr__( 'The shop has no size for this artwork, so it was estimated from the photo. Enter the real size for a true-to-scale AR view.', 'artinar' ),
+				isset( $status['estimated_size'] )
+					/* translators: %s: estimated size, e.g. 60 × 80 cm. */
+					? esc_html( sprintf( __( 'Estimated: %s', 'artinar' ), $this->format_size( $status['estimated_size'] ) ) )
+					: esc_html__( 'Estimated size', 'artinar' )
+			);
+		}
+
+		return $badge;
 	}
 
 	/**
@@ -375,6 +434,18 @@ class Product_Status {
 				if ( isset( $entry['preview_url'] ) ) {
 					$status['preview_url'] = esc_url_raw( (string) $entry['preview_url'] );
 				}
+				// Valt buiten het plan: stilgezet of nooit opgenomen omdat het plan vol zat.
+				if ( ! empty( $entry['outside_plan'] ) ) {
+					$status['outside_plan'] = true;
+				}
+				// De winkel gaf geen maat mee; de AR staat op een schatting uit de foto.
+				if ( ! empty( $entry['dimensions_estimated'] ) ) {
+					$status['dimensions_estimated'] = true;
+					$size                           = $this->sanitize_estimated_size( $entry['estimated_size'] ?? null );
+					if ( null !== $size ) {
+						$status['estimated_size'] = $size;
+					}
+				}
 				$out[ (int) $id ] = $status;
 			}
 		}
@@ -383,6 +454,53 @@ class Product_Status {
 		delete_transient( 'artinar_pstatus_backoff' );
 
 		return $out;
+	}
+
+	/**
+	 * Keep only a well-formed estimated size from the platform.
+	 *
+	 * @param mixed $size Raw value from the API.
+	 * @return array{width: float, height: float, unit: string, width_field: string, height_field: string}|null
+	 */
+	private function sanitize_estimated_size( $size ): ?array {
+		$fields = array( 'length', 'width', 'height' );
+		if ( ! is_array( $size ) || ! is_numeric( $size['width'] ?? null ) || ! is_numeric( $size['height'] ?? null ) ) {
+			return null;
+		}
+
+		return array(
+			'width'        => (float) $size['width'],
+			'height'       => (float) $size['height'],
+			'unit'         => in_array( $size['unit'] ?? '', array( 'mm', 'cm', 'm', 'in', 'inch', 'yd' ), true ) ? (string) $size['unit'] : 'cm',
+			'width_field'  => in_array( $size['width_field'] ?? '', $fields, true ) ? (string) $size['width_field'] : 'width',
+			'height_field' => in_array( $size['height_field'] ?? '', $fields, true ) ? (string) $size['height_field'] : 'height',
+		);
+	}
+
+	/**
+	 * A size such as "60 × 80 cm".
+	 *
+	 * @param array{width: float, height: float, unit: string} $size Estimated size.
+	 * @return string
+	 */
+	private function format_size( array $size ): string {
+		return sprintf( '%s × %s %s', number_format_i18n( $size['width'], fmod( $size['width'], 1.0 ) > 0 ? 1 : 0 ), number_format_i18n( $size['height'], fmod( $size['height'], 1.0 ) > 0 ? 1 : 0 ), $size['unit'] );
+	}
+
+	/**
+	 * WooCommerce's own label for a dimension field.
+	 *
+	 * @param string $field length, width or height.
+	 * @return string
+	 */
+	private function field_label( string $field ): string {
+		$labels = array(
+			'length' => _x( 'Length', 'WooCommerce dimension field', 'artinar' ),
+			'width'  => _x( 'Width', 'WooCommerce dimension field', 'artinar' ),
+			'height' => _x( 'Height', 'WooCommerce dimension field', 'artinar' ),
+		);
+
+		return $labels[ $field ] ?? $field;
 	}
 
 	/**
@@ -412,7 +530,13 @@ class Product_Status {
 			.artinar-ar-queued{background:#f0f0f1;color:#50575e;}
 			.artinar-ar-failed{background:#fcf0f1;color:#8a1f11;}
 			.artinar-ar-none{background:#f0f0f1;color:#787c82;}
-			.column-artinar_ar{width:110px;}
+			a.artinar-ar-outside{background:#f0f6fc;color:#2271b1;text-decoration:none;}
+			.artinar-ar-hint{display:inline-block;margin-top:3px;font-size:11px;color:#8a6100;text-decoration:none;}
+			.artinar-ar-hint:hover{text-decoration:underline;color:#6d4c00;}
+			.artinar-ar-estimated{background:#fcf9e8;border-left:4px solid #dba617;padding:4px 10px;margin-top:8px;}
+			.artinar-ar-estimated p{margin:6px 0;}
+			a.artinar-ar-outside:hover{background:#e5f0fa;color:#135e96;}
+			.column-artinar_ar{width:140px;}
 		</style>';
 	}
 }
